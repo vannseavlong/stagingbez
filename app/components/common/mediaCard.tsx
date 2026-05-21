@@ -28,7 +28,7 @@ export default function MediaCard({
         <img
           src={image}
           alt={title}
-          className="w-full h-full lg:w-[384px] lg:h-[216px] md:w-[534px] md:h-[300px]  object-cover"
+          className="w-full h-50 md:h-55 lg:h-54 object-cover"
         />
       </CardHeader>
 
@@ -43,12 +43,12 @@ export default function MediaCard({
         </CardTitle> */}
 
         <CardTitle
-          className=" md:w-[534px] h-[60px] lg:w-[384px]  text-black text-[20px] md:text-xl font-bold  mb-4 line-clamp-2 flex items-center"
+          className="text-black text-[20px] md:text-xl font-bold mb-4 line-clamp-2"
         >
           {title}
         </CardTitle>
 
-        <p className="text-[#1A1A1A] md:w-[534px] lg:w-[384px] font-medium text-[16px] md:text-base leading-relaxed opacity-80 line-clamp-3">
+        <p className="text-[#1A1A1A] font-medium text-[16px] md:text-base leading-relaxed opacity-80 line-clamp-3">
           {body}
         </p>
       </CardContent>

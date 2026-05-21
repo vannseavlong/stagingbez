@@ -14,14 +14,14 @@ export default function HomeMedia() {
 
 
   const mediaSection = getSection("media") as {
-    header?: { subtitle?: string; title?: string,media?:string,ReadLatest?:string };
+    header?: { subtitle?: string; title?: string, media?: string, ReadLatest?: string };
     articles?: Array<{
       id?: number;
       image?: string;
       date?: string;
       title?: string;
       body?: string;
-      
+
     }>;
   };
 
@@ -51,20 +51,12 @@ export default function HomeMedia() {
 
 
 
-      <div
-        className="
-          flex md:flex
-           lg:grid-cols-4 
-          gap-6 lg:gap-8 md:gap-8 
-          overflow-x-auto 
-         hide-scrollbar
-        "
-      >
+      <div className="flex gap-6 overflow-x-auto hide-scrollbar">
         {itemsToShow.map((item, index) => (
           <Link
             key={item?.id ?? index}
             href={`/${currentLanguageCode}/media-detail/${item?.id ?? index}`}
-            className="hover:opacity-90 transition flex-shrink-0 w-[80%] sm:w-[60%] md:w-auto"
+            className="hover:opacity-90 transition shrink-0 w-[75vw] sm:w-[55vw] md:w-75 lg:w-[384px]"
             data-aos="fade-up"
             data-aos-delay={index * 150}
           >
@@ -72,12 +64,12 @@ export default function HomeMedia() {
               image={item.image || ""}
               date={item.date || ""}
               title={item.title || ""}
-             body={item.body || ""}
+              body={item.body || ""}
             />
           </Link>
         ))}
       </div>
-      
+
     </section>
   );
 }
