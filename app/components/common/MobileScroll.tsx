@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, useCallback, useState } from "react";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface ScrollItem {
   title: string;
@@ -16,10 +17,34 @@ interface MobileScrollProps {
 
 export function MobileScroll({ items }: MobileScrollProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
   });
+
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    const index = Math.min(Math.floor(value * items.length), items.length - 1);
+    setActiveIndex(index);
+  });
+
+  const scrollToItem = useCallback(
+    (index: number) => {
+      if (!containerRef.current) return;
+      setActiveIndex(index);
+      const containerTop =
+        containerRef.current.getBoundingClientRect().top + window.scrollY;
+      const containerHeight = containerRef.current.offsetHeight;
+      const scrollRange = containerHeight - window.innerHeight;
+      const targetProgress = (index + 0.5) / items.length;
+      window.scrollTo({
+        top: containerTop + targetProgress * scrollRange,
+        behavior: "instant" as ScrollBehavior,
+      });
+    },
+    [items.length]
+  );
 
   return (
     <div
@@ -27,97 +52,65 @@ export function MobileScroll({ items }: MobileScrollProps) {
       className="relative"
       style={{ height: `${items.length * 120}vh` }}
     >
-      {/* Sticky container that holds both text and image */}
-      <div className="sticky top-[14vh] h-[80vh] flex flex-col items-center justify-center px-4 py-0">
-        {/* Text area - sticky, replacing content */}
+      <div className="sticky top-[10vh] h-[80vh] flex flex-col items-center justify-center px-4 py-0">
+        {/* Text area */}
         <div className="w-full max-w-3xl mb-6">
           <div className="relative min-h-35 flex items-center justify-center">
-            {items.map((item, index) => {
-              const startProgress = index / items.length;
-              const endProgress = (index + 1) / items.length;
-
-              return (
-                <TextItem
-                  key={index}
-                  item={item}
-                  scrollYProgress={scrollYProgress}
-                  startProgress={startProgress}
-                  endProgress={endProgress}
-                />
-              );
-            })}
+            {items.map((item, index) => (
+              <TextItem key={index} item={item} isActive={index === activeIndex} />
+            ))}
           </div>
         </div>
 
-        {/* Image area - sticky, replacing content */}
+        {/* Image area */}
         <div className="w-full max-w-xl flex-1 max-h-[45vh]">
           <div className="relative w-full h-full rounded-2xl overflow-hidden">
-            {items.map((item, index) => {
-              const startProgress = index / items.length;
-              const endProgress = (index + 1) / items.length;
-
-              return (
-                <ImageItem
-                  key={index}
-                  item={item}
-                  scrollYProgress={scrollYProgress}
-                  startProgress={startProgress}
-                  endProgress={endProgress}
-                  isPriority={index === 0}
-                />
-              );
-            })}
-
-            {/* Progress indicators */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-              {items.map((_, index) => {
-                const startProgress = index / items.length;
-                const endProgress = (index + 1) / items.length;
-
-                return (
-                  <ProgressIndicator
-                    key={index}
-                    scrollYProgress={scrollYProgress}
-                    startProgress={startProgress}
-                    endProgress={endProgress}
-                  />
-                );
-              })}
-            </div>
+            {items.map((item, index) => (
+              <ImageItem
+                key={index}
+                item={item}
+                isActive={index === activeIndex}
+                isPriority={index === 0}
+              />
+            ))}
           </div>
+        </div>
+
+        {/* Prev / Next buttons below the mock screen */}
+        <div className="mt-6 flex gap-3">
+          <button
+            onClick={() => scrollToItem(activeIndex - 1)}
+            disabled={activeIndex === 0}
+            className="flex items-center justify-center w-10 h-10 rounded-full border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            aria-label="Previous"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button
+            onClick={() => scrollToItem(activeIndex + 1)}
+            disabled={activeIndex === items.length - 1}
+            className="flex items-center justify-center w-10 h-10 rounded-full border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            aria-label="Next"
+          >
+            <ChevronRight size={20} />
+          </button>
         </div>
       </div>
     </div>
   );
 }
 
-// Separate components for each animated item
 function TextItem({
   item,
-  scrollYProgress,
-  startProgress,
-  endProgress,
+  isActive,
 }: {
   item: ScrollItem;
-  scrollYProgress: any;
-  startProgress: number;
-  endProgress: number;
+  isActive: boolean;
 }) {
-  const opacity = useTransform(
-    scrollYProgress,
-    [startProgress, middle(startProgress, endProgress), endProgress],
-    [0, 1, 0]
-  );
-
-  const y = useTransform(
-    scrollYProgress,
-    [startProgress, middle(startProgress, endProgress), endProgress],
-    [20, 0, -20]
-  );
-
   return (
     <motion.div
-      style={{ opacity, y }}
+      animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 20 }}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
       className="absolute inset-0 flex flex-col items-center justify-center text-center"
     >
       <h3 className="text-lg md:text-xl font-bold text-[#1a1a1a] mb-4">
@@ -132,26 +125,17 @@ function TextItem({
 
 function ImageItem({
   item,
-  scrollYProgress,
-  startProgress,
-  endProgress,
+  isActive,
   isPriority,
 }: {
   item: ScrollItem;
-  scrollYProgress: any;
-  startProgress: number;
-  endProgress: number;
+  isActive: boolean;
   isPriority: boolean;
 }) {
-  const opacity = useTransform(
-    scrollYProgress,
-    [startProgress, middle(startProgress, endProgress), endProgress],
-    [0, 1, 0]
-  );
-
   return (
     <motion.div
-      style={{ opacity }}
+      animate={{ opacity: isActive ? 1 : 0, scale: isActive ? 1 : 0.96 }}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
       className="absolute inset-0 flex items-center justify-center"
     >
       <div className="relative w-full h-full">
@@ -165,37 +149,4 @@ function ImageItem({
       </div>
     </motion.div>
   );
-}
-
-function ProgressIndicator({
-  scrollYProgress,
-  startProgress,
-  endProgress,
-}: {
-  scrollYProgress: any;
-  startProgress: number;
-  endProgress: number;
-}) {
-  const opacity = useTransform(
-    scrollYProgress,
-    [startProgress, middle(startProgress, endProgress), endProgress],
-    [0.5, 1, 0.5]
-  );
-
-  const width = useTransform(
-    scrollYProgress,
-    [startProgress, middle(startProgress, endProgress), endProgress],
-    [6, 24, 6]
-  );
-
-  return (
-    <motion.div
-      style={{ opacity, width }}
-      className="h-1.5 bg-white rounded-full transition-all"
-    />
-  );
-}
-
-function middle(start: number, end: number) {
-  return (start + end) / 2;
 }
