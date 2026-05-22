@@ -17,10 +17,10 @@ export default function TestimonialSection() {
 
   return (
     <section className="overflow-x-hidden">
-      <div className="max-w-[1440px] mx-auto text-center px-6 sm:px-8 lg:px-16 overflow-x-hidden">
+      <div className="max-w-360 mx-auto text-center px-6 sm:px-8 lg:px-16 overflow-x-hidden">
         {/* Subtitle */}
         <div
-          className="font-bold text-[16px] md:text-[16px] leading-[32px] font-sans"
+          className="font-bold text-[16px] md:text-[16px] leading-8 font-sans"
           style={{
             background: "linear-gradient(90deg,#1B4CFA,#102C90)",
             WebkitBackgroundClip: "text",
@@ -69,8 +69,8 @@ function VideoRow() {
     {
       img: "/images/testimonial/pang_coffee.webp",
       caption: t("testimonial.captions.pangCafe", "1987 Pang & Cafe"),
-      videoId: "a9zqWXhw0R4",
-      videoSi: "gIiuPT0g2vPO4TO7",
+      videoId: "xVmjyX_foA0",
+      videoSi: "iL1R9GCQwni-jA-I",
     },
     // Added YouTube Shorts as requested
     {
@@ -215,13 +215,13 @@ function VideoRow() {
   if (isDesktop) {
     // ... (Desktop return block remains the same, but the transition class is already there)
     return (
-      <div className="hidden lg:flex relative items-center justify-center gap-8">
+      <div className="hidden lg:flex relative items-center justify-center lg:gap-4 xl:gap-8">
         {NavButtons}
         {rotatedItems.map((it, position) => {
           const isCenter = position === 1;
           const sizeClass = isCenter
-            ? "w-[418px] h-[743px]"
-            : "w-[300px] h-[533px] opacity-80";
+            ? "lg:w-[300px] lg:h-[534px] xl:w-[418px] xl:h-[743px]"
+            : "lg:w-[215px] lg:h-[382px] xl:w-[300px] xl:h-[533px] opacity-80";
           const positionKey =
             position === 0 ? "left" : position === 1 ? "center" : "right";
           const originalIdx = items.findIndex(
@@ -236,7 +236,6 @@ function VideoRow() {
               }
               // ✅ Desktop already has the transition class: `transition-all duration-300`
               className={`transition-all duration-300 ${sizeClass} relative rounded-sm overflow-hidden shadow-lg cursor-pointer`}
-              style={{ minWidth: isCenter ? 418 : 300 }}
             >
               {/* ... (Video and Image content for desktop) ... */}
               {playingIndex === originalIdx && isCenter ? (
@@ -277,7 +276,7 @@ function VideoRow() {
                             video_id: currentVideo.videoId,
                             title: currentVideo.caption,
                           });
-                        } catch {}
+                        } catch { }
                         setPlayingIndex(originalIdx);
                       }}
                       className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-20 h-20 md:w-16 md:h-16 rounded-full shadow-2xl hover:scale-110 transition-transform duration-200"
@@ -337,13 +336,12 @@ function VideoRow() {
         {/* 💡 Apply transition to the inner container */}
         <div
           key={centerIndex} // 💡 Key change forces re-render/transition on content change
-          className={`flex items-center justify-center gap-4 px-4 py-8 overflow-hidden transition-all duration-500 ease-in-out ${
-            direction === "next"
-              ? "animate-slide-out-left"
-              : direction === "prev"
+          className={`flex items-center justify-center gap-4 px-4 py-8 overflow-hidden transition-all duration-500 ease-in-out ${direction === "next"
+            ? "animate-slide-out-left"
+            : direction === "prev"
               ? "animate-slide-out-right"
               : ""
-          }`}
+            }`}
         >
           {rotatedItems.map((it, position) => {
             const isCenter = position === 1;
@@ -363,9 +361,8 @@ function VideoRow() {
                   handleCardClick(positionKey as "left" | "center" | "right")
                 }
                 // ✅ Inner transition remains here for the scaling/opacity effect
-                className={`relative rounded-sm overflow-hidden shadow-lg flex-shrink-0 transition-all duration-500 ease-in-out cursor-pointer ${
-                  isCenter ? "z-20 scale-100" : "opacity-80 scale-95"
-                }`}
+                className={`relative rounded-sm overflow-hidden shadow-lg shrink-0 transition-all duration-500 ease-in-out cursor-pointer ${isCenter ? "z-20 scale-100" : "opacity-80 scale-95"
+                  }`}
                 style={{ width, height }}
               >
                 {/* ... (Content remains the same) ... */}
@@ -444,7 +441,7 @@ function VideoRow() {
                           video_id: currentVideo.videoId,
                           title: currentVideo.caption,
                         });
-                      } catch {}
+                      } catch { }
                       setPlayingIndex(null);
                     }}
                     className="absolute top-3 right-3 z-30 rounded-full p-2 text-white"
@@ -456,7 +453,6 @@ function VideoRow() {
             );
           })}
         </div>
-        {/* Indicators here if you had them */}
       </div>
     </div>
   );

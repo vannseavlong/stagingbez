@@ -169,6 +169,7 @@ export default async function ServiceDetailPage({ params }: { params: any }) {
                         imageSrc={it?.imageSrc}
                         // ServiceItem prints a leading $ in UI, so pass numeric-only
                         price={cleanPrice || "0"}
+                        href={`https://mobile.beasy.info/#/service/${detail?.categoryId}`}
                       />
                     </div>
                   );
