@@ -67,6 +67,7 @@
     "serviceType": {
       "subtitle": "服务价格",
       "title": "找到您的完美方案",
+      "bookNow": "立即预订",
       "items": [
         {
           "key": "Flat",
@@ -148,6 +149,7 @@
     "serviceType": {
       "subtitle": "服务价格",
       "title": "找到您的完美方案",
+      "bookNow": "立即预订",
       "items": [
         {
           "key": "Villa",
@@ -203,6 +205,7 @@
     "serviceType": {
       "subtitle": "服务价格",
       "title": "找到您的完美方案",
+      "bookNow": "立即预订",
       "items": [
         {
           "key": "General",
@@ -254,6 +257,7 @@
     "serviceType": {
       "subtitle": "服务价格",
       "title": "找到您的完美方案",
+      "bookNow": "立即预订",
       "items": [
         {
           "key": "Sofa",
@@ -336,6 +340,7 @@
     "serviceType": {
       "subtitle": "服务价格",
       "title": "找到您的完美方案",
+      "bookNow": "立即预订",
       "items": [
         {
           "key": "Spray",
@@ -448,6 +453,7 @@
     "serviceType": {
       "subtitle": "服务价格",
       "title": "找到您的完美方案",
+      "bookNow": "立即预订",
       "items": [
         {
           "key": "Wash",
@@ -544,6 +550,7 @@
     "serviceType": {
       "subtitle": "服务价格",
       "title": "找到您的完美方案",
+      "bookNow": "立即预订",
       "items": [
         {
           "key": "Villa",
@@ -646,6 +653,7 @@
     "serviceType": {
       "subtitle": "服务价格",
       "title": "找到您的完美方案",
+      "bookNow": "立即预订",
       "items": [
         {
           "key": "AC",
