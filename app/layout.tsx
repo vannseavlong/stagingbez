@@ -73,6 +73,9 @@ export const metadata: Metadata = {
     // add x-default as recommended
     // Note: Next.js metadata API does not have a direct x-default field; we'll also add explicit link tags in head via layout if needed.
   },
+  verification: {
+    google: "whBgyxWvVSMwCxgg3JkxZ6JKtp0Fbfzu3ccJuVX9A08",
+  },
 };
 
 export default function RootLayout({
