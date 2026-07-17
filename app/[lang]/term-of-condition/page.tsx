@@ -20,7 +20,7 @@ export default function TermOfCondition() {
               TERMS OF USE
             </h1>
             <p className="text-sm text-gray-500 font-medium">
-              Last updated: 27 December 2025
+              Last updated: 17 July 2026
             </p>
           </header>
 
@@ -54,8 +54,7 @@ export default function TermOfCondition() {
               </span>{" "}
               In this Agreement, the words &ldquo;including&rdquo; and
               &ldquo;include&rdquo; mean &ldquo;including, but not limited
-              to.&rdquo; If you are using the Service outside of Cambodia, these
-              Terms may not be applicable to you.
+              to.&rdquo;
             </p>
 
             <p>
@@ -341,7 +340,7 @@ export default function TermOfCondition() {
                 AVAILABLE.&rdquo; SUNTEL DISCLAIMS, TO THE MAXIMUM EXTENT
                 PERMITTED BY APPLICABLE LAW, ALL REPRESENTATIONS AND WARRANTIES,
                 EXPRESS, IMPLIED, OR STATUTORY, NOT EXPRESSLY SET OUT IN THESE
-                TERMS, INCLUDING THE IMPLIED WARRANTIES OF MERCHANT ABILITY,
+                TERMS, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY,
                 FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN
                 ADDITION, SUNTEL MAKES NO REPRESENTATION, WARRANTY, OR GUARANTEE
                 THAT THE SERVICE WILL BE UNINTERRUPTED OR ERROR-FREE. YOU AGREE
@@ -450,9 +449,17 @@ export default function TermOfCondition() {
             </h2>
             <p>
               Once a booking is confirmed through our App, cancellations are
-              strictly not permitted. We do not provide refunds, credits, or any
-              other form of compensation in the event that you wish to cancel a
-              booking.
+              generally not permitted. However, you may submit a request to
+              cancel a confirmed booking by contacting our Customer Service
+              team. Any cancellation request will be considered on a
+              case-by-case basis and is subject to our sole and absolute
+              discretion. We are under no obligation to approve any
+              cancellation request, and the submission of a request does not
+              guarantee that a cancellation will be permitted. If we approve a
+              cancellation request, we may determine, in our sole and absolute
+              discretion, whether to provide a refund, credit, or any other
+              form of compensation, and the amount (if any) of such refund,
+              credit, or compensation. Our decision shall be final.
             </p>
             <p>
               You may request to reschedule a confirmed booking subject to these
@@ -460,7 +467,9 @@ export default function TermOfCondition() {
               twenty-four (24) hours prior to the scheduled service time. Each
               booking may only be rescheduled a maximum of two (2) times, and
               any new service date selected must fall within one (1) month from
-              the original scheduled service date.
+              the original scheduled service date. For example, if your
+              original service date is 1 November, the latest permissible
+              rescheduled date is 1 December of the same year.
             </p>
             <p>
               If you wish to reschedule within twenty-four (24) hours of the
@@ -472,7 +481,8 @@ export default function TermOfCondition() {
               be accommodated.
             </p>
             <p>
-              If you do not attend the scheduled service and do not reschedule
+              If you do not attend the scheduled service and do not cancel
+              (where such cancellation has been approved by us) or reschedule
               the booking in accordance with this policy, the booking will be
               treated as a no-show. In such circumstances, all amounts paid will
               be forfeited and no refund, rescheduling, or credit will be
@@ -536,7 +546,7 @@ export default function TermOfCondition() {
               your Contact Information for us to process the complaint. Any
               other information relating to the incident should be provided for
               better understanding. We aim to acknowledge the receipt of your
-              complaint within 48 Hours and and provide a response or resolution
+              complaint within 48 Hours and provide a response or resolution
               within 7 business days, unless further investigation is required.
             </p>
 
