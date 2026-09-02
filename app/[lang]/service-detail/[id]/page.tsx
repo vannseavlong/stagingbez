@@ -170,7 +170,7 @@ export default async function ServiceDetailPage({ params }: { params: any }) {
                         price={cleanPrice || "0"}
                         priceText={it?.priceText}
                         bookNow={detail?.serviceType?.bookNow}
-                        href={`https://mobile.beasy.info/#/service/${detail?.categoryId}`}
+                        href="https://beasy.onelink.me/n7UZ/6tsirqzp"
                       />
                     </div>
                   );
