@@ -1,6 +1,11 @@
 {
   "id": "sectionA",
   "slides": [
+     {
+      "title": "Instant",
+      "image_landscape": "/images/hero/Desktop-Instant-Km.webp",
+      "image_vertical": "/images/hero/Mobile-Instant-Km.webp"
+    },
     {
       "title": "September 2026",
       "image_landscape": "/images/hero/Web-Sep-2026-KM.webp",

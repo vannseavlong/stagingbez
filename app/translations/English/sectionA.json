@@ -2,6 +2,11 @@
   "id": "sectionA",
   "slides": [
     {
+      "title": "Instant",
+      "image_landscape": "/images/hero/Desktop-Instant-En.webp",
+      "image_vertical": "/images/hero/Mobile-Instant-En.webp"
+    },
+    {
       "title": "September 2026",
       "image_landscape": "/images/hero/Web-Sep-2026-EN.webp",
       "image_vertical": "/images/hero/Mobile-Sep-2026-EN.webp"
