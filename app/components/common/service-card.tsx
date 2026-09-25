@@ -5,6 +5,7 @@ import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/app/contexts/LanguageContext";
 import { serviceHref } from "@/lib/services";
+import { useTranslate } from "@/app/hooks/useTranslate";
 
 interface ServiceCardProps {
   id: number | string;
@@ -21,26 +22,26 @@ export default function ServiceCard({
   onClick,
 }: ServiceCardProps) {
   const { currentLanguageCode } = useLanguage();
+  const { t } = useTranslate();
   return (
-    <div
-      className="flex flex-col text-left w-[250px]  flex-shrink-0"
+    <Link
+      href={serviceHref(currentLanguageCode, id)}
+      className="group flex flex-col text-left w-62.5 shrink-0 cursor-pointer"
       onClick={() => {
         try {
           trackEvent("service_card_click", { title });
         } catch {}
         if (onClick) onClick();
       }}
-      role={onClick ? "button" : undefined}
-      tabIndex={onClick ? 0 : undefined}
     >
       {/* Image */}
-      <div className="w-[250px] h-[250px] overflow-hidden  mb-6">
+      <div className="w-62.5 h-62.5 overflow-hidden  mb-6">
         <Image
           src={image}
           alt={title}
           width={250}
           height={250}
-          className="w-[250px] h-[250px] object-cover transition-transform duration-300 hover:scale-105"
+          className="w-62.5 h-62.5 object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </div>
 
@@ -50,23 +51,16 @@ export default function ServiceCard({
       </h3>
 
       {/* Description */}
-      <p className="text-black text-[16px] md:text-[16px] leading-[28px] opacity-80 ">
+      <p className="text-black text-[16px] md:text-[16px] leading-7 opacity-80 ">
         {description}
       </p>
 
       {/* View More link */}
       <div className="mt-4">
-        <Link
-          href={serviceHref(currentLanguageCode, id)}
-          onClick={(e) => {
-            // prevent parent click handlers (analytics/onClick) from also firing
-            e.stopPropagation();
-          }}
-          className="view-more text-sm"
-        >
-          View More
-        </Link>
+        <span className="view-more text-sm">
+          {t("service.header.viewMore", "View More")}
+        </span>
       </div>
-    </div>
+    </Link>
   );
 }

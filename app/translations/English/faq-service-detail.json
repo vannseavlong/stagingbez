@@ -1,4 +1,48 @@
 {
+  "9": {
+    "header": {
+      "subtitle": "FAQ",
+      "title": "Everything You Need to Know",
+      "description": "Quick answers to your most common questions–so you can book, manage, and enjoy our cleaning service with ease."
+    },
+    "items": [
+      {
+        "id": "1",
+        "question": "What is Instant Cleaning?",
+        "answer": "Instant Cleaning is bEasy's flexible hourly cleaning service. Instead of choosing a fixed cleaning package, simply book the cleaning time you need and tell the cleaner which areas or tasks to prioritize."
+      },
+      {
+        "id": "2",
+        "question": "Can I choose what gets cleaned?",
+        "answer": "Yes. You can tell the cleaner which areas and cleaning tasks you'd like them to prioritize."
+      },
+      {
+        "id": "3",
+        "question": "Can 1 hour clean my whole home?",
+        "answer": "It depends on the size and condition of your home and the tasks you request. For a 1-hour booking, we recommend prioritizing the cleaning tasks you need most."
+      },
+      {
+        "id": "4",
+        "question": "What if I need more than 1 hour?",
+        "answer": "You can book more cleaning hours based on how much cleaning you need done."
+      },
+      {
+        "id": "5",
+        "question": "Is Instant Cleaning the same as General Cleaning?",
+        "answer": "No. General Cleaning follows bEasy's standard home cleaning scope. Instant Cleaning is more flexible—you decide what needs cleaning, and the cleaner works on it within your booked time."
+      },
+      {
+        "id": "6",
+        "question": "Is Instant Cleaning suitable for heavy stains or deep cleaning?",
+        "answer": "For heavy stains, detailed cleaning, move-in/move-out cleaning, or homes that need intensive cleaning, we recommend choosing Deep Cleaning."
+      },
+      {
+        "id": "7",
+        "question": "Will the cleaner bring cleaning supplies and equipment?",
+        "answer": "Please check the booking options in the bEasy app to see which cleaning supplies and equipment are included with your selected service."
+      }
+    ]
+  },
   "1": {
     "header": {
       "subtitle": "FAQ",

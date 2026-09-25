@@ -1,4 +1,41 @@
 {
+  "9": {
+    "id": 9,
+    "header": {
+      "subtitle": "WHY CHOOSE US",
+      "title": "Why You'll Love Instant Cleaning",
+      "description": "Fast, flexible cleaning arranged around what you actually need. You decide what to clean first, and our cleaners get to work right away.",
+      "Imagebg": "/images/serviceDetail/Instant/Instant-bg.webp"
+    },
+    "item-icons": [
+      "/images/about/Quick_Booking.webp",
+      "/images/about/Flexible_Schedule.webp",
+      "/images/about/Reliable_Everytime.webp",
+      "/images/about/Professional_Cleaner.webp"
+    ],
+    "items": [
+      {
+        "key": "choose",
+        "title": "You Choose What Gets Cleaned",
+        "description": "Decide which areas or tasks matter most. Just tell our cleaner where you'd like them to start."
+      },
+      {
+        "key": "hourly",
+        "title": "Pay by the Hour",
+        "description": "No need to book a full cleaning package. From just $15 for 1 hour, and you can add more hours whenever you need more cleaning time."
+      },
+      {
+        "key": "quick",
+        "title": "Fast & Convenient",
+        "description": "Perfect for last-minute cleaning, unexpected guests, or when your home needs a quick tidy-up and refresh."
+      },
+      {
+        "key": "trained",
+        "title": "Trained bEasy Cleaners",
+        "description": "Served by trained and vetted bEasy cleaners, with the added flexibility of hourly cleaning."
+      }
+    ]
+  },
   "1": {
     "id": 1,
     "header": {

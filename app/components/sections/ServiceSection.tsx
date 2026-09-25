@@ -12,10 +12,16 @@ const Service = () => {
 
   const serviceSection = getSection("service") as {
     header?: { subtitle?: string; title?: string; description?: string };
-    items?: Array<{ key: string; title?: string; description?: string }>;
+    items?: Array<{
+      id?: number;
+      key: string;
+      title?: string;
+      description?: string;
+    }>;
   };
 
   const imageMap: Record<string, string> = {
+    instantCleaning: "/images/serviceDetail/Instant/Instant.webp",
     generalCleaning: "/images/services/general.webp",
     deepCleaning: "/images/services/deep.webp",
     officeCleaning: "/images/services/office.webp",
@@ -31,6 +37,7 @@ const Service = () => {
   )
     .filter((it) => it.key !== "laundry")
     .map((it) => ({
+      id: it.id,
       key: it.key,
       image: imageMap[it.key] || "/images/services/general.webp",
       title: it.title || "",
@@ -111,7 +118,7 @@ const Service = () => {
                   className="flex-shrink-0 w-[250px] snap-start"
                 >
                   <ServiceCard
-                    id={idx + 1}
+                    id={item.id ?? idx + 1}
                     image={item.image}
                     title={item.title}
                     description={item.description}

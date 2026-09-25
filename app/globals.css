@@ -142,7 +142,8 @@
   color: #6b7280; /* tailwind gray-500 */
   transition: color 0.2s ease, background 0.2s ease;
 }
-.view-more:hover {
+.view-more:hover,
+.group:hover .view-more {
   background: var(--beasy-gradient);
   background-clip: text;
   -webkit-background-clip: text;

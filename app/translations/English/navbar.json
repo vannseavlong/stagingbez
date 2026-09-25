@@ -27,6 +27,10 @@
     "aboutUs": "About us",
     "OurServices": [
       {
+        "id": 9,
+        "name": "Instant Cleaning"
+      },
+      {
         "id": 1,
         "name": "General Cleaning"
       },

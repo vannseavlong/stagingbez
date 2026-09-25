@@ -1,4 +1,59 @@
 {
+  "9": {
+    "id": 9,
+    "categoryId": 1,
+    "banner": {
+      "title": "即时清洁服务",
+      "description": "想快速清洁一下，又不想预订完整的清洁套餐？使用 bEasy Instant Cleaning 即时清洁服务，您可以按小时预订，并自由选择需要清洁的区域和任务。",
+      "landscape": "/images/serviceDetail/Instant/Instant-Hero.webp",
+      "portrait": "/images/serviceDetail/Instant/Instant-Hero-Mobile1.webp",
+      "downloadButton": true
+    },
+    "taskInfo": {
+      "imageSrc": "/images/serviceDetail/Instant/Instant-Task.webp",
+      "title": "清洁服务包括哪些任务？",
+      "description": "您决定优先事项，我们会在您预订的时间内尽可能完成更多清洁工作。实际完成的清洁工作量将取决于区域的实际状况以及您所要求的清洁任务。",
+      "subtitle": "在您预订的时间内，可以选择希望清洁人员优先处理的任务："
+    },
+    "taskList": [
+      {
+        "title": "可选清洁任务",
+        "items": [
+          "扫地和拖地",
+          "吸尘",
+          "除尘和擦拭表面",
+          "清洁浴室",
+          "清洁厨房台面及表面",
+          "洗碗",
+          "清洁卧室",
+          "清洁客厅及生活区域",
+          "日常整理",
+          "其他标准家庭清洁工作"
+        ]
+      }
+    ],
+    "serviceType": {
+      "subtitle": "服务价格",
+      "title": "简单灵活的小时制清洁",
+      "bookNow": "立即预订",
+      "items": [
+        {
+          "key": "Instant1",
+          "description": "Instant Cleaning",
+          "imageSrc": "/images/services/instant-cleaning.webp",
+          "priceText": "1 小时",
+          "price": "$15"
+        },
+        {
+          "key": "Instant2",
+          "description": "Instant Cleaning",
+          "imageSrc": "/images/services/instant-cleaning.webp",
+          "priceText": "2 小时",
+          "price": "$30"
+        }
+      ]
+    }
+  },
   "1": {
     "id": 1,
     "categoryId": 1,

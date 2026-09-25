@@ -30,6 +30,10 @@
     ],
     "services": [
       {
+        "key": "instantCleaning",
+        "title": "即时清洁"
+      },
+      {
         "key": "generalCleaning",
         "title": "一般清洁"
       },

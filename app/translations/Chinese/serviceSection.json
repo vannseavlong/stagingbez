@@ -3,9 +3,16 @@
   "header": {
     "subtitle": "我们的服务",
     "title": "您需要的所有家居护理服务，一站式解决",
-    "description": ""
+    "description": "",
+    "viewMore": "查看更多"
   },
   "items": [
+    {
+      "id": 9,
+      "key": "instantCleaning",
+      "title": "即时清洁",
+      "description": "想快速清洁一下？bEasy 按小时预订，$15 起，自由选择需要清洁的区域和任务。"
+    },
     {
       "id": 1,
       "key": "generalCleaning",

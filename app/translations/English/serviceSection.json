@@ -3,9 +3,16 @@
   "header": {
     "subtitle": "OUR SERVICES",
     "title": "Every Homecare Service You Need, All in One Place",
-    "description": ""
+    "description": "",
+    "viewMore": "View More"
   },
   "items": [
+    {
+      "id": 9,
+      "key": "instantCleaning",
+      "title": "Instant Cleaning",
+      "description": "Need a quick clean? Book bEasy by the hour from $15 and choose exactly which areas and tasks to focus on."
+    },
     {
       "id": 1,
       "key": "generalCleaning",

@@ -12,6 +12,7 @@ export const SERVICE_SLUGS: Record<number, string> = {
   6: "washing-machine-cleaning",
   7: "post-renovation-cleaning",
   8: "ac-cleaning",
+  9: "instant-cleaning",
 };
 
 export function getServiceSlug(id: number | string): string | undefined {

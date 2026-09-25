@@ -30,6 +30,10 @@
     ],
     "services": [
       {
+        "key": "instantCleaning",
+        "title": "Instant Cleaning"
+      },
+      {
         "key": "generalCleaning",
         "title": "General Cleaning"
       },

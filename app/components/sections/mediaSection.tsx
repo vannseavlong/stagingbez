@@ -97,7 +97,7 @@ export default function Media({
                   {article.body || "No description available."}
                 </p>
                 <span className="text-beasy-gradient text-sm font-medium inline-flex items-center gap-1">
-                  Read more
+                  {t("media.header.readMore", "Read More")}
                 </span>
               </div>
             </Link>

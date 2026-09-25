@@ -1,4 +1,41 @@
 {
+  "9": {
+    "id": 9,
+    "header": {
+      "subtitle": "为什么选择我们",
+      "title": "为什么您会喜欢 Instant Cleaning",
+      "description": "快速、灵活的清洁服务，根据您的实际需求安排。您决定优先清洁的内容，我们的清洁人员马上开始工作。",
+      "Imagebg": "/images/serviceDetail/Instant/Instant-bg.webp"
+    },
+    "item-icons": [
+      "/images/about/Quick_Booking.webp",
+      "/images/about/Flexible_Schedule.webp",
+      "/images/about/Reliable_Everytime.webp",
+      "/images/about/Professional_Cleaner.webp"
+    ],
+    "items": [
+      {
+        "key": "choose",
+        "title": "想清洁哪里，由您决定",
+        "description": "您可以决定哪些区域或清洁任务最重要。只需告诉我们的清洁人员您希望从哪里开始即可。"
+      },
+      {
+        "key": "hourly",
+        "title": "按小时计费",
+        "description": "无需预订完整的清洁套餐。1 小时仅需 $15 起，如果需要更多清洁时间，还可以按需增加小时数。"
+      },
+      {
+        "key": "quick",
+        "title": "快速又方便",
+        "description": "非常适合临时清洁、客人突然到访，或家里需要快速整理和焕新的时候。"
+      },
+      {
+        "key": "trained",
+        "title": "专业培训的 bEasy 清洁人员",
+        "description": "由经过培训和审核的 bEasy 清洁人员提供服务，同时享受更加灵活的小时制清洁方式。"
+      }
+    ]
+  },
   "1": {
     "id": 1,
     "header": {

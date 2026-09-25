@@ -27,6 +27,10 @@
     "aboutUs": "关于我们",
     "OurServices": [
       {
+        "id": 9,
+        "name": "即时清洁"
+      },
+      {
         "id": 1,
         "name": "日常清洁"
       },

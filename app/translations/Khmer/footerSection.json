@@ -30,6 +30,10 @@
     ],
     "services": [
       {
+        "key": "instantCleaning",
+        "title": "សម្អាតរហ័ស"
+      },
+      {
         "key": "generalCleaning",
         "title": "សំអាតទូទៅ"
       },

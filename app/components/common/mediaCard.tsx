@@ -7,6 +7,7 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
+import { useTranslate } from "@/app/hooks/useTranslate";
 
 interface MediaCardProps {
   image: string;
@@ -21,6 +22,7 @@ export default function MediaCard({
   title,
   body,
 }: MediaCardProps) {
+  const { t } = useTranslate();
   return (
     <Card className="text-black bg-transparent shadow-none border-0 overflow-hidden">
       {/* Image */}
@@ -59,7 +61,7 @@ export default function MediaCard({
           type="button"
           className="flex items-center text-[14px] gap-2 view-more transition-colors font-medium"
         >
-          {"Read More"}
+          {t("media.header.readMore", "Read More")}
           {/* <img 
     src={arrowright} 
     alt="arrow right" 
