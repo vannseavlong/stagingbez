@@ -1,5 +1,11 @@
-"use client";
-
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import serviceEn from "@/app/translations/English/serviceSection.json";
+import serviceKm from "@/app/translations/Khmer/serviceSection.json";
+import serviceZh from "@/app/translations/Chinese/serviceSection.json";
+import aboutEn from "@/app/translations/English/aboutUs.json";
+import aboutKm from "@/app/translations/Khmer/aboutUs.json";
+import aboutZh from "@/app/translations/Chinese/aboutUs.json";
 import HeroSection from "../components/sections/HeroSection";
 import SeenOnSection from "../components/sections/SeenOnSection";
 import InstallSection from "../components/sections/InstallAppSection";
@@ -12,6 +18,20 @@ import HowItWorkBlog from "../components/sections/HowItWorkBlog";
 import HomeMedia from "../components/sections/homeMedia";
 import Stats from "../components/sections/Stats";
 // import Media from "../components/sections/mediaSection";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const service = { en: serviceEn, km: serviceKm, zh: serviceZh }[lang] ?? serviceEn;
+  const about = { en: aboutEn, km: aboutKm, zh: aboutZh }[lang] ?? aboutEn;
+  return pageMetadata(lang, "", {
+    title: service.header.title,
+    description: about.header.description,
+  });
+}
 
 export default function Home() {
   return (

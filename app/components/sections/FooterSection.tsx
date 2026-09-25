@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useLanguage } from "@/app/contexts/LanguageContext";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { trackEvent } from "@/lib/analytics";
+import { serviceHref } from "@/lib/services";
 
 export default function FooterSection() {
   const { currentLanguageCode } = useLanguage();
@@ -214,7 +215,7 @@ export default function FooterSection() {
                         return (
                           <li key={s.key ?? String(s.id)}>
                             <Link
-                              href={`/${currentLanguageCode}/service-detail/${resolvedId}`}
+                              href={serviceHref(currentLanguageCode, resolvedId)}
                               className="hover:underline text-[16px]  transition-colors"
                             >
                               {s.title}

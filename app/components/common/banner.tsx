@@ -58,6 +58,7 @@ export default function Banner({
                   src={s.portrait}
                   alt={s.alt || title || "banner"}
                   fill
+                  priority={i === 0}
                   sizes="(max-width: 1024px) 100vw, 100vw"
                   style={{ objectFit: "cover" }}
                   className="block lg:hidden"
@@ -69,6 +70,7 @@ export default function Banner({
                 src={s.landscape}
                 alt={s.alt || title || "banner"}
                 fill
+                priority={i === 0}
                 sizes="(max-width: 1024px) 100vw, 100vw"
                 style={{ objectFit: "cover" }}
                 className="hidden lg:block"

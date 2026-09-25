@@ -13,19 +13,93 @@ import serviceDetailAboutEn from "@/app/translations/English/serviceDetailAbout.
 import FAQServiceDetail from "@/app/components/sections/faq-service-detail";
 import InstallSection from "@/app/components/sections/InstallAppSection";
 import { ContainWrapper } from "@/app/components/layout";
+import type { Metadata } from "next";
+import { LOCALES, SITE_URL, defaultOgImage, localeAlternates, ogLocale } from "@/lib/seo";
+import { SERVICE_SLUGS, getServiceIdBySlug } from "@/lib/services";
 
-export default async function ServiceDetailPage({ params }: { params: any }) {
-  const awaitedParams = await params;
-  const languageCode = String(awaitedParams?.lang || "en");
-  const languageMap: Record<string, any> = {
-    en: serviceDetailEn,
-    km: serviceDetailKm,
-    zh: serviceDetailZh,
+type Params = Promise<{ lang: string; slug: string }>;
+
+const serviceDetailMap: Record<string, any> = {
+  en: serviceDetailEn,
+  km: serviceDetailKm,
+  zh: serviceDetailZh,
+};
+
+// Resolve the route's slug to the service id and its translated detail entry
+function getServiceDetail(lang: string, slug: string) {
+  const id = getServiceIdBySlug(slug);
+  if (id === undefined) return { id, detail: null };
+  const serviceDetail = serviceDetailMap[lang] || serviceDetailEn;
+  return { id, detail: serviceDetail?.[String(id)] ?? null };
+}
+
+// "<Service> in Phnom Penh", phrased naturally per language, for local search
+function localTitle(lang: string, service: string): string {
+  if (lang === "km") return `${service} នៅភ្នំពេញ`;
+  if (lang === "zh") return `金边${service}`;
+  return `${service} in Phnom Penh`;
+}
+
+export function generateStaticParams() {
+  return LOCALES.flatMap((lang) =>
+    Object.values(SERVICE_SLUGS).map((slug) => ({ lang, slug }))
+  );
+}
+
+// Unknown slugs 404 instead of rendering on demand
+export const dynamicParams = false;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Params;
+}): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const { detail } = getServiceDetail(lang, slug);
+  if (!detail) return {};
+
+  const title = `${localTitle(lang, detail.banner?.title ?? "")} | bEasy`;
+  const description: string = detail.banner?.description ?? "";
+  const image = detail.banner?.landscape;
+  const url = `${SITE_URL}/${lang}/services/${slug}`;
+
+  return {
+    title,
+    description,
+    alternates: localeAlternates(lang, `/services/${slug}`),
+    openGraph: {
+      type: "website",
+      siteName: "bEasy Cambodia",
+      locale: ogLocale(lang),
+      url,
+      title,
+      description,
+      images: image
+        ? [{ url: image, alt: detail.banner?.title }]
+        : [defaultOgImage(lang)],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image ?? defaultOgImage(lang).url],
+    },
   };
+}
 
-  // Select the translation data for the route's language
-  const serviceDetail = languageMap[languageCode] || serviceDetailEn;
-  const currentId = Number(awaitedParams?.id ?? NaN);
+export default async function ServiceDetailPage({
+  params,
+}: {
+  params: Params;
+}) {
+  const { lang: languageCode, slug } = await params;
+  const { id, detail } = getServiceDetail(languageCode, slug);
+
+  if (id === undefined || !detail) {
+    // No matching service detail for this slug — show Next.js 404 page
+    notFound();
+  }
+  const currentId = id;
 
   // Load the service-detail-specific 'about' translations for the route
   const serviceDetailAboutMap: Record<string, any> = {
@@ -38,32 +112,27 @@ export default async function ServiceDetailPage({ params }: { params: any }) {
   const serviceDetailAbout =
     serviceDetailAboutMap[languageCode] || serviceDetailAboutEn;
   const aboutEntry = serviceDetailAbout?.[String(currentId)] ?? null;
-  let detail: any = null;
-  if (Array.isArray(serviceDetail)) {
-    detail = serviceDetail.find((s: any) => Number(s.id) === currentId) ?? null;
-  } else if (serviceDetail && typeof serviceDetail === "object") {
-    // Prefer keyed lookup when present: serviceDetail["3"]
-    const key = String(currentId);
-    if (Object.prototype.hasOwnProperty.call(serviceDetail, key)) {
-      detail = serviceDetail[key];
-    } else if (
-      typeof (serviceDetail as any).id !== "undefined" &&
-      Number((serviceDetail as any).id) === currentId
-    ) {
-      // Backwards-compatible single-object shape
-      detail = serviceDetail;
-    } else {
-      detail = null;
-    }
-  }
 
-  if (!detail) {
-    // No matching service detail for this id — show Next.js 404 page
-    notFound();
-  }
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: detail.banner?.title,
+    description: detail.banner?.description,
+    serviceType: detail.banner?.title,
+    url: `${SITE_URL}/${languageCode}/services/${slug}`,
+    image: detail.banner?.landscape
+      ? `${SITE_URL}${detail.banner.landscape}`
+      : undefined,
+    areaServed: { "@type": "Country", name: "Cambodia" },
+    provider: { "@id": `${SITE_URL}/#business` },
+  };
 
   return (
     <div className="font-sans min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
       <main>
         {/* Background container with max-width */}
         <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full lg:max-w-360 h-full -z-10 px-6 md:px-8 lg:px-16 ">

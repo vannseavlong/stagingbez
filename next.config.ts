@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import { SERVICE_SLUGS } from "./lib/services";
+import { getMediaSlug } from "./lib/media";
+import mediaEn from "./app/translations/English/media.json";
 
 const nextConfig: NextConfig = {
   images: {
@@ -15,6 +18,21 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: true,
   poweredByHeader: false,
+  // Old numeric service URLs (/km/service-detail/3) -> slug URLs (/km/services/office-cleaning)
+  // Old numeric media URLs (/km/media-detail/3) -> slug URLs (/km/media/general-cleaning-vs-deep-cleaning)
+  async redirects() {
+    const services = Object.entries(SERVICE_SLUGS).map(([id, slug]) => ({
+      source: `/:lang(en|km|zh)/service-detail/${id}`,
+      destination: `/:lang/services/${slug}`,
+      permanent: true,
+    }));
+    const media = mediaEn.articles.map((a) => ({
+      source: `/:lang(en|km|zh)/media-detail/${a.id}`,
+      destination: `/:lang/media/${getMediaSlug(a.id)}`,
+      permanent: true,
+    }));
+    return [...services, ...media];
+  },
 };
 
 export default nextConfig;

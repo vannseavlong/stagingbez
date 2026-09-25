@@ -99,7 +99,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Deep/DeepCLN-Task.webp",
       "title": "您的清洁任务包括哪些？",
-      "description": "PLACEHOLDER - 替换为服务 ID 2 的完整描述。",
+      "description": "用 bEasy 的深度清洁开始全新生活——我们处理隐藏的污垢和污垢，让您的空间恢复最佳状态。",
       "subtitle": "流程信息"
     },
     "taskList": [
@@ -188,7 +188,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/General/GenCLN-Task.webp",
       "title": "您的清洁任务包括哪些？",
-      "description": "PLACEHOLDER - 替换为服务 ID 3 的完整描述。",
+      "description": "用 bEasy 的办公室清洁让您的工作场所焕发光彩——回到一个清新的空间，让每个人都能集中精力，做到最好。",
       "subtitle": "流程信息"
     },
     "taskList": [
@@ -303,7 +303,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Pest/Pest-Task.webp",
       "title": "您的清洁任务包括哪些？",
-      "description": "PLACEHOLDER - 替换为服务 ID 5 的完整描述。",
+      "description": "用我们安全、强力的喷洒和烟雾告别蚊子——保护您和您所爱的人免受登革热和其他病毒的侵害。",
       "subtitle": "流程信息"
     },
     "taskList": [
@@ -379,7 +379,7 @@
     "taskInfo": {
       "imageSrc": "/images/services/washing.webp",
       "title": "您的清洁任务包括哪些？",
-      "description": "PLACEHOLDER - 替换为服务 ID 6 的完整描述。",
+      "description": "预约洗衣机清洁以去除霉菌和污垢。让您的洗衣机保持卫生、无异味、使用寿命更长——全部通过我们的应用程序。",
       "subtitle": "流程信息"
     },
     "taskList": [
@@ -478,7 +478,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Renovate/Reno-Task.webp",
       "title": "您的清洁任务包括哪些？",
-      "description": "PLACEHOLDER - 替换为服务 ID 7 的完整描述。",
+      "description": "刚翻新完？通过我们的应用程序在金边预订翻新后清洁服务。我们清除灰尘、油漆和碎屑，让您的空间准备就绪，可以入住。",
       "subtitle": "流程信息"
     },
     "taskList": [
@@ -596,7 +596,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/AC/AC-Task.webp",
       "title": "您的清洁任务包括哪些？",
-      "description": "PLACEHOLDER - 替换为服务 ID 8 的完整描述。",
+      "description": "通过我们在金边的空调清洁服务，保持凉爽和能源效率。通过我们的应用程序按需获取更清洁的空气、更快的制冷和更低的账单。",
       "subtitle": "流程信息"
     },
     "taskList": [

@@ -32,9 +32,9 @@ export default function HowItWorkBlog() {
               {header.subtitle || "HOW IT WORKS"}
             </div>
 
-            <h1 className="text-[24px] md:text-[32px] font-bold text-[#1a1a1a] mb-6 font-sans">
+            <h2 className="text-[24px] md:text-[32px] font-bold text-[#1a1a1a] mb-6 font-sans">
               {header.title || "Effortless Clean, Every Time"}
-            </h1>
+            </h2>
 
             <p className="text-[16px] md:text-[18px] font-medium text-[#1a1a1a] max-w-2xl mx-auto mb-0 lg:mb-20 font-sans">
               {header.description ||

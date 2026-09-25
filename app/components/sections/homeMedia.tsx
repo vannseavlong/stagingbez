@@ -5,6 +5,7 @@ import Link from "next/link";
 import MediaCard from "../common/mediaCard";
 // import { Button } from "../ui/button";
 import { useLanguage } from "@/app/contexts/LanguageContext";
+import { mediaHref } from "@/lib/media";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { sortByLatest } from "@/lib/utils";
 
@@ -55,7 +56,7 @@ export default function HomeMedia() {
         {itemsToShow.map((item, index) => (
           <Link
             key={item?.id ?? index}
-            href={`/${currentLanguageCode}/media-detail/${item?.id ?? index}`}
+            href={mediaHref(currentLanguageCode, item?.id ?? index)}
             className="hover:opacity-90 transition shrink-0 w-[75vw] sm:w-[55vw] md:w-75 lg:w-[384px]"
             data-aos="fade-up"
             data-aos-delay={index * 150}

@@ -3,10 +3,15 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/app/contexts/LanguageContext";
+import { mediaHref } from "@/lib/media";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { sortByLatest } from "@/lib/utils";
 
-export default function Media() {
+export default function Media({
+  titleAs: TitleTag = "h2",
+}: {
+  titleAs?: "h1" | "h2";
+}) {
   const { currentLanguageCode } = useLanguage();
   // const { getSection } = useTranslate();
 
@@ -40,9 +45,9 @@ export default function Media() {
         >
           {subtitle}
         </span>
-        <h2 className="text-[24px] md:text-[32px] font-bold text-black">
+        <TitleTag className="text-[24px] md:text-[32px] font-bold text-black">
           {mediaSection?.header?.title}
-        </h2>
+        </TitleTag>
         <p className="mt-4 text-[16px] md:text-[18px] text-black/90">
           {mediaSection?.header?.description || ""}
         </p>
@@ -53,9 +58,7 @@ export default function Media() {
       {/* Article list */}
       <div className="flex flex-col gap-12 max-w-6xl mx-auto px-6">
         {itemsToShow.map((article, index) => {
-          const href = `/${currentLanguageCode}/media-detail/${
-            article.id ?? index
-          }`;
+          const href = mediaHref(currentLanguageCode, article.id ?? index);
           return (
             <Link
               key={article.id ?? index}

@@ -1,14 +1,11 @@
-"use client";
-
-import { useSearchParams } from "next/navigation";
 import FooterSection from "../sections/FooterSection";
 
 export default function SiteFooter() {
-  // Render the updated FooterSection so layout uses the intended footer UI
-  const searchParams = useSearchParams();
-  const embed = searchParams.get('embed');
-  // console.log('embed: ', embed);
-  const isEmbed = embed === 'true';
-  if (isEmbed) return null
-  return <FooterSection />;
+  // Render the updated FooterSection so layout uses the intended footer UI.
+  // Hidden in in-app embed mode (?embed=true) via `embed-hide`; see app/[lang]/layout.tsx.
+  return (
+    <div className="embed-hide">
+      <FooterSection />
+    </div>
+  );
 }

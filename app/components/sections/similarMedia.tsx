@@ -3,6 +3,7 @@
 import Link from "next/link";
 import MediaCard from "../common/mediaCard";
 import { useLanguage } from "@/app/contexts/LanguageContext";
+import { mediaHref } from "@/lib/media";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { sortByLatest } from "@/lib/utils";
 
@@ -38,7 +39,7 @@ export default function SimilarMedia({
     <section className="bg-white md:py-5 py-5">
       <div className="mb-5" data-aos="fade-down">
         <h2 className="lg:text-[24px] text-xl font-bold text-black font-inter ">
-          You Might Also Like
+          {mediaSection?.header?.similarTitle || "You Might Also Like"}
         </h2>
       </div>
 
@@ -46,7 +47,7 @@ export default function SimilarMedia({
         {itemsToShow.map((item, index) => (
           <Link
             key={item?.id ?? index}
-            href={`/${currentLanguageCode}/media-detail/${item?.id ?? index}`}
+            href={mediaHref(currentLanguageCode, item?.id ?? index)}
             className="hover:opacity-90 transition block"
             data-aos="fade-up"
             data-aos-delay={index * 120}

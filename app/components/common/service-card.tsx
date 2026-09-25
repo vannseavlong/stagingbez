@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/app/contexts/LanguageContext";
+import { serviceHref } from "@/lib/services";
 
 interface ServiceCardProps {
   id: number | string;
@@ -56,7 +57,7 @@ export default function ServiceCard({
       {/* View More link */}
       <div className="mt-4">
         <Link
-          href={`/${currentLanguageCode}/service-detail/${id}`}
+          href={serviceHref(currentLanguageCode, id)}
           onClick={(e) => {
             // prevent parent click handlers (analytics/onClick) from also firing
             e.stopPropagation();

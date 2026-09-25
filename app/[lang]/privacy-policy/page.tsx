@@ -1,18 +1,9 @@
-"use client";
-
-import { useSearchParams } from "next/navigation";
-
 export default function PrivacyPolicy() {
-  const searchParams = useSearchParams();
-  const embed = searchParams.get("embed");
-  const isEmbed = embed === "true";
-
+  // `embed-px-0` removes side padding on mobile in in-app embed mode (?embed=true)
   return (
     <div>
       <div
-        className={`min-h-screen bg-white flex justify-center py-12 ${
-          isEmbed ? "px-0" : "px-4"
-        } sm:px-6 lg:px-8 font-sans`}
+        className="embed-px-0 min-h-screen bg-white flex justify-center py-12 px-4 sm:px-6 lg:px-8 font-sans"
       >
         <div className="w-full max-w-4xl p-8 lg:p-12 min-w-0 wrap-break-word">
           <header className="border-b pb-6 mb-8">

@@ -329,3 +329,13 @@ img {
 }
 
 /* Removed body-level restrictions - all elements are fully interactive by default */
+
+/* In-app embed mode (?embed=true) — flag set by the inline script in app/[lang]/layout.tsx */
+html[data-embed="true"] .embed-hide {
+  display: none !important;
+}
+@media (max-width: 639.98px) {
+  html[data-embed="true"] .embed-px-0 {
+    padding-inline: 0;
+  }
+}

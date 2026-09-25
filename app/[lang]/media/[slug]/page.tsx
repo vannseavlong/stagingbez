@@ -1,17 +1,22 @@
-"use client";
-import { useParams } from "next/navigation";
 import Image from "next/image";
-import { useTranslate } from "@/app/hooks/useTranslate";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import SimilarMedia from "@/app/components/sections/similarMedia";
 import InstallSection from "@/app/components/sections/InstallAppSection";
 import { ReactNode } from "react";
-import { sortByLatest } from "@/lib/utils";
+import { parseSortDate } from "@/lib/utils";
+import { LOCALES, SITE_URL, defaultOgImage, localeAlternates, ogLocale } from "@/lib/seo";
+import { getAllMediaSlugs, getMediaIdBySlug } from "@/lib/media";
+import mediaEn from "@/app/translations/English/media.json";
+import mediaKm from "@/app/translations/Khmer/media.json";
+import mediaZh from "@/app/translations/Chinese/media.json";
 
 interface MediaArticle {
   id?: number;
   image?: string;
   images?: string[] | string;
   date?: string;
+  sortDate?: string;
   title?: string;
   description?: string;
   body?: string;
@@ -24,30 +29,112 @@ interface MediaArticle {
   highlight?: string;
 }
 
-export default function MediaDetail() {
-  const params = useParams();
-  const { getSection } = useTranslate();
+type Params = Promise<{ lang: string; slug: string }>;
 
-  const idParam = params?.id;
-  const idNum = idParam ? Number(idParam) : NaN;
+const mediaMap: Record<string, { articles?: MediaArticle[] }> = {
+  en: mediaEn,
+  km: mediaKm,
+  zh: mediaZh,
+};
 
-  const mediaSection = getSection("media") as any;
-  const translatedArticles: MediaArticle[] = Array.isArray(
-    mediaSection?.articles
+// Resolve the slug to the article in the route's language (English fallback)
+function getArticle(lang: string, slug: string): MediaArticle | undefined {
+  const id = getMediaIdBySlug(slug);
+  if (id === undefined) return undefined;
+  const find = (articles?: MediaArticle[]) =>
+    articles?.find((a) => Number(a?.id) === id);
+  return find(mediaMap[lang]?.articles) ?? find(mediaEn.articles);
+}
+
+function excerpt(article: MediaArticle): string {
+  const text = String(
+    article.highlight || article.body || article.description || ""
   )
-    ? (sortByLatest(mediaSection.articles as any) as MediaArticle[])
-    : [];
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length > 160 ? `${text.slice(0, 157).trimEnd()}...` : text;
+}
 
-  const article: MediaArticle | any =
-    translatedArticles.find((a) => Number(a?.id) === idNum);
+export function generateStaticParams() {
+  return LOCALES.flatMap((lang) =>
+    getAllMediaSlugs().map((slug) => ({ lang, slug }))
+  );
+}
+
+// Unknown slugs 404 instead of rendering on demand
+export const dynamicParams = false;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Params;
+}): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const article = getArticle(lang, slug);
+  if (!article) return {};
+
+  const title = `${article.title} | bEasy Cambodia`;
+  const description = excerpt(article);
+  const images = article.image
+    ? [{ url: article.image, alt: article.title }]
+    : [defaultOgImage(lang)];
+
+  return {
+    title,
+    description,
+    alternates: localeAlternates(lang, `/media/${slug}`),
+    openGraph: {
+      type: "article",
+      siteName: "bEasy Cambodia",
+      locale: ogLocale(lang),
+      url: `${SITE_URL}/${lang}/media/${slug}`,
+      title,
+      description,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [article.image ?? defaultOgImage(lang).url],
+    },
+  };
+}
+
+export default async function MediaDetail({ params }: { params: Params }) {
+  const { lang, slug } = await params;
+  const article = getArticle(lang, slug);
 
   if (!article) {
-    return (
-      <div className="text-center py-24">
-        <p className="text-gray-600">Article not found.</p>
-      </div>
-    );
+    notFound();
   }
+
+  // parseSortDate returns local midnight; format as a plain date so the
+  // build machine's timezone can't shift it to the previous day
+  const publishedMs = parseSortDate(article.sortDate);
+  const publishedDate = publishedMs ? new Date(publishedMs) : null;
+  const published = publishedDate
+    ? `${publishedDate.getFullYear()}-${String(publishedDate.getMonth() + 1).padStart(2, "0")}-${String(publishedDate.getDate()).padStart(2, "0")}`
+    : undefined;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: excerpt(article),
+    image: article.image ? `${SITE_URL}${article.image}` : undefined,
+    datePublished: published,
+    inLanguage: lang,
+    mainEntityOfPage: `${SITE_URL}/${lang}/media/${slug}`,
+    author: { "@type": "Organization", name: "bEasy Cambodia", url: SITE_URL },
+    publisher: {
+      "@type": "Organization",
+      name: "bEasy Cambodia",
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/images/bEasy_logo.png`,
+      },
+    },
+  };
 
   // Build paragraphs: prefer body, fall back to description
   const rawBody: string = String(article.body || article.description || "");
@@ -58,6 +145,10 @@ export default function MediaDetail() {
 
   return (
     <section className="bg-white text-black py-12 lg:py-20 md:py-16 pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <div className="max-w-[1440px] mx-auto px-6 md:px-30 lg:px-75">
         {/* Hero Image */}
         {article.image && (

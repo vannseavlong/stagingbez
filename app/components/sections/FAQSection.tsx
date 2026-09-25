@@ -22,7 +22,9 @@ type FAQTranslation = {
   faqs?: FAQTranslationCategory[];
 };
 
-const FAQSection: React.FC = () => {
+const FAQSection: React.FC<{ titleAs?: "h1" | "h2" }> = ({
+  titleAs: TitleTag = "h2",
+}) => {
   const { getSection } = useTranslate();
   const [openFAQs, setOpenFAQs] = useState<number[]>([]);
   const [showAll, setShowAll] = useState(false);
@@ -124,9 +126,9 @@ const FAQSection: React.FC = () => {
               {displayData.header.subtitle}
             </span>
           </div>
-          <h2 className="text-[24px] md:text-[32px] font-bold text-[#1A1A1A] leading-tight font-sans">
+          <TitleTag className="text-[24px] md:text-[32px] font-bold text-[#1A1A1A] leading-tight font-sans">
             {displayData.header.title}
-          </h2>
+          </TitleTag>
           <div className="mx-auto mt-6 max-w-xl px-4">
             <span className="text-[16px] md:text-[18px] font-medium text-[#3D3D3D] leading-relaxed font-sans">
               {displayData.header.description}

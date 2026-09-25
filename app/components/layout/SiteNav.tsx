@@ -11,8 +11,9 @@ import DropdownMenu, {
   DropdownMenuItem,
 } from "@/app/components/ui/dropdown-menu";
 import { useState } from "react";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import HamburgerXButton from "@/app/components/common/hamburger-X-button";
+import { serviceHref } from "@/lib/services";
 
 export default function SiteNav() {
   const { currentLanguageCode, changeLanguage, languages } = useLanguage();
@@ -37,15 +38,13 @@ export default function SiteNav() {
   const serviceItems: Array<{ id: number; name: string }> =
     (navbar?.items?.OurServices as any) || [];
 
-  const searchParams = useSearchParams();
-  const embed = searchParams.get("embed");
-  // console.log('embed: ', embed);
-  const isEmbed = embed === "true";
-  if (isEmbed) return null;
+  // In-app embed mode (?embed=true) hides the nav via the `embed-hide` class
+  // (see the inline script in app/[lang]/layout.tsx). Reading search params here
+  // would make the nav client-only, removing its links from the server HTML.
 
   return (
     <>
-      <nav className="w-full bg-white fixed top-0 left-0 right-0 z-50 shadow-sm">
+      <nav className="embed-hide w-full bg-white fixed top-0 left-0 right-0 z-50 shadow-sm">
         <div className="max-w-full lg:max-w-360 lg:mx-auto px-8 py-6 lg:px-16 lg:py-4">
           <div className="flex items-center justify-between">
             {/* Logo */}
@@ -93,14 +92,14 @@ export default function SiteNav() {
                 <DropdownMenu>
                   <DropdownMenuTrigger
                     chevronGradient={
-                      // Consider service-detail pages (any id) as part of Services
+                      // Consider service pages (any slug) as part of Services
                       isActive("/our-service") ||
-                      pathname.includes("/service-detail")
+                      pathname.includes("/services/")
                     }
                     className={`text-base leading-[2] transition-colors ${
-                      // Consider service-detail pages (any id) as part of Services
+                      // Consider service pages (any slug) as part of Services
                       isActive("/our-service") ||
-                      pathname.includes("/service-detail")
+                      pathname.includes("/services/")
                         ? "text-beasy-gradient font-medium"
                         : "text-[#1A1A1A] font-medium hover:text-beasy-gradient"
                     }`}
@@ -110,7 +109,7 @@ export default function SiteNav() {
 
                   <DropdownMenuContent className="w-48">
                     {serviceItems.map((s) => {
-                      const itemHref = `/${currentLanguageCode}/service-detail/${s.id}`;
+                      const itemHref = serviceHref(currentLanguageCode, s.id);
                       const itemActive =
                         pathname === itemHref || pathname.startsWith(itemHref);
                       return (
@@ -267,7 +266,7 @@ export default function SiteNav() {
                         <span
                           className={`${
                             isActive("/our-service") ||
-                            pathname.includes("/service-detail")
+                            pathname.includes("/services/")
                               ? "text-beasy-gradient"
                               : ""
                           }`}
@@ -300,7 +299,7 @@ export default function SiteNav() {
                           {serviceItems.map((s) => (
                             <Link
                               key={s.id}
-                              href={`/${currentLanguageCode}/service-detail/${s.id}`}
+                              href={serviceHref(currentLanguageCode, s.id)}
                               onClick={() => {
                                 setOpen(false);
                                 setMobileServicesOpen(false);
@@ -425,7 +424,7 @@ export default function SiteNav() {
       </nav>
 
       {/* Spacer to avoid content being hidden under fixed navbar */}
-      <div className="h-[80px] lg:h-[72px]" aria-hidden="true" />
+      <div className="embed-hide h-[80px] lg:h-[72px]" aria-hidden="true" />
     </>
   );
 }

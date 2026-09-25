@@ -9,7 +9,7 @@ export default function MediaPage() {
       <main>
         <ContainWrapper>
           <section id="media">
-            <Media />
+            <Media titleAs="h1" />
           </section>
         </ContainWrapper>
 

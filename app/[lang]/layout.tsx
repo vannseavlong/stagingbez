@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
 import React, { Suspense } from "react";
+import "../globals.css";
+import { inter, geistMono } from "../fonts";
+import ParallaxProviderClient from "../components/ParallaxProviderClient";
+import ImageProtection from "../components/ImageProtection";
 import TelegramChatButton from "@/app/components/TelegramChatButton";
 import AnalyticsProviderClient from "@/app/components/AnalyticsProviderClient";
 import { LanguageProvider } from "../contexts/LanguageContext";
 import { SiteFooter, SiteNav } from "../components/layout";
+import { localBusinessJsonLd } from "@/lib/jsonld";
+import EmbedFlagScript from "../components/EmbedFlagScript";
 
+// Defaults only — every page overrides title/description/canonical/OG via
+// pageMetadata() or its own generateMetadata. Canonical and hreflang must
+// never be set here (they would apply to every page).
 export const metadata: Metadata = {
   title: "bEasy Cambodia: Cleaning & Pest",
-  description: "Best cleaning services in Cambodia!",
+  description:
+    "Cleaning and pest control services in Phnom Penh and across Cambodia.",
   icons: {
     icon: [
       { url: "/images/bEasy_logo.png", sizes: "64x64", type: "image/png" },
@@ -18,14 +28,17 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://beasy.info/"),
   openGraph: {
     type: "website",
-    siteName: "Beasy",
+    siteName: "bEasy Cambodia",
     locale: "km_KH",
-    url: "https://beasy.info/",
     title: "bEasy Cambodia: Cleaning & Pest",
-    description: "Best cleaning services in Cambodia!",
+    description:
+      "Cleaning and pest control services in Phnom Penh and across Cambodia.",
   },
   twitter: {
     card: "summary_large_image",
+  },
+  verification: {
+    google: "whBgyxWvVSMwCxgg3JkxZ6JKtp0Fbfzu3ccJuVX9A08",
   },
 };
 
@@ -33,44 +46,54 @@ export async function generateStaticParams() {
   return [{ lang: "en" }, { lang: "km" }, { lang: "zh" }];
 }
 
-interface LangLayoutProps {
-  children: React.ReactNode;
-  // `params` can be a plain object or a Promise resolving to the object
-  // depending on how Next infers types for dynamic layouts. Accept both to
-  // satisfy the compiler's union mismatch.
-  params: { lang: string } | Promise<{ lang: string }>;
-}
-
-// The layout may receive `params` typed as a Promise; await it to satisfy
-// Next.js's requirement to resolve dynamic params before accessing properties.
+// This is the root layout for all locale pages, so <html lang> matches the URL
 export default async function LangLayout({
   children,
   params,
-}: LangLayoutProps) {
-  // Awaiting works for both a plain object and a Promise of the object.
-  const resolvedParams = await params;
-  const lang = (resolvedParams as any)?.lang ?? "en";
+}: {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang = "en" } = await params;
   const fontWrapperClass = lang === "km" ? "font-kantumruy" : "font-inter";
 
   return (
-    <LanguageProvider initialLanguage={lang}>
-      <div className={fontWrapperClass}>
-        <Suspense fallback={null}>
-          <SiteNav />
-        </Suspense>
-        <>
-          <Suspense fallback={null}>{children}</Suspense>
-          {/* Analytics provider records UTM/referrer and emits page_view events */}
-          <Suspense fallback={null}>
-            <AnalyticsProviderClient />
-          </Suspense>
-          {/* Telegram chat widget (client-only) */}
-          <TelegramChatButton />
-        </>
-        <Suspense fallback={null}>
-          <SiteFooter />
-        </Suspense>
-      </div>
-    </LanguageProvider>
+    <html lang={lang} suppressHydrationWarning>
+      <head>
+        {/* In-app embed mode (?embed=true); see the component for details */}
+        <EmbedFlagScript />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
+      </head>
+      <body
+        className={`${inter.variable} ${geistMono.variable} antialiased font-inter`}
+        suppressHydrationWarning
+      >
+        <ImageProtection />
+        <ParallaxProviderClient>
+          <LanguageProvider initialLanguage={lang}>
+            <div className={fontWrapperClass}>
+              <Suspense fallback={null}>
+                <SiteNav />
+              </Suspense>
+              <>
+                <Suspense fallback={null}>{children}</Suspense>
+                {/* Analytics provider records UTM/referrer and emits page_view events */}
+                <Suspense fallback={null}>
+                  <AnalyticsProviderClient />
+                </Suspense>
+                {/* Telegram chat widget (client-only) */}
+                <TelegramChatButton />
+              </>
+              <Suspense fallback={null}>
+                <SiteFooter />
+              </Suspense>
+            </div>
+          </LanguageProvider>
+        </ParallaxProviderClient>
+      </body>
+    </html>
   );
 }

@@ -28,6 +28,7 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|icons|images|svg|purchase-coupon).*)",
+    // Skip any path with a file extension (sitemap.xml, robots.txt, image-sitemap.xml, ...)
+    "/((?!api|_next/static|_next/image|favicon.ico|icons|images|svg|purchase-coupon|.*\\..*).*)",
   ],
 };
