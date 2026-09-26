@@ -8,7 +8,9 @@ export const SERVICE_SLUGS: Record<number, string> = {
   2: "deep-cleaning",
   3: "office-cleaning",
   4: "upholstery-cleaning",
-  5: "pest-control",
+  // Pest Control hidden for now: removing its slug drops the detail page,
+  // sitemap/JSON-LD entry, and its links in the navbar, footer and home page.
+  // 5: "pest-control",
   6: "washing-machine-cleaning",
   7: "post-renovation-cleaning",
   8: "ac-cleaning",
@@ -17,6 +19,11 @@ export const SERVICE_SLUGS: Record<number, string> = {
 
 export function getServiceSlug(id: number | string): string | undefined {
   return SERVICE_SLUGS[Number(id)];
+}
+
+// Services without a slug (e.g. temporarily hidden ones) are not listed anywhere
+export function isServiceVisible(id: number | string | undefined): boolean {
+  return id !== undefined && getServiceSlug(id) !== undefined;
 }
 
 export function getServiceIdBySlug(slug: string): number | undefined {

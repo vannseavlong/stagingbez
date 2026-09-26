@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import ServiceCard from "../../components/common/service-card";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { ChevronRight, ChevronLeft } from "lucide-react";
+import { isServiceVisible } from "@/lib/services";
 
 const Service = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -26,7 +27,7 @@ const Service = () => {
     deepCleaning: "/images/services/deep.webp",
     officeCleaning: "/images/services/office.webp",
     upholstery: "/images/services/uphol.webp",
-    pestControl: "/images/services/pest.webp",
+    // pestControl: "/images/services/pest.webp",
     washingMachine: "/images/services/washing.webp",
     postRenovation: "/images/services/Post_Reno.webp",
     acCleaning: "/images/services/AC_cleaning.webp",
@@ -35,7 +36,7 @@ const Service = () => {
   const mediaItems = (
     Array.isArray(serviceSection.items) ? serviceSection.items : []
   )
-    .filter((it) => it.key !== "laundry")
+    .filter((it) => it.key !== "laundry" && isServiceVisible(it.id))
     .map((it) => ({
       id: it.id,
       key: it.key,

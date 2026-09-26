@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useLanguage } from "@/app/contexts/LanguageContext";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { trackEvent } from "@/lib/analytics";
-import { serviceHref } from "@/lib/services";
+import { isServiceVisible, serviceHref } from "@/lib/services";
 
 export default function FooterSection() {
   const { currentLanguageCode } = useLanguage();
@@ -202,7 +202,14 @@ export default function FooterSection() {
                     {footer.servicesTitle || "Services"}
                   </h4>
                   <ul className="text-base font-medium text-black space-y-4 hover:text-beasy-gradient">
-                    {(links.services || []).map(
+                    {(links.services || [])
+                      .filter((s: { id?: number | string; key?: string }) =>
+                        isServiceVisible(
+                          s.id ??
+                            serviceItems.find((si) => si?.key === s.key)?.id
+                        )
+                      )
+                      .map(
                       (s: {
                         id?: number | string;
                         key?: string;

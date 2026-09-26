@@ -39,7 +39,7 @@ export const localBusinessJsonLd = {
   image: [
     `${SITE_URL}/images/bEasy_logo.webp`,
     `${SITE_URL}/images/services/general.webp`,
-    `${SITE_URL}/images/services/pest.webp`,
+    // `${SITE_URL}/images/services/pest.webp`,
   ],
   logo: `${SITE_URL}/images/bEasy_logo.png`,
   priceRange: "$$",

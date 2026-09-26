@@ -13,7 +13,7 @@ import DropdownMenu, {
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import HamburgerXButton from "@/app/components/common/hamburger-X-button";
-import { serviceHref } from "@/lib/services";
+import { isServiceVisible, serviceHref } from "@/lib/services";
 
 export default function SiteNav() {
   const { currentLanguageCode, changeLanguage, languages } = useLanguage();
@@ -35,8 +35,9 @@ export default function SiteNav() {
   const { t, getSection } = useTranslate();
 
   const navbar = getSection("navbar") as any;
-  const serviceItems: Array<{ id: number; name: string }> =
-    (navbar?.items?.OurServices as any) || [];
+  const serviceItems: Array<{ id: number; name: string }> = (
+    (navbar?.items?.OurServices as any) || []
+  ).filter((s: { id: number }) => isServiceVisible(s.id));
 
   // In-app embed mode (?embed=true) hides the nav via the `embed-hide` class
   // (see the inline script in app/[lang]/layout.tsx). Reading search params here
