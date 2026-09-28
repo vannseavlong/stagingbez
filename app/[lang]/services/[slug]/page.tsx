@@ -15,7 +15,7 @@ import InstallSection from "@/app/components/sections/InstallAppSection";
 import { ContainWrapper } from "@/app/components/layout";
 import type { Metadata } from "next";
 import { LOCALES, SITE_URL, defaultOgImage, localeAlternates, ogLocale } from "@/lib/seo";
-import { SERVICE_SLUGS, getServiceIdBySlug } from "@/lib/services";
+import { SERVICE_SLUGS, getServiceBookingLink, getServiceIdBySlug } from "@/lib/services";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -239,7 +239,7 @@ export default async function ServiceDetailPage({
                         price={cleanPrice || "0"}
                         priceText={it?.priceText}
                         bookNow={detail?.serviceType?.bookNow}
-                        href="https://beasy.onelink.me/n7UZ/6tsirqzp"
+                        href={getServiceBookingLink(currentId)}
                       />
                     </div>
                   );
