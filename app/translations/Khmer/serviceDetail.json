@@ -329,13 +329,6 @@
           "imageSrc": "/images/serviceDetail/Uphol/rug.webp"
         },
         {
-          "key": "Carpet",
-          "description": "កម្រាលព្រំ (ពីជញ្ជាំងទៅជញ្ជាំង)",
-          "priceText": "ចាប់ពី:",
-          "price": "$87",
-          "imageSrc": "/images/serviceDetail/Uphol/carpet.webp"
-        },
-        {
           "key": "Mattress",
           "description": "ពូកគ្រែ",
           "priceText": "ចាប់ពី:",

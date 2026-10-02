@@ -329,13 +329,6 @@
           "imageSrc": "/images/serviceDetail/Uphol/rug.webp"
         },
         {
-          "key": "Carpet",
-          "description": "地毯（满铺）",
-          "priceText": "起价:",
-          "price": "$87",
-          "imageSrc": "/images/serviceDetail/Uphol/carpet.webp"
-        },
-        {
           "key": "Mattress",
           "description": "床垫",
           "priceText": "起价:",

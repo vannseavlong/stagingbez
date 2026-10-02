@@ -329,13 +329,6 @@
           "imageSrc": "/images/serviceDetail/Uphol/rug.webp"
         },
         {
-          "key": "Carpet",
-          "description": "Carpet (wall to wall)",
-          "priceText": "Start From:",
-          "price": "$87",
-          "imageSrc": "/images/serviceDetail/Uphol/carpet.webp"
-        },
-        {
           "key": "Mattress",
           "description": "Bed Mattress",
           "priceText": "Start From:",
