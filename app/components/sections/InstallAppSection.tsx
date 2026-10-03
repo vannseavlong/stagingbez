@@ -107,8 +107,6 @@ export default function InstallSection() {
                   src={
                     currentLanguage === "km"
                       ? "/images/mock-screen_KH.webp"
-                      : currentLanguage === "zh"
-                      ? "/images/mock-screen_CN.webp"
                       : "/images/mock-screen_EN.webp"
                   }
                   alt={`phone mockup ${currentLanguage}`}
@@ -129,8 +127,6 @@ export default function InstallSection() {
                 src={
                   currentLanguage === "km"
                     ? "/images/mock-screen_KH.webp"
-                    : currentLanguage === "zh"
-                    ? "/images/mock-screen_CN.webp"
                     : "/images/mock-screen_EN.webp"
                 }
                 alt={`phone mockup ${currentLanguage}`}

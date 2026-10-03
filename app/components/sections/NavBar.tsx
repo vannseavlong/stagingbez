@@ -14,7 +14,7 @@ export default function NavBar() {
     const segments = path.split("/").filter(Boolean);
     if (segments.length === 0) return `/${currentLanguageCode}`;
     const last = segments[segments.length - 1];
-    if (["en", "km", "zh"].includes(last)) {
+    if (["en", "km"].includes(last)) {
       segments[segments.length - 1] = currentLanguageCode;
     } else {
       segments.push(currentLanguageCode);

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://beasy.info";
-export const LOCALES = ["en", "km", "zh"] as const;
+export const LOCALES = ["en", "km"] as const;
 export const DEFAULT_LOCALE = "km";
 
 const OG_LOCALES: Record<string, string> = {
   en: "en_US",
   km: "km_KH",
-  zh: "zh_CN",
 };
 
 export const ogLocale = (lang: string) => OG_LOCALES[lang] ?? OG_LOCALES.en;

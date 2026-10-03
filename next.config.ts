@@ -22,12 +22,12 @@ const nextConfig: NextConfig = {
   // Old numeric media URLs (/km/media-detail/3) -> slug URLs (/km/media/general-cleaning-vs-deep-cleaning)
   async redirects() {
     const services = Object.entries(SERVICE_SLUGS).map(([id, slug]) => ({
-      source: `/:lang(en|km|zh)/service-detail/${id}`,
+      source: `/:lang(en|km)/service-detail/${id}`,
       destination: `/:lang/services/${slug}`,
       permanent: true,
     }));
     const media = mediaEn.articles.map((a) => ({
-      source: `/:lang(en|km|zh)/media-detail/${a.id}`,
+      source: `/:lang(en|km)/media-detail/${a.id}`,
       destination: `/:lang/media/${getMediaSlug(a.id)}`,
       permanent: true,
     }));

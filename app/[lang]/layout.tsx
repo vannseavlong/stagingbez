@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export async function generateStaticParams() {
-  return [{ lang: "en" }, { lang: "km" }, { lang: "zh" }];
+  return [{ lang: "en" }, { lang: "km" }];
 }
 
 // This is the root layout for all locale pages, so <html lang> matches the URL
