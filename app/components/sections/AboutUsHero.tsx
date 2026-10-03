@@ -29,7 +29,7 @@ export default function AboutUsHero({
         {/* Fallback */}
         <img
           src={backgroundDesktop}
-          alt="Hero Background"
+          alt="bEasy professional cleaners at work in Phnom Penh"
           className="absolute inset-0 w-full h-full object-cover object-center md:object-cover"
         />
       </picture>

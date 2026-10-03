@@ -28,6 +28,39 @@ export function localeAlternates(
 
 const SITE_NAME = "bEasy Cambodia";
 
+// Search terms shared by every page; pages add their own on top via `keywords`
+const BASE_KEYWORDS: Record<string, string[]> = {
+  en: [
+    "instant cleaning Phnom Penh",
+    "hourly cleaning service Phnom Penh",
+    "cleaning service Phnom Penh",
+    "house cleaning Phnom Penh",
+    "home cleaning Cambodia",
+    "office cleaning Phnom Penh",
+    "deep cleaning Phnom Penh",
+    "AC cleaning Phnom Penh",
+    "sofa cleaning Phnom Penh",
+    "book a cleaner online Cambodia",
+    "bEasy",
+  ],
+  km: [
+    "សេវាសម្អាតរហ័ស ភ្នំពេញ",
+    "សម្អាតតាមម៉ោង ភ្នំពេញ",
+    "សេវាសម្អាត ភ្នំពេញ",
+    "សម្អាតផ្ទះ ភ្នំពេញ",
+    "សេវាសម្អាតផ្ទះ កម្ពុជា",
+    "សម្អាតការិយាល័យ ភ្នំពេញ",
+    "សម្អាតម៉ាស៊ីនត្រជាក់ ភ្នំពេញ",
+    "សម្អាតសាឡុង ភ្នំពេញ",
+    "កក់អ្នកសម្អាត",
+    "bEasy",
+  ],
+};
+
+export const siteKeywords = (lang: string, extra: string[] = []) => [
+  ...new Set([...extra, ...(BASE_KEYWORDS[lang] ?? BASE_KEYWORDS.en)]),
+];
+
 // 1200x630 branded share card per locale (public/images/og/)
 export const defaultOgImage = (lang: string) => ({
   url: `/images/og/og-default-${LOCALES.includes(lang as (typeof LOCALES)[number]) ? lang : "en"}.jpg`,
@@ -50,13 +83,14 @@ type PageMetaOptions = {
   // Page content exists in one language only: canonical points there, no hreflang
   canonicalLang?: string;
   noindex?: boolean;
+  keywords?: string[];
 };
 
 // Full metadata for a locale page: title, description, canonical/hreflang, OG, Twitter
 export function pageMetadata(
   lang: string,
   path: string,
-  { title, description, canonicalLang, noindex }: PageMetaOptions
+  { title, description, canonicalLang, noindex, keywords }: PageMetaOptions
 ): Metadata {
   const fullTitle = `${title} | ${SITE_NAME}`;
   const desc = metaDescription(description);
@@ -64,6 +98,7 @@ export function pageMetadata(
   return {
     title: fullTitle,
     description: desc,
+    keywords: siteKeywords(lang, keywords),
     alternates: canonicalLang
       ? { canonical: url }
       : localeAlternates(lang, path),

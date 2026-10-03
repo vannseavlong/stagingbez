@@ -50,7 +50,7 @@ export default function FooterSection() {
               <Image
                 className="w-30 h-12 object-contain"
                 src="/images/new-logo.png"
-                alt="Beasy logo"
+                alt="bEasy Cambodia logo"
                 width={96}
                 height={96}
                 priority
@@ -76,7 +76,7 @@ export default function FooterSection() {
                 >
                   <Image
                     src="/images/footer_icon/telegram.png"
-                    alt="Telegram"
+                    alt="bEasy on Telegram"
                     width={40}
                     height={40}
                     className="object-contain"
@@ -95,7 +95,7 @@ export default function FooterSection() {
                 >
                   <Image
                     src="/images/footer_icon/facebook.png"
-                    alt="Facebook"
+                    alt="bEasy on Facebook"
                     width={40}
                     height={40}
                     className="object-contain"
@@ -115,7 +115,7 @@ export default function FooterSection() {
                 >
                   <Image
                     src="/images/footer_icon/tiktok.png"
-                    alt="TikTok"
+                    alt="bEasy on TikTok"
                     width={40}
                     height={40}
                     className="object-contain"
@@ -134,7 +134,7 @@ export default function FooterSection() {
                 >
                   <Image
                     src="/images/footer_icon/instagram.png"
-                    alt="Instagram"
+                    alt="bEasy on Instagram"
                     width={40}
                     height={40}
                     className="object-contain"
@@ -153,7 +153,7 @@ export default function FooterSection() {
                 >
                   <Image
                     src="/images/footer_icon/xiaohongshu.png"
-                    alt="RedNote"
+                    alt="bEasy on RedNote"
                     width={40}
                     height={40}
                     className="object-contain"

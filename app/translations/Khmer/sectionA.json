@@ -1,18 +1,21 @@
 {
   "id": "sectionA",
   "slides": [
-     {
+    {
       "title": "Instant",
+      "alt": "សេវាសម្អាតរហ័ស bEasy នៅភ្នំពេញ – កក់តាមម៉ោង ចាប់ពី $15 ក្នុងមួយម៉ោង",
       "image_landscape": "/images/hero/Desktop-Instant-Km.webp",
       "image_vertical": "/images/hero/Mobile-Instant-Km.webp"
     },
     {
       "title": "AC App",
+      "alt": "សេវាសម្អាតម៉ាស៊ីនត្រជាក់ នៅភ្នំពេញ ជាមួយ bEasy app",
       "image_landscape": "/images/hero/AC-Web-KH.webp",
       "image_vertical": "/images/hero/AC-Mobile-KH.webp"
     },
     {
       "title": "ការផ្តល់ជូនពិសេស",
+      "alt": "ការផ្តល់ជូនពិសេសពី bEasy – កក់សេវាសម្អាតផ្ទះ នៅកម្ពុជា",
       "image_landscape": "/images/hero/PC_Web_Luxury_KH.webp",
       "image_vertical": "/images/hero/Mobile_Luxury_KH.webp"
     }

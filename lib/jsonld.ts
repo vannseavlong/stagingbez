@@ -4,12 +4,21 @@ import serviceDetailEn from "../app/translations/English/serviceDetail.json";
 import { SITE_URL } from "./seo";
 import { SERVICE_SLUGS } from "./services";
 
-type ServiceBanner = { banner?: { title?: string; description?: string } };
+type ServiceBanner = {
+  banner?: { title?: string; description?: string };
+  serviceType?: { items?: { price?: string }[] };
+};
 
 const services = Object.entries(SERVICE_SLUGS).map(([id, slug]) => {
   const banner = (serviceDetailEn as Record<string, ServiceBanner>)[id]?.banner;
+  const prices = (
+    (serviceDetailEn as Record<string, ServiceBanner>)[id]?.serviceType?.items ?? []
+  )
+    .map((i) => parseFloat(String(i.price ?? "").replace(/[^0-9.]/g, "")))
+    .filter((n) => n > 0);
   return {
     "@type": "Offer",
+    ...(prices.length && { price: Math.min(...prices), priceCurrency: "USD" }),
     itemOffered: {
       "@type": "Service",
       name: banner?.title,
@@ -25,7 +34,7 @@ export const localBusinessJsonLd = {
   "@id": `${SITE_URL}/#business`,
   name: "bEasy Cambodia",
   description:
-    "Cleaning and pest control services in Phnom Penh and across Cambodia.",
+    "Book home, office, deep, AC, sofa and post-renovation cleaning in Phnom Penh and across Cambodia with the bEasy app.",
   url: SITE_URL,
   telephone: "+85510957098",
   email: "support@beasy.info",
@@ -55,7 +64,39 @@ export const localBusinessJsonLd = {
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Cleaning and Pest Control Services",
+    name: "Cleaning Services",
     itemListElement: services,
   },
 };
+
+// BreadcrumbList for inner pages. `path` is relative to the locale (e.g. "/services/ac-cleaning").
+export function breadcrumbJsonLd(
+  lang: string,
+  crumbs: { name: string; path: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: `${SITE_URL}/${lang}${c.path}`,
+    })),
+  };
+}
+
+// FAQPage built from the same Q&A the page renders (Google requires they match)
+export function faqJsonLd(items: { question?: string; answer?: string }[]) {
+  const valid = items.filter((i) => i.question && i.answer);
+  if (!valid.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: valid.map((i) => ({
+      "@type": "Question",
+      name: i.question,
+      acceptedAnswer: { "@type": "Answer", text: i.answer },
+    })),
+  };
+}

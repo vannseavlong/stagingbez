@@ -56,7 +56,7 @@ export default function Banner({
               {s.portrait && (
                 <Image
                   src={s.portrait}
-                  alt={s.alt || title || "banner"}
+                  alt={s.alt || title || "bEasy cleaning service in Phnom Penh"}
                   fill
                   priority={i === 0}
                   sizes="(max-width: 1024px) 100vw, 100vw"
@@ -68,7 +68,7 @@ export default function Banner({
               {/* landscape (desktop) */}
               <Image
                 src={s.landscape}
-                alt={s.alt || title || "banner"}
+                alt={s.alt || title || "bEasy cleaning service in Phnom Penh"}
                 fill
                 priority={i === 0}
                 sizes="(max-width: 1024px) 100vw, 100vw"

@@ -153,7 +153,7 @@ function ComparerComponent({
     >
       <Image
         src={afterImg}
-        alt="After"
+        alt="After cleaning by bEasy"
         onLoad={onImageLoad}
         className="block select-none"
         draggable={false}
@@ -176,7 +176,7 @@ function ComparerComponent({
       >
         <Image
           src={beforeImg}
-          alt="Before"
+          alt="Before cleaning"
           onLoad={onImageLoad}
           className="block select-none"
           draggable={false}

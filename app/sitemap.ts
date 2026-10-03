@@ -29,7 +29,7 @@ const serviceDetail: Record<string, ServiceDetail> = {
   km: serviceDetailKm,
   zh: serviceDetailZh,
 };
-const heroSlides: Record<string, typeof sectionAEn> = {
+const heroSlides: Record<string, { slides: { image_landscape: string }[] }> = {
   en: sectionAEn,
   km: sectionAKm,
   zh: sectionAZh,
@@ -68,7 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...STATIC_PATHS,
     ...Object.entries(SERVICE_SLUGS).map(([id, slug]) => ({
       path: `/services/${slug}`,
-      priority: 0.9,
+      priority: id === "9" ? 1.0 : 0.9,
       images: (lang: string) => [
         serviceDetail[lang][id]?.banner?.landscape,
         serviceDetail[lang][id]?.taskInfo?.imageSrc,

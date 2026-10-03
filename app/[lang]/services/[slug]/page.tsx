@@ -15,7 +15,11 @@ import InstallSection from "@/app/components/sections/InstallAppSection";
 import { ContainWrapper } from "@/app/components/layout";
 import type { Metadata } from "next";
 import { LOCALES, SITE_URL, defaultOgImage, localeAlternates, ogLocale } from "@/lib/seo";
-import { SERVICE_SLUGS, getServiceBookingLink, getServiceIdBySlug } from "@/lib/services";
+import { SERVICE_SLUGS, getServiceBookingLink, getServiceIdBySlug, getServiceKeywords, SERVICE_META_OVERRIDES } from "@/lib/services";
+import { siteKeywords } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
+import faqServiceEn from "@/app/translations/English/faq-service-detail.json";
+import faqServiceKm from "@/app/translations/Khmer/faq-service-detail.json";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -58,14 +62,21 @@ export async function generateMetadata({
   const { detail } = getServiceDetail(lang, slug);
   if (!detail) return {};
 
-  const title = `${localTitle(lang, detail.banner?.title ?? "")} | bEasy`;
-  const description: string = detail.banner?.description ?? "";
+  const override = SERVICE_META_OVERRIDES[Number(getServiceIdBySlug(slug))]?.[
+    lang === "km" ? "km" : "en"
+  ];
+  const title =
+    override?.title ?? `${localTitle(lang, detail.banner?.title ?? "")} | bEasy`;
+  const description: string = override?.description ?? detail.banner?.description ?? "";
   const image = detail.banner?.landscape;
   const url = `${SITE_URL}/${lang}/services/${slug}`;
+
+  const id = getServiceIdBySlug(slug);
 
   return {
     title,
     description,
+    keywords: siteKeywords(lang, id ? getServiceKeywords(id, lang) : []),
     alternates: localeAlternates(lang, `/services/${slug}`),
     openGraph: {
       type: "website",
@@ -125,7 +136,26 @@ export default async function ServiceDetailPage({
       : undefined,
     areaServed: { "@type": "Country", name: "Cambodia" },
     provider: { "@id": `${SITE_URL}/#business` },
+    offers: (detail.serviceType?.items ?? [])
+      .map((it: any) => ({
+        "@type": "Offer",
+        name: [it.description, it.priceText].filter(Boolean).join(" – "),
+        price: String(it.price ?? "").replace(/[^0-9.]/g, ""),
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_URL}/${languageCode}/services/${slug}`,
+      }))
+      .filter((o: any) => o.price),
   };
+
+  const homeName = languageCode === "km" ? "ទំព័រដើម" : "Home";
+  const breadcrumbs = breadcrumbJsonLd(languageCode, [
+    { name: homeName, path: "" },
+    { name: detail.banner?.title ?? "", path: `/services/${slug}` },
+  ]);
+  const faqData: Record<string, { items?: { question?: string; answer?: string }[] }> =
+    languageCode === "km" ? faqServiceKm : faqServiceEn;
+  const faqLd = faqJsonLd(faqData[String(currentId)]?.items ?? []);
 
   return (
     <div className="font-sans min-h-screen">
@@ -133,6 +163,16 @@ export default async function ServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
+      />
+      {faqLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+        />
+      )}
       <main>
         {/* Background container with max-width */}
         <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full lg:max-w-360 h-full -z-10 px-6 md:px-8 lg:px-16 ">
@@ -185,7 +225,7 @@ export default async function ServiceDetailPage({
               portrait:
                 detail?.banner?.portrait ||
                 "/images/hero/Mobile_Luxury_EN.webp",
-              alt: detail?.banner?.title || "Service",
+              alt: localTitle(languageCode, detail?.banner?.title ?? "Cleaning service"),
             },
           ]}
           title={detail?.banner?.title || "Upholstery Cleaning Service"}
@@ -207,6 +247,7 @@ export default async function ServiceDetailPage({
             <ContainWrapper>
               <TaskInfo
                 title={detail?.taskInfo?.title}
+                imageAlt={localTitle(languageCode, detail?.banner?.title ?? "")}
                 imageSrc={
                   // Prefer a service item image if present, otherwise fall back to banner
                   detail?.taskInfo?.imageSrc || detail?.banner?.landscape

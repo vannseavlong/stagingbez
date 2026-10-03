@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import serviceEn from "@/app/translations/English/serviceSection.json";
-import serviceKm from "@/app/translations/Khmer/serviceSection.json";
-import serviceZh from "@/app/translations/Chinese/serviceSection.json";
-import aboutEn from "@/app/translations/English/aboutUs.json";
-import aboutKm from "@/app/translations/Khmer/aboutUs.json";
-import aboutZh from "@/app/translations/Chinese/aboutUs.json";
 import HeroSection from "../components/sections/HeroSection";
 import SeenOnSection from "../components/sections/SeenOnSection";
 import InstallSection from "../components/sections/InstallAppSection";
@@ -19,17 +13,38 @@ import HomeMedia from "../components/sections/homeMedia";
 import Stats from "../components/sections/Stats";
 // import Media from "../components/sections/mediaSection";
 
+// Keyword-led title/description for search; the on-page slogan stays in the hero
+const HOME_META: Record<string, { title: string; description: string }> = {
+  en: {
+    title: "Home & Office Cleaning Services in Phnom Penh",
+    description:
+      "New: Instant Cleaning from $15/hour in Phnom Penh. Also home, office, deep, AC and sofa cleaning. Vetted cleaners, easy booking in the bEasy app.",
+  },
+  km: {
+    title: "សេវាសម្អាតផ្ទះ និងការិយាល័យ នៅភ្នំពេញ",
+    description:
+      "ថ្មី៖ សេវាសម្អាតរហ័ស ចាប់ពី $15/ម៉ោង នៅភ្នំពេញ។ ព្រមទាំងសម្អាតផ្ទះ ការិយាល័យ ស៊ីជម្រៅ និងម៉ាស៊ីនត្រជាក់។ តម្លៃច្បាស់លាស់ កក់ងាយតាម bEasy app។",
+  },
+};
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  const service = { en: serviceEn, km: serviceKm, zh: serviceZh }[lang] ?? serviceEn;
-  const about = { en: aboutEn, km: aboutKm, zh: aboutZh }[lang] ?? aboutEn;
+  const home = HOME_META[lang] ?? HOME_META.en;
   return pageMetadata(lang, "", {
-    title: service.header.title,
-    description: about.header.description,
+    ...home,
+    keywords:
+      lang === "km"
+        ? ["សម្អាតរហ័ស ភ្នំពេញ", "សម្អាតតាមម៉ោង", "សម្អាត $15 ក្នុងមួយម៉ោង"]
+        : [
+            "instant cleaning Phnom Penh",
+            "hourly cleaning Phnom Penh",
+            "cleaner $15 per hour Cambodia",
+            "1 hour cleaning service",
+          ],
   });
 }
 

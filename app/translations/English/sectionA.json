@@ -3,16 +3,19 @@
   "slides": [
     {
       "title": "Instant",
+      "alt": "bEasy Instant Cleaning in Phnom Penh – book an hourly cleaner from $15 per hour",
       "image_landscape": "/images/hero/Desktop-Instant-En.webp",
       "image_vertical": "/images/hero/Mobile-Instant-En.webp"
     },
     {
       "title": "AC App",
+      "alt": "AC cleaning service in Phnom Penh with the bEasy app",
       "image_landscape": "/images/hero/AC-Web-Eng.webp",
       "image_vertical": "/images/hero/AC-Mobile-Eng.webp"
     },
     {
       "title": "Luxury Banking Experience",
+      "alt": "bEasy special offer – book home cleaning in Cambodia",
       "image_landscape": "/images/hero/PC_Web_Luxury_Eng.webp",
       "image_vertical": "/images/hero/Mobile_Luxury_EN.webp"
     }

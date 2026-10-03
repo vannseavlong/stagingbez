@@ -55,3 +55,60 @@ export function serviceHref(lang: string, id: number | string): string {
   const slug = getServiceSlug(id);
   return slug ? `/${lang}/services/${slug}` : `/${lang}`;
 }
+
+// Search terms per service (merged with the site-wide set in lib/seo.ts)
+const SERVICE_KEYWORDS: Record<number, Record<"en" | "km", string[]>> = {
+  1: {
+    en: ["general cleaning Phnom Penh", "regular house cleaning", "home cleaner Cambodia", "apartment cleaning Phnom Penh"],
+    km: ["សម្អាតទូទៅ ភ្នំពេញ", "សម្អាតផ្ទះប្រចាំ", "សម្អាតអាផាតមិន ភ្នំពេញ"],
+  },
+  2: {
+    en: ["deep cleaning Phnom Penh", "deep house cleaning Cambodia", "move-in cleaning", "kitchen and bathroom deep clean"],
+    km: ["សម្អាតស៊ីជម្រៅ ភ្នំពេញ", "សម្អាតផ្ទះស៊ីជម្រៅ", "សម្អាតផ្ទះថ្មី"],
+  },
+  3: {
+    en: ["office cleaning Phnom Penh", "commercial cleaning Cambodia", "workplace cleaning service", "janitorial service Phnom Penh"],
+    km: ["សម្អាតការិយាល័យ ភ្នំពេញ", "សេវាសម្អាតអាជីវកម្ម", "សម្អាតកន្លែងធ្វើការ"],
+  },
+  4: {
+    en: ["sofa cleaning Phnom Penh", "upholstery cleaning Cambodia", "mattress cleaning Phnom Penh", "carpet cleaning Phnom Penh"],
+    km: ["សម្អាតសាឡុង ភ្នំពេញ", "សម្អាតគ្រឿងក្នុង", "សម្អាតពូក ភ្នំពេញ", "សម្អាតកំរាលព្រំ"],
+  },
+  6: {
+    en: ["washing machine cleaning Phnom Penh", "washer mold removal", "washing machine service Cambodia"],
+    km: ["សម្អាតម៉ាស៊ីនបោកគក់ ភ្នំពេញ", "កម្ចាត់ផ្សិតម៉ាស៊ីនបោកគក់"],
+  },
+  7: {
+    en: ["post renovation cleaning Phnom Penh", "after construction cleaning Cambodia", "builders clean", "renovation dust cleaning"],
+    km: ["សម្អាតក្រោយការជួសជុល ភ្នំពេញ", "សម្អាតក្រោយសំណង់", "សម្អាតធូលីសំណង់"],
+  },
+  8: {
+    en: ["AC cleaning Phnom Penh", "air conditioner cleaning Cambodia", "aircon service Phnom Penh", "AC servicing"],
+    km: ["សម្អាតម៉ាស៊ីនត្រជាក់ ភ្នំពេញ", "លាងម៉ាស៊ីនត្រជាក់", "ថែទាំម៉ាស៊ីនត្រជាក់"],
+  },
+  9: {
+    en: ["instant cleaning Phnom Penh", "hourly cleaner Cambodia", "cleaner $15 per hour", "1 hour cleaning service", "2 hour cleaning service", "same-day cleaning Phnom Penh", "on-demand cleaning service", "cheap cleaning service Phnom Penh"],
+    km: ["សម្អាតរហ័ស ភ្នំពេញ", "សម្អាតតាមម៉ោង", "សម្អាត ១ ម៉ោង $15", "សម្អាតភ្លាមៗ", "សេវាសម្អាតតម្លៃសមរម្យ"],
+  },
+};
+
+export function getServiceKeywords(id: number | string, lang: string): string[] {
+  const k = SERVICE_KEYWORDS[Number(id)];
+  return k ? (lang === "km" ? k.km : k.en) : [];
+}
+
+// Hand-written search snippets for services where price is the selling point
+export const SERVICE_META_OVERRIDES: Record<number, Record<"en" | "km", { title: string; description: string }>> = {
+  9: {
+    en: {
+      title: "Instant Cleaning from $15/Hour in Phnom Penh | bEasy",
+      description:
+        "Book an hourly cleaner in Phnom Penh from $15/hour. Pick the rooms and tasks you want cleaned, no full package needed. Instant Cleaning by bEasy.",
+    },
+    km: {
+      title: "សេវាសម្អាតរហ័ស ចាប់ពី $15/ម៉ោង នៅភ្នំពេញ | bEasy",
+      description:
+        "កក់អ្នកសម្អាតតាមម៉ោង នៅភ្នំពេញ ចាប់ពី $15/ម៉ោង។ ជ្រើសរើសតំបន់ និងកិច្ចការដែលចង់សម្អាត មិនចាំបាច់កក់កញ្ចប់ពេញ។ សេវាសម្អាតរហ័ស bEasy។",
+    },
+  },
+};

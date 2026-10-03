@@ -19,7 +19,7 @@ type TaskInfoProps = {
 export default function TaskInfo({
   title = "What’s Included in Your Cleaning Task",
   imageSrc = "/images/services/AC_cleaning.webp",
-  imageAlt = "Cleaning procedure",
+  imageAlt = "bEasy cleaning procedure in Phnom Penh",
   taskList = [
     {
       title: "Information of procedure",

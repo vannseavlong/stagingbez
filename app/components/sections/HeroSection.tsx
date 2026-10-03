@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay, Pagination } from "swiper/modules";
 import { useTranslate } from "@/app/hooks/useTranslate";
 interface Slide {
+  alt?: string;
   title?: string;
   image_landscape?: string;
   image_vertical?: string;
@@ -59,7 +60,7 @@ export default function HeroSection() {
                 {/* Fallback */}
                 <img
                   src={slide?.image_landscape}
-                  alt={slide?.title || "Banner"}
+                  alt={slide?.alt || slide?.title || "Banner"}
                   className="w-full h-auto select-none object-cover"
                   draggable={false}
                 />

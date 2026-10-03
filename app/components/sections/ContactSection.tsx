@@ -68,7 +68,7 @@ export default function ContactSection() {
                 <Image
                   className="w-full h-full object-cover "
                   src="/images/location.webp"
-                  alt="Location map (desktop)"
+                  alt="bEasy office location map, Toul Kork, Phnom Penh"
                   width={600}
                   height={400}
                   priority
@@ -80,7 +80,7 @@ export default function ContactSection() {
                 <Image
                   className="w-full h-full object-cover"
                   src="/images/location.webp"
-                  alt="Location map (tablet)"
+                  alt="bEasy office location map, Toul Kork, Phnom Penh"
                   width={1200}
                   height={500}
                   priority
@@ -92,7 +92,7 @@ export default function ContactSection() {
                 <Image
                   className="w-full h-full object-cover"
                   src="/images/location.webp"
-                  alt="Location map (mobile)"
+                  alt="bEasy office location map, Toul Kork, Phnom Penh"
                   width={800}
                   height={400}
                   priority

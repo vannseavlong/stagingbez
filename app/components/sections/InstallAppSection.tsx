@@ -109,7 +109,7 @@ export default function InstallSection() {
                       ? "/images/mock-screen_KH.webp"
                       : "/images/mock-screen_EN.webp"
                   }
-                  alt={`phone mockup ${currentLanguage}`}
+                  alt="bEasy app booking screen on a phone"
                   width={300}
                   height={600}
                   className="w-full h-auto object-contain mx-auto"
@@ -129,7 +129,7 @@ export default function InstallSection() {
                     ? "/images/mock-screen_KH.webp"
                     : "/images/mock-screen_EN.webp"
                 }
-                alt={`phone mockup ${currentLanguage}`}
+                alt="bEasy app booking screen on a phone"
                 width={420}
                 height={840}
                 className="w-full h-auto object-contain lg:ml-auto"

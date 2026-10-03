@@ -15,9 +15,9 @@ import EmbedFlagScript from "../components/EmbedFlagScript";
 // pageMetadata() or its own generateMetadata. Canonical and hreflang must
 // never be set here (they would apply to every page).
 export const metadata: Metadata = {
-  title: "bEasy Cambodia: Cleaning & Pest",
+  title: "bEasy Cambodia: Home & Office Cleaning in Phnom Penh",
   description:
-    "Cleaning and pest control services in Phnom Penh and across Cambodia.",
+    "Book home, office, deep and AC cleaning in Phnom Penh and across Cambodia with the bEasy app.",
   icons: {
     icon: [
       { url: "/images/bEasy_logo.png", sizes: "64x64", type: "image/png" },
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "bEasy Cambodia",
     locale: "km_KH",
-    title: "bEasy Cambodia: Cleaning & Pest",
+    title: "bEasy Cambodia: Home & Office Cleaning in Phnom Penh",
     description:
-      "Cleaning and pest control services in Phnom Penh and across Cambodia.",
+      "Book home, office, deep and AC cleaning in Phnom Penh and across Cambodia with the bEasy app.",
   },
   twitter: {
     card: "summary_large_image",
