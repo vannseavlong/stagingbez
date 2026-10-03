@@ -4,7 +4,9 @@
 // Numeric ids are still used internally to look up translations.
 
 export const SERVICE_SLUGS: Record<number, string> = {
-  1: "general-cleaning",
+  // General Cleaning hidden for now: same mechanism as Pest Control below.
+  // Restore the slug to bring the page, nav/footer/home links and sitemap back.
+  // 1: "general-cleaning",
   2: "deep-cleaning",
   3: "office-cleaning",
   4: "upholstery-cleaning",
