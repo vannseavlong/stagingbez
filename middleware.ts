@@ -15,7 +15,7 @@ export function middleware(request: NextRequest) {
   }
 
   const pathnameHasLocale = locales.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
+    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
   );
 
   if (pathnameHasLocale) {
@@ -36,6 +36,6 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // Skip any path with a file extension (sitemap.xml, robots.txt, image-sitemap.xml, ...)
-    "/((?!api|_next/static|_next/image|favicon.ico|icons|images|svg|purchase-coupon|.*\\..*).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|icons|images|svg|purchase-coupon|direct-sale-payment|.*\\..*).*)",
   ],
 };

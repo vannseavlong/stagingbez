@@ -1,29 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   checkoutUrls,
   loadInvoice,
   money,
   prepareCheckout,
   type Invoice,
-} from "./payment-client";
+} from "@/lib/payment-client";
 
-export default function Page() {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <PurchaseCoupon />
-    </Suspense>
-  );
-}
-
-export function PurchaseCoupon() {
-  const searchParams = useSearchParams();
-  const directId = searchParams.get("order");
-  const id = directId || searchParams.get("id") || "";
-  const kind = directId ? "direct" : "legacy";
+export default function PaymentInvoice({
+  id,
+  kind,
+}: {
+  id: string;
+  kind: Invoice["kind"];
+}) {
   const [invoice, setInvoice] = useState<Invoice | null>(null);
   const [loading, setLoading] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
@@ -163,12 +156,12 @@ export function PurchaseCoupon() {
         {/* Invoice content */}
         <div className="px-4 py-4">
           {/* Header */}
-          <div className="flex items-start justify-between mb-4">
+          <div className="flex items-start justify-between mb-6">
             <h1 className="text-4xl font-bold">Invoice</h1>
           </div>
 
           {/* Company info */}
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-8">
             <div>
               <div className="text-gray-600 text-xs mb-1">
                 SUNTEL TECHNOLOGY (CAMBODIA) CO., LTD.
@@ -188,9 +181,9 @@ export function PurchaseCoupon() {
             </div>
           </div>
           {/* Invoice details grid */}
-          <div className="grid grid-cols-3 gap-4 mb-4">
+          <div className="grid grid-cols-3 gap-6 mb-6">
             <div>
-              <div className="text-gray-600 text-xs mb-1">Billed to</div>
+              <div className="text-gray-600 text-xs mb-2">Billed to</div>
               <div className="font-semibold mb-1 text-sm">
                 {invoice.customer}
               </div>
@@ -204,26 +197,26 @@ export function PurchaseCoupon() {
               )}
             </div>
             <div>
-              <div className="text-gray-600 text-xs mb-1">Invoice Number</div>
+              <div className="text-gray-600 text-xs mb-2">Invoice Number</div>
               <div className="font-semibold text-sm break-words">
                 {invoice.orderId}
               </div>
             </div>
             <div>
-              <div className="text-gray-600 text-xs mb-1">Payment Method</div>
+              <div className="text-gray-600 text-xs mb-2">Payment Method</div>
               <div className="font-semibold text-sm">ABA Pay</div>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 mb-3">
+          <div className="grid grid-cols-3 gap-6 mb-8">
             <div>
-              <div className="text-gray-600 text-xs mb-1">Issue Date</div>
+              <div className="text-gray-600 text-xs mb-2">Issue Date</div>
               <div className="font-semibold text-sm">
                 {formatDate(invoice.date)}
               </div>
             </div>
             <div>
-              <div className="text-gray-600 text-xs mb-1">Date Due</div>
+              <div className="text-gray-600 text-xs mb-2">Date Due</div>
               <div className="font-semibold text-sm">
                 {formatDate(invoice.dueDate)}
               </div>
@@ -231,19 +224,19 @@ export function PurchaseCoupon() {
           </div>
 
           {/* Divider */}
-          <div className="border-t border-gray-200 mb-3"></div>
+          <div className="border-t border-gray-200 mb-6"></div>
 
           {/* Item details table */}
-          <div className="mb-2">
-            <div className="grid grid-cols-6 gap-2 text-gray-600 text-xs font-medium mb-3">
+          <div className="mb-6">
+            <div className="grid grid-cols-6 gap-2 text-gray-600 text-xs font-medium mb-4">
               <div className="col-span-3 text-xs">ITEM DETAIL</div>
               <div className="col-span-1 text-center text-xs">QTY</div>
               <div className="col-span-2 text-right text-xs">AMOUNT (USD)</div>
             </div>
 
-            <div className="border-t border-gray-200 mb-3"></div>
+            <div className="border-t border-gray-200 mb-5"></div>
             {invoice.items.map((item, index) => (
-              <div key={index} className="grid grid-cols-6 gap-2 text-sm mb-3">
+              <div key={index} className="grid grid-cols-6 gap-2 text-sm mb-6">
                 <div className="col-span-3 text-sm">{item.name}</div>
                 <div className="col-span-1 text-center text-sm">
                   {item.quantity}
@@ -257,7 +250,7 @@ export function PurchaseCoupon() {
             ))}
 
             {/* Subtotal and VAT */}
-            <div className="space-y-2">
+            <div className="space-y-3">
               {invoice.adjustments?.map((row) => (
                 <div key={row.label} className="flex text-sm">
                   <div className="flex flex-1 justify-end">

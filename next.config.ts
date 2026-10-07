@@ -4,6 +4,7 @@ import { getMediaSlug } from "./lib/media";
 import mediaEn from "./app/translations/English/media.json";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["10.2.20.196"],
   images: {
     remotePatterns: [
       {

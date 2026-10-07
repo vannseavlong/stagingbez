@@ -26,7 +26,7 @@ const invoice = (changes) => ({
   message: "",
   ...changes,
 });
-function pageHarness(client) {
+function pageHarness(client, props = { id: "test", kind: "direct" }) {
   const slots = [];
   let index = 0;
   const effects = [];
@@ -62,7 +62,7 @@ function pageHarness(client) {
   };
   const exports = {};
   const source = readFileSync(
-    new URL("../app/purchase-coupon/page.tsx", import.meta.url),
+    new URL("../app/components/payment/PaymentInvoice.tsx", import.meta.url),
     "utf8",
   );
   const { outputText } = ts.transpileModule(source, {
@@ -97,15 +97,9 @@ function pageHarness(client) {
     require: (name) => {
       if (name === "react") return hooks;
       if (name === "react/jsx-runtime") return require(name);
-      if (name === "next/navigation")
-        return {
-          useSearchParams: () => ({
-            get: (key) => (key === "order" ? "test" : null),
-          }),
-        };
       if (name === "next/image")
         return { __esModule: true, default: () => null };
-      if (name === "./payment-client")
+      if (name === "@/lib/payment-client")
         return {
           money: (cents) => `$${(cents / 100).toFixed(2)}`,
           checkoutUrls: (value) => ({ app: value.abapay_deeplink }),
@@ -119,7 +113,7 @@ function pageHarness(client) {
     documentEvents,
     render: () => {
       index = 0;
-      return exports.PurchaseCoupon();
+      return exports.default(props);
     },
     mount: () => effects.splice(0).map((effect) => effect()),
   };
@@ -242,9 +236,16 @@ test("balance collection shows the amount due separately from the order total", 
 });
 
 test("legacy invoices keep the original single Pay Now button without direct-sale rows", async () => {
-  const page = pageHarness({
-    loadInvoice: async () => invoice({ kind: "legacy", dueCents: 11000 }),
-  });
+  const page = pageHarness(
+    {
+      loadInvoice: async (id, kind) => {
+        assert.equal(id, "216");
+        assert.equal(kind, "legacy");
+        return invoice({ kind: "legacy", dueCents: 11000 });
+      },
+    },
+    { id: "216", kind: "legacy" },
+  );
   page.render();
   page.mount();
   await flush();

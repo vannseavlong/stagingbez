@@ -28,7 +28,7 @@ function client(responses) {
   const requests = [];
   const timers = new Set();
   const source = readFileSync(
-    new URL("../app/purchase-coupon/payment-client.ts", import.meta.url),
+    new URL("../lib/payment-client.ts", import.meta.url),
     "utf8",
   );
   const { outputText } = ts.transpileModule(source, {
