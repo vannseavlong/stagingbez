@@ -8,7 +8,8 @@
     "start": "next start -p 3004",
     "lint": "eslint",
     "deploy": "yarn build && firebase deploy --only hosting",
-    "deploy:preview": "yarn build && firebase hosting:channel:deploy stagingLink"
+    "deploy:preview": "yarn build && firebase hosting:channel:deploy stagingLink",
+    "test:payment-link": "node --test tests/payment-client.test.mjs tests/payment-page.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",

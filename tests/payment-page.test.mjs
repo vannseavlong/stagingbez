@@ -1,0 +1,335 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { runInNewContext } from "node:vm";
+import { test } from "node:test";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ts from "typescript";
+const require = createRequire(import.meta.url);
+const invoice = (changes) => ({
+  kind: "direct",
+  id: "test",
+  version: 1,
+  orderId: "test-order",
+  customer: "Test Customer",
+  items: [{ name: "Cleaning", quantity: 1, amountCents: 10000 }],
+  subtotalCents: 10000,
+  vatCents: 1000,
+  vatPercent: 10,
+  totalCents: 11000,
+  paidCents: 0,
+  dueCents: 3300,
+  balanceCents: 11000,
+  purpose: "DEPOSIT",
+  canPay: true,
+  message: "",
+  ...changes,
+});
+function pageHarness(client) {
+  const slots = [];
+  let index = 0;
+  const effects = [];
+  const redirects = [];
+  const documentEvents = {};
+  const state = (init) => {
+    const slot = index++;
+    if (!(slot in slots))
+      slots[slot] = typeof init === "function" ? init() : init;
+    return [
+      slots[slot],
+      (next) => {
+        slots[slot] = typeof next === "function" ? next(slots[slot]) : next;
+      },
+    ];
+  };
+  const callback = (fn, deps) => {
+    const slot = index++;
+    const old = slots[slot];
+    if (!old || deps.some((value, i) => value !== old.deps[i]))
+      slots[slot] = { fn, deps };
+    return slots[slot].fn;
+  };
+  const hooks = {
+    ...React,
+    useState: state,
+    useRef: (init) => state(() => ({ current: init }))[0],
+    useCallback: callback,
+    useEffect: (effect, deps) => {
+      const saved = callback(effect, deps);
+      if (!effects.includes(saved)) effects.push(saved);
+    },
+  };
+  const exports = {};
+  const source = readFileSync(
+    new URL("../app/purchase-coupon/page.tsx", import.meta.url),
+    "utf8",
+  );
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      jsx: ts.JsxEmit.ReactJSX,
+      target: ts.ScriptTarget.ES2022,
+      esModuleInterop: true,
+    },
+  });
+  runInNewContext(outputText, {
+    exports,
+    AbortController,
+    Error,
+    Date,
+    setTimeout,
+    clearTimeout,
+    document: {
+      visibilityState: "visible",
+      addEventListener: (name, handler) => {
+        documentEvents[name] = handler;
+      },
+      removeEventListener: (name) => {
+        delete documentEvents[name];
+      },
+    },
+    window: {
+      location: { assign: (value) => redirects.push(value) },
+      addEventListener() {},
+      removeEventListener() {},
+    },
+    require: (name) => {
+      if (name === "react") return hooks;
+      if (name === "react/jsx-runtime") return require(name);
+      if (name === "next/navigation")
+        return {
+          useSearchParams: () => ({
+            get: (key) => (key === "order" ? "test" : null),
+          }),
+        };
+      if (name === "next/image")
+        return { __esModule: true, default: () => null };
+      if (name === "./payment-client")
+        return {
+          money: (cents) => `$${(cents / 100).toFixed(2)}`,
+          checkoutUrls: (value) => ({ app: value.abapay_deeplink }),
+          ...client,
+        };
+      throw new Error(name);
+    },
+  });
+  return {
+    redirects,
+    documentEvents,
+    render: () => {
+      index = 0;
+      return exports.PurchaseCoupon();
+    },
+    mount: () => effects.splice(0).map((effect) => effect()),
+  };
+}
+function buttons(node) {
+  if (!node || typeof node !== "object") return [];
+  const children = React.Children.toArray(node.props?.children).flatMap(
+    buttons,
+  );
+  return node.type === "button" ? [node, ...children] : children;
+}
+const flush = () => new Promise((resolve) => setImmediate(resolve));
+test("invoice layout shows full total and deposit, loads without checkout, and guards duplicate Pay clicks", async () => {
+  let checkouts = 0;
+  let resolve;
+  const pending = new Promise((done) => {
+    resolve = done;
+  });
+  const page = pageHarness({
+    loadInvoice: async () => invoice(),
+    prepareCheckout: async () => {
+      checkouts++;
+      await pending;
+      return { checkout: { abapay_deeplink: "abamobilebank://fixture" } };
+    },
+  });
+  page.render();
+  page.mount();
+  await flush();
+  let view = page.render();
+  const html = renderToStaticMarkup(view);
+  assert.match(html, /Invoice/);
+  assert.match(html, /\$110.00/);
+  assert.match(html, /Deposit due now/);
+  assert.match(html, /\$33.00/);
+  assert.doesNotMatch(
+    html,
+    /Payment received|Balance after deposit|Refresh payment status/,
+  );
+  assert.equal(buttons(view).length, 1);
+  assert.equal(buttons(view)[0].props.children, "Pay Now");
+  assert.equal(checkouts, 0);
+  const pay = buttons(view)[0];
+  const first = pay.props.onClick();
+  await pay.props.onClick();
+  assert.equal(checkouts, 1);
+  assert.equal(buttons(page.render())[0].props.disabled, true);
+  resolve();
+  await first;
+  assert.deepEqual(page.redirects, ["abamobilebank://fixture"]);
+  assert.equal(buttons(page.render())[0].props.disabled, false);
+});
+test("updated quotes display a review message and do not navigate until the next Pay click", async () => {
+  let calls = 0;
+  const page = pageHarness({
+    loadInvoice: async () => invoice(),
+    prepareCheckout: async (value) => {
+      calls++;
+      return calls === 1
+        ? { updated: invoice({ version: 2, dueCents: 5500 }) }
+        : {
+            checkout: { abapay_deeplink: `abamobilebank://v${value.version}` },
+          };
+    },
+  });
+  page.render();
+  page.mount();
+  await flush();
+  await buttons(page.render())[0].props.onClick();
+  const view = page.render();
+  const html = renderToStaticMarkup(view);
+  assert.match(html, /Review the updated amount/);
+  assert.match(html, /Deposit due now/);
+  assert.match(html, /\$55.00/);
+  assert.equal(buttons(view)[0].props.children, "Pay Now");
+  assert.equal(page.redirects.length, 0);
+  await buttons(view)[0].props.onClick();
+  assert.deepEqual(page.redirects, ["abamobilebank://v2"]);
+});
+test("temporary checkout errors leave Pay available for retry", async () => {
+  const page = pageHarness({
+    loadInvoice: async () => invoice(),
+    prepareCheckout: async () => {
+      throw new Error("Temporary failure");
+    },
+  });
+  page.render();
+  page.mount();
+  await flush();
+  await buttons(page.render())[0].props.onClick();
+  const view = page.render();
+  assert.match(renderToStaticMarkup(view), /Temporary failure/);
+  assert.equal(buttons(view)[0].props.disabled, false);
+});
+
+test("balance collection shows the amount due separately from the order total", async () => {
+  const page = pageHarness({
+    loadInvoice: async () =>
+      invoice({
+        purpose: "BALANCE",
+        paidCents: 3300,
+        dueCents: 7700,
+        balanceCents: 7700,
+      }),
+  });
+  page.render();
+  page.mount();
+  await flush();
+  const view = page.render();
+  const html = renderToStaticMarkup(view);
+  assert.match(html, /Amount paid/);
+  assert.match(html, /\$33.00/);
+  assert.match(html, /Balance due/);
+  assert.doesNotMatch(html, /Balance due now/);
+  assert.match(html, /\$77.00/);
+  assert.match(html, /\$110.00/);
+  assert.doesNotMatch(html, /Deposit due now/);
+  assert.equal(buttons(view).length, 1);
+  assert.equal(buttons(view)[0].props.children, "Pay Now");
+});
+
+test("legacy invoices keep the original single Pay Now button without direct-sale rows", async () => {
+  const page = pageHarness({
+    loadInvoice: async () => invoice({ kind: "legacy", dueCents: 11000 }),
+  });
+  page.render();
+  page.mount();
+  await flush();
+  const view = page.render();
+  assert.doesNotMatch(
+    renderToStaticMarkup(view),
+    /Deposit due now|Balance due now|Refresh payment status/,
+  );
+  assert.equal(buttons(view).length, 1);
+  assert.equal(buttons(view)[0].props.children, "Pay Now");
+});
+
+test("returning from ABA still refreshes status and removes Pay after settlement", async () => {
+  let loads = 0;
+  const page = pageHarness({
+    loadInvoice: async () =>
+      ++loads === 1
+        ? invoice()
+        : invoice({
+            canPay: false,
+            paidCents: 11000,
+            dueCents: 0,
+            balanceCents: 0,
+            message: "Payment received. Thank you.",
+          }),
+  });
+  page.render();
+  page.mount();
+  await flush();
+  assert.equal(buttons(page.render()).length, 1);
+  page.documentEvents.visibilitychange();
+  await flush();
+  const view = page.render();
+  assert.equal(loads, 2);
+  assert.match(renderToStaticMarkup(view), /Payment received. Thank you./);
+  assert.equal(buttons(view).length, 0);
+});
+
+test("invoice retains issue and due fields, showing missing dates without inventing today's date", async () => {
+  const page = pageHarness({
+    loadInvoice: async () =>
+      invoice({ date: undefined, dueDate: "invalid-date" }),
+  });
+  page.render();
+  page.mount();
+  await flush();
+  const html = renderToStaticMarkup(page.render());
+  assert.match(html, /Issue Date/);
+  assert.match(html, /Date Due/);
+  assert.equal((html.match(/>—</g) || []).length, 2);
+  assert.doesNotMatch(html, /Invalid Date/);
+});
+
+test("invoice renders billing details, dates, currency, and item amounts in the original invoice card", async () => {
+  const page = pageHarness({
+    loadInvoice: async () =>
+      invoice({
+        customerAddress: "Test address",
+        customerVatNo: "TEST-VAT",
+        date: "2026-10-01T20:00:00.000Z",
+        dueDate: "2026-11-10T01:00:00.000Z",
+        adjustments: [
+          { label: "Discount", cents: -1000 },
+          { label: "Transport fee", cents: 1000 },
+        ],
+      }),
+  });
+  page.render();
+  page.mount();
+  await flush();
+  const html = renderToStaticMarkup(page.render());
+  for (const text of [
+    "Billed to",
+    "Test Customer",
+    "TEST-VAT",
+    "Invoice Number",
+    "02 Oct 2026",
+    "10 Nov 2026",
+    "AMOUNT (USD)",
+    "$100.00",
+    "Discount",
+    "Transport fee",
+    "−$10.00",
+  ])
+    assert.ok(html.includes(text), text);
+  assert.match(html, /max-w-md bg-white rounded-3xl/);
+  assert.doesNotMatch(html, /Test address|Seller address|Billing details/);
+});
