@@ -3,7 +3,7 @@
 import Link from "next/link";
 import MediaCard from "../common/mediaCard";
 import { useLanguage } from "@/app/contexts/LanguageContext";
-import { mediaHref } from "@/lib/media";
+import { mediaHref, onlyPublished } from "@/lib/media";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { sortByLatest } from "@/lib/utils";
 
@@ -24,7 +24,7 @@ export default function SimilarMedia({
     ? mediaSection.articles
     : [];
 
-  const filtered = itemsSource.filter((item) => {
+  const filtered = onlyPublished(itemsSource).filter((item) => {
     const idNum = Number(item?.id);
     const exNum = Number(excludeId);
     return !Number.isFinite(exNum) || idNum !== exNum;

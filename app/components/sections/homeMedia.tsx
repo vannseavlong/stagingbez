@@ -5,7 +5,7 @@ import Link from "next/link";
 import MediaCard from "../common/mediaCard";
 // import { Button } from "../ui/button";
 import { useLanguage } from "@/app/contexts/LanguageContext";
-import { mediaHref } from "@/lib/media";
+import { mediaHref, onlyPublished } from "@/lib/media";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { sortByLatest } from "@/lib/utils";
 
@@ -27,7 +27,7 @@ export default function HomeMedia() {
   };
 
   const items = Array.isArray(mediaSection.articles) ? mediaSection.articles : [];
-  const itemsToShow = sortByLatest(items as any) as typeof items;
+  const itemsToShow = sortByLatest(onlyPublished(items as any[])) as typeof items;
 
   return (
     <section className="bg-white relative min-h-full md:py-20 lg:py-4 py-15">

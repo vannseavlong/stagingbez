@@ -3,7 +3,7 @@ import { existsSync } from "fs";
 import { join } from "path";
 import { DEFAULT_LOCALE, LOCALES, SITE_URL } from "@/lib/seo";
 import { SERVICE_SLUGS } from "@/lib/services";
-import { getMediaSlug } from "@/lib/media";
+import { getMediaSlug, onlyPublished } from "@/lib/media";
 import serviceDetailEn from "@/app/translations/English/serviceDetail.json";
 import serviceDetailKm from "@/app/translations/Khmer/serviceDetail.json";
 import serviceDetailZh from "@/app/translations/Chinese/serviceDetail.json";
@@ -74,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         serviceDetail[lang][id]?.taskInfo?.imageSrc,
       ],
     })),
-    ...mediaEn.articles.map((a) => ({
+    ...onlyPublished(mediaEn.articles).map((a) => ({
       path: `/media/${getMediaSlug(a.id)}`,
       priority: 0.5,
       images: () => [a.image],

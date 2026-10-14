@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/app/contexts/LanguageContext";
-import { mediaHref } from "@/lib/media";
+import { mediaHref, onlyPublished } from "@/lib/media";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { sortByLatest } from "@/lib/utils";
 
@@ -26,7 +26,7 @@ export default function Media({
     : [];
 
   // Sort articles newest-first using `sortDate`
-  const itemsToShow = sortByLatest(itemsSource as any) as typeof itemsSource;
+  const itemsToShow = sortByLatest(onlyPublished(itemsSource)) as typeof itemsSource;
 
   return (
     <section className="bg-white relative md:py-20 py-12">

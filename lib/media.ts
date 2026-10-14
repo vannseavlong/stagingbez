@@ -15,6 +15,20 @@ const MEDIA_SLUGS: Record<number, string> = {
   7: "chipmong-271-mega-mall",
   8: "support-to-refugees-in-preah-vihear",
   9: "walkstreet-engagement",
+  // SEO guides (Month 1)
+  10: "how-much-does-house-cleaning-cost-in-phnom-penh",
+  11: "instant-cleaning-vs-deep-cleaning",
+  12: "how-often-should-you-deep-clean-your-home",
+  13: "how-to-clean-your-house-fast-before-guests-arrive",
+  // Month 2-3 guides
+  14: "how-much-does-sofa-cleaning-cost-in-phnom-penh",
+  15: "how-often-should-you-clean-a-mattress",
+  16: "how-often-should-you-clean-your-ac-in-cambodia",
+  17: "why-does-my-washing-machine-smell",
+  18: "how-to-clean-a-home-after-renovation",
+  19: "move-in-cleaning-checklist-for-cambodia",
+  20: "simple-weekly-cleaning-routine-for-busy-phnom-penh-homes",
+  21: "office-cleaning-checklist-for-phnom-penh-businesses",
 };
 
 function slugify(text: string): string {
@@ -47,4 +61,16 @@ export function getMediaIdBySlug(slug: string): number | undefined {
 
 export function mediaHref(lang: string, id: number | string): string {
   return `/${lang}/media/${getMediaSlug(id)}`;
+}
+
+// Manual release: an article is live unless it is marked `draft: true` in media.json.
+// Dates are display/sort only and never publish anything by themselves.
+// To release a draft, remove `draft` from its entry in every language's media.json
+// (and set `date`/`sortDate` to the release date so it sorts as newest).
+export function isMediaPublished(article: { draft?: boolean } | undefined): boolean {
+  return !!article && !article.draft;
+}
+
+export function onlyPublished<T extends { draft?: boolean }>(articles: T[]): T[] {
+  return articles.filter((a) => isMediaPublished(a));
 }

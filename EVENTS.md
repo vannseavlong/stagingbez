@@ -48,6 +48,10 @@ Below is a short catalogue of events implemented in the codebase and their typic
   - params: { title?: string }
   - Click on a service card.
 
+- web-v2:guide_cta_click
+  - params: { article_id?: number, service_id?: number, href: string }
+  - Click on the booking call-to-action at the end of an SEO guide article (media detail page).
+
 - web-v2:video_play
   - params: { video_index: number, video_id: string, title?: string }
   - When testimonial video is played.

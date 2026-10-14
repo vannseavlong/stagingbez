@@ -6,7 +6,9 @@ import InstallSection from "@/app/components/sections/InstallAppSection";
 import { ReactNode } from "react";
 import { parseSortDate } from "@/lib/utils";
 import { LOCALES, SITE_URL, defaultOgImage, localeAlternates, ogLocale } from "@/lib/seo";
-import { getAllMediaSlugs, getMediaIdBySlug } from "@/lib/media";
+import { getAllMediaSlugs, getMediaIdBySlug, isMediaPublished } from "@/lib/media";
+import { getGuide } from "@/data/guides";
+import GuideBody from "@/app/components/sections/GuideBody";
 import mediaEn from "@/app/translations/English/media.json";
 import mediaKm from "@/app/translations/Khmer/media.json";
 import mediaZh from "@/app/translations/Chinese/media.json";
@@ -27,6 +29,9 @@ interface MediaArticle {
     quote?: string;
   }>;
   highlight?: string;
+  type?: string;
+  draft?: boolean;
+  fullBanner?: boolean; // display full banner in media detail page
 }
 
 type Params = Promise<{ lang: string; slug: string }>;
@@ -71,10 +76,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, slug } = await params;
   const article = getArticle(lang, slug);
-  if (!article) return {};
+  if (!article || !isMediaPublished(article)) return {};
 
-  const title = `${article.title} | bEasy Cambodia`;
-  const description = excerpt(article);
+  const guide = getGuide(article.id, lang);
+  const title = guide?.seoTitle ?? `${article.title} | bEasy Cambodia`;
+  const description = guide?.metaDescription ?? excerpt(article);
   const images = article.image
     ? [{ url: article.image, alt: article.title }]
     : [defaultOgImage(lang)];
@@ -105,9 +111,12 @@ export default async function MediaDetail({ params }: { params: Params }) {
   const { lang, slug } = await params;
   const article = getArticle(lang, slug);
 
-  if (!article) {
+  // Drafts 404 until released
+  if (!article || !isMediaPublished(article)) {
     notFound();
   }
+
+  const guide = getGuide(article.id, lang);
 
   // parseSortDate returns local midnight; format as a plain date so the
   // build machine's timezone can't shift it to the previous day
@@ -120,7 +129,7 @@ export default async function MediaDetail({ params }: { params: Params }) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
-    description: excerpt(article),
+    description: guide?.metaDescription ?? excerpt(article),
     image: article.image ? `${SITE_URL}${article.image}` : undefined,
     datePublished: published,
     inLanguage: lang,
@@ -150,10 +159,24 @@ export default async function MediaDetail({ params }: { params: Params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <div className="max-w-[1440px] mx-auto px-6 md:px-30 lg:px-75">
-        {/* Hero Image */}
-        {article.image && (
+        {/* Hero Image: `fullBanner: true` in media.json shows the whole 16:9 image; otherwise the legacy cropped banner */}
+        {article.image && article.fullBanner && (
+          <div className="mb-10 md:mb-12 flex items-center justify-center">
+            <div className="relative w-full max-w-[900px] aspect-video overflow-hidden bg-gray-100">
+              <Image
+                src={article.image}
+                alt={article.title || "Media Image"}
+                fill
+                priority
+                sizes="(min-width: 1024px) 900px, 100vw"
+                className="object-contain"
+              />
+            </div>
+          </div>
+        )}
+        {article.image && !article.fullBanner && (
           <div className="mb-10 md:mb-12 items-center justify-center flex">
-            <div className="relative lg:w-[900px] lg:h-[340px] w-[400px] h-[234px] md:w-[528px] md:h-[240px] spect-[16/9] overflow-hidden bg-gray-100">
+            <div className="relative lg:w-[900px] lg:h-[340px] w-[400px] h-[234px] md:w-[528px] md:h-[240px] overflow-hidden bg-gray-100">
               <Image
                 src={article.image}
                 alt={article.title || "Media Image"}
@@ -180,9 +203,14 @@ export default async function MediaDetail({ params }: { params: Params }) {
           )}
         </header>
 
+        {/* Guide articles: block-based content */}
+        {guide && (
+          <GuideBody blocks={guide.blocks} lang={lang} articleId={article.id} />
+        )}
+
         {/* Body paragraphs */}
-        <div className="space-y-6 md:space-y-7 mb-12 ">
-          {paragraphs.map((p: string, i: number) => (
+        <div className={guide ? undefined : "space-y-6 md:space-y-7 mb-12"}>
+          {!guide && paragraphs.map((p: string, i: number) => (
             <p
               key={i}
               className="text-[16px] md:text-[18px] leading-relaxed font-normal"

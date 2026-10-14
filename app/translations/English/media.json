@@ -252,6 +252,126 @@
           "content": "The event was packed with moments that brought smiles to everyone's faces, including:"
         }
       ]
+    },
+    {
+      "id": 10,
+      "type": "guide",
+      "title": "How Much Does House Cleaning Cost in Phnom Penh?",
+      "date": "14 Oct 2026",
+      "sortDate": "14 Oct 2026",
+      "image": "/images/media/house-cleaning-cost-phnom-penh.webp",
+      "body": "In Phnom Penh, house cleaning is usually priced in one of two ways: by the hour, or as one price for a defined job such as a full deep clean. With bEasy, Instant Cleaning costs $15 for 1 hour or $30 for 2 hours. Larger jobs like Deep Cleaning are priced by the property and service needed. You can check the current price in the bEasy app.",
+      "fullBanner": true
+    },
+    {
+      "id": 11,
+      "type": "guide",
+      "title": "Instant Cleaning vs Deep Cleaning: Which Do You Need?",
+      "date": "19 Oct 2026",
+      "sortDate": "19 Oct 2026",
+      "image": "/images/serviceDetail/Instant/Instant-Hero.webp",
+      "body": "Choose Instant Cleaning when you need a quick, focused clean of a few areas, usually in 1 or 2 hours. Choose Deep Cleaning when your whole home needs a detailed reset, because dirt has built up or regular cleaning no longer feels like enough.",
+      "draft": true
+    },
+    {
+      "id": 12,
+      "type": "guide",
+      "title": "How Often Should You Deep Clean Your Home?",
+      "date": "26 Oct 2026",
+      "sortDate": "26 Oct 2026",
+      "image": "/images/serviceDetail/Deep/DeepCLN-Hero.webp",
+      "body": "As a general guide, many homes benefit from a deep clean every 3–6 months. The right timing depends on how many people live there, whether you have pets, how close you are to a busy road or construction, and how regularly you clean in between.",
+      "draft": true
+    },
+    {
+      "id": 13,
+      "type": "guide",
+      "title": "How to Clean Your House Fast Before Guests Arrive",
+      "date": "2 Nov 2026",
+      "sortDate": "2 Nov 2026",
+      "image": "/images/serviceDetail/Instant/Instant.webp",
+      "body": "When guests are on the way, clean only what they will see and use: the entrance, the living area, the guest bathroom and the kitchen counters. Clear clutter first, work from top to bottom, and leave bedrooms and deep cleaning for another day. With a clear plan, one or two people can make a big difference in 1–2 hours.",
+      "draft": true
+    },
+    {
+      "id": 14,
+      "type": "guide",
+      "title": "How Much Does Sofa Cleaning Cost in Phnom Penh?",
+      "date": "9 Nov 2026",
+      "sortDate": "9 Nov 2026",
+      "image": "/images/serviceDetail/Uphol/sofa.webp",
+      "body": "The cost of sofa cleaning in Phnom Penh mainly depends on the size of the sofa (usually counted by seats), the type of fabric, and how dirty or stained it is. A 2-seater costs less than an L-shaped corner sofa, and leather or delicate fabrics need different care. For bEasy's current price for your sofa, check Upholstery Cleaning in the bEasy app.",
+      "draft": true
+    },
+    {
+      "id": 15,
+      "type": "guide",
+      "title": "How Often Should You Clean a Mattress?",
+      "date": "16 Nov 2026",
+      "sortDate": "16 Nov 2026",
+      "image": "/images/serviceDetail/Uphol/mattress.webp",
+      "body": "As a general guide, give your mattress a professional clean every 6–12 months, and vacuum it and air it out every 1–2 months at home. Clean it more often if you share the bed with young children or pets, sweat a lot at night, or live in a humid room without air conditioning.",
+      "draft": true
+    },
+    {
+      "id": 16,
+      "type": "guide",
+      "title": "How Often Should You Clean Your AC in Cambodia?",
+      "date": "23 Nov 2026",
+      "sortDate": "23 Nov 2026",
+      "image": "/images/serviceDetail/AC/AC-Hero.webp",
+      "body": "In Cambodia, most home air conditioners need a professional clean every 3–6 months, plus a filter rinse every 2–4 weeks. Units that run every night or all day, such as in bedrooms and home offices, or that sit near busy roads or construction, are best cleaned closer to every 3 months.",
+      "draft": true
+    },
+    {
+      "id": 17,
+      "type": "guide",
+      "title": "Why Does My Washing Machine Smell?",
+      "date": "30 Nov 2026",
+      "sortDate": "30 Nov 2026",
+      "image": "/images/serviceDetail/Washing/Wash_Hero.webp",
+      "body": "A washing machine usually smells because of moisture trapped inside, built-up detergent and fabric softener, or dirt hidden behind the drum and in the seals. In Phnom Penh's humid climate, these build up faster. Most mild smells improve with simple habits, but a smell that keeps coming back usually means the machine needs a deeper clean inside.",
+      "draft": true
+    },
+    {
+      "id": 18,
+      "type": "guide",
+      "title": "How to Clean a Home After Renovation",
+      "date": "7 Dec 2026",
+      "sortDate": "7 Dec 2026",
+      "image": "/images/serviceDetail/Renovate/Renovate_Hero1.webp",
+      "body": "To clean a home after renovation, wait until all work is finished, remove debris first, then clean from top to bottom: ceilings and fans, walls, windows and frames, inside cabinets, fixtures, and floors last. Use dry dusting before wet wiping, and expect to do a second round, because fine construction dust keeps settling for days.",
+      "draft": true
+    },
+    {
+      "id": 19,
+      "type": "guide",
+      "title": "Move-In Cleaning Checklist for Cambodia",
+      "date": "14 Dec 2026",
+      "sortDate": "14 Dec 2026",
+      "image": "/images/serviceDetail/General/GenCLN-Hero.webp",
+      "body": "The best time to clean a new home is before you move in, while rooms are empty. Focus on the places that are hard to reach once furniture is in: inside cabinets and wardrobes, the kitchen hood and stove wall, bathroom grout and drains, window tracks, and fans. If the previous tenant lived there, choose a Deep Cleaning. If the home is brand new or was just renovated, choose Post Renovation Cleaning instead.",
+      "draft": true
+    },
+    {
+      "id": 20,
+      "type": "guide",
+      "title": "A Simple Weekly Cleaning Routine for Busy Phnom Penh Homes",
+      "date": "21 Dec 2026",
+      "sortDate": "21 Dec 2026",
+      "image": "/images/services/general.webp",
+      "body": "A realistic routine for a busy home is 10–15 minutes of daily basics, one focus area each weekday, and one bigger job each month. This spreads the work so dirt doesn't build up, and nothing takes a whole weekend. If even that doesn't fit your week, hand one or two of the weekly jobs to a cleaner.",
+      "draft": true
+    },
+    {
+      "id": 21,
+      "type": "guide",
+      "title": "Office Cleaning Checklist for Phnom Penh Businesses",
+      "date": "28 Dec 2026",
+      "sortDate": "28 Dec 2026",
+      "image": "/images/serviceDetail/Office/Office_Hero.webp",
+      "body": "A practical office cleaning plan has four layers: daily (bins, desks, pantry, toilets, entrance), weekly (all floors, dusting, meeting rooms, door handles and glass), monthly (windows, fans and vents, chairs, deep toilet clean), and every 3–6 months (AC units, upholstery and a full deep clean). The checklist below breaks each one down so you can assign tasks to staff or a cleaning service.",
+      "draft": true
     }
   ]
 }
