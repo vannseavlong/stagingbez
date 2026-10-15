@@ -22,7 +22,7 @@ export default function GuideCta({ href, label, articleId, serviceId }: GuideCta
           href,
         })
       }
-      className="bg-beasy-gradient inline-flex items-center justify-center rounded-full px-6 py-3 text-[16px] font-semibold text-white transition-opacity hover:opacity-90"
+      className="bg-beasy-gradient inline-flex items-center justify-center rounded-full px-5 py-2 md:px-6 md:py-3 text-[14px] md:text-[16px] font-semibold text-white transition-opacity hover:opacity-90"
     >
       {label}
     </a>

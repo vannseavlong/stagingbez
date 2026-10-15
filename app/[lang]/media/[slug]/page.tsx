@@ -193,7 +193,7 @@ export default async function MediaDetail({ params }: { params: Params }) {
           className="mb-8 md:mb-10 flex flex-col gap-4"
           data-aos="fade-up"
         >
-          <h1 className="text-[24px] md:text-[32px] font-bold leading-tight tracking-[2px] md:tracking-[3px]">
+          <h1 className="text-[24px] md:text-[32px] font-bold leading-tight font-sans">
             {article.title || "Untitled"}
           </h1>
           {article.date && (
