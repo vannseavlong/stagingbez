@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import "../globals.css";
 import { inter, geistMono } from "../fonts";
 
-// Standalone root layout: this invoice page lives outside the [lang] site.
-// It shows per-customer data from the query string, so keep it out of search.
+// Payment pages live outside the [lang] site and must stay out of search results.
 export const metadata: Metadata = {
   title: "Invoice | bEasy Cambodia",
   robots: { index: false, follow: false },
@@ -14,7 +13,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PurchaseCouponLayout({
+export default function PaymentLayout({
   children,
 }: {
   children: React.ReactNode;
