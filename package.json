@@ -9,6 +9,8 @@
     "lint": "eslint",
     "deploy": "yarn build && firebase deploy --only hosting",
     "deploy:preview": "firebase hosting:channel:deploy stagingLink",
+    "deploy:pro": "cp .env.pro .env && yarn build && firebase deploy --only hosting",
+    "deploy:dev": "cp .env.dev .env && yarn build && firebase hosting:channel:deploy dev",
     "test:payment-link": "node --test tests/payment-client.test.mjs tests/payment-page.test.mjs tests/payment-routes.test.mjs"
   },
   "dependencies": {

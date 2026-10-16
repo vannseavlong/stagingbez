@@ -35,19 +35,19 @@
       },
       {
         "key": "generalCleaning",
-        "title": "សំអាតទូទៅ"
+        "title": "សម្អាតទូទៅ"
       },
       {
         "key": "deepCleaning",
-        "title": "សំអាតស៊ីជម្រៅ"
+        "title": "សម្អាតស៊ីជម្រៅ"
       },
       {
         "key": "officeCleaning",
-        "title": "សំអាតការិយាល័យ"
+        "title": "សម្អាតការិយាល័យ"
       },
       {
         "key": "upholstery",
-        "title": "សំអាតគ្រឿងសង្ហារឹមក្រណាត់"
+        "title": "សម្អាតគ្រឿងសង្ហារឹមក្រណាត់"
       },
       {
         "key": "pestControl",
@@ -55,15 +55,15 @@
       },
       {
         "key": "acCleaning",
-        "title": "សំអាតម៉ាស៊ីនត្រជាក់"
+        "title": "សម្អាតម៉ាស៊ីនត្រជាក់"
       },
       {
         "key": "postRenovation",
-        "title": "សំអាតក្រោយជួសជុល"
+        "title": "សម្អាតក្រោយជួសជុល"
       },
       {
         "key": "washingMachine",
-        "title": "សំអាតម៉ាស៊ីនបោក"
+        "title": "សម្អាតម៉ាស៊ីនបោក"
       }
     ]
   },
