@@ -269,9 +269,9 @@
       "title": "Instant Cleaning vs Deep Cleaning: Which Do You Need?",
       "date": "19 Oct 2026",
       "sortDate": "19 Oct 2026",
-      "image": "/images/serviceDetail/Instant/Instant-Hero.webp",
+      "image": "/images/media/instant-vs-deep-cleaning.webp",
       "body": "Choose Instant Cleaning when you need a quick, focused clean of a few areas, usually in 1 or 2 hours. Choose Deep Cleaning when your whole home needs a detailed reset, because dirt has built up or regular cleaning no longer feels like enough.",
-      "draft": true
+      "fullBanner": true
     },
     {
       "id": 12,
