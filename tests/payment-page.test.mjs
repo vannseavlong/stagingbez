@@ -166,6 +166,20 @@ test("invoice layout shows full total and deposit, loads without checkout, and g
   assert.deepEqual(page.redirects, ["abamobilebank://fixture"]);
   assert.equal(buttons(page.render())[0].props.disabled, false);
 });
+test("100% checkout uses full-payment wording without changing the invoice layout", async () => {
+  const page = pageHarness({
+    loadInvoice: async () => invoice({ depositPercent: 100, dueCents: 11000 }),
+  });
+  page.render();
+  page.mount();
+  await flush();
+  const view = page.render();
+  const html = renderToStaticMarkup(view);
+  assert.match(html, /Full payment due now/);
+  assert.match(html, /\$110.00/);
+  assert.doesNotMatch(html, /Deposit due now/);
+  assert.equal(buttons(view)[0].props.children, "Pay Now");
+});
 test("updated quotes display a review message and do not navigate until the next Pay click", async () => {
   let calls = 0;
   const page = pageHarness({

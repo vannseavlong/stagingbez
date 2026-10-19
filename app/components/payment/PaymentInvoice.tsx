@@ -325,7 +325,9 @@ export default function PaymentInvoice({
                     <div className="flex flex-1 justify-end">
                       <div className="text-gray-600 text-sm">
                         {invoice.purpose === "DEPOSIT"
-                          ? "Deposit due now"
+                          ? invoice.depositPercent === 100
+                            ? "Full payment due now"
+                            : "Deposit due now"
                           : "Balance due now"}
                       </div>
                     </div>
