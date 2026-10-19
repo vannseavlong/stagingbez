@@ -183,7 +183,7 @@ export async function loadInvoice(
           : paidCents >= totalCents
             ? "Payment received. Thank you."
             : !data.payment
-              ? "Deposit received. Your balance payment link is not available yet."
+              ? "Payment received. Your balance payment link is not available yet."
               : "",
     };
   }

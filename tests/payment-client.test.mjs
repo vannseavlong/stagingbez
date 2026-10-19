@@ -213,6 +213,16 @@ test("same-amount replacement still requires version review", async () => {
 for (const [title, changes] of [
   ["paid", { paidCents: 11000, balanceCents: 0, payment: null }],
   ["deposit received", { paidCents: 3300, balanceCents: 7700, payment: null }],
+  [
+    "full payment followed by an added balance awaiting a link",
+    {
+      quote: { ...quote().quote, depositPercent: 100 },
+      totalCents: 16500,
+      paidCents: 11000,
+      balanceCents: 5500,
+      payment: null,
+    },
+  ],
   ["blocked", { checkoutBlocked: true }],
   ["cancelled", { orderStatus: "CANCELLED" }],
   [
@@ -224,6 +234,15 @@ for (const [title, changes] of [
     const api = client([quote(changes)]);
     const invoice = await api.loadInvoice(id, "direct");
     assert.equal(invoice.canPay, false);
+    if (changes.payment === null) {
+      assert.equal(invoice.balanceCents, changes.balanceCents);
+      assert.equal(
+        invoice.message,
+        changes.balanceCents > 0
+          ? "Payment received. Your balance payment link is not available yet."
+          : "Payment received. Thank you.",
+      );
+    }
     await assert.rejects(api.prepareCheckout(invoice));
     assert.equal(api.requests.length, 1);
   });
