@@ -20,6 +20,7 @@ export type Invoice = {
   dueCents: number;
   balanceCents: number;
   purpose?: string;
+  depositPercent?: number;
   canPay: boolean;
   message: string;
 };
@@ -173,6 +174,7 @@ export async function loadInvoice(
       dueCents,
       balanceCents: validCents(data.balanceCents),
       purpose: data.payment?.purpose,
+      depositPercent: data.quote.depositPercent,
       canPay,
       message: cancelled
         ? "This order is cancelled."

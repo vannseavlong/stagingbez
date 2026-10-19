@@ -74,6 +74,18 @@ test("opening an unpaid order fetches only details, with deposit separate from f
   assert.match(api.requests[0].url, /guest\/direct-sale-payment\//);
   assert.equal(api.timers.size, 0);
 });
+test("100% invoice retains its agreed percentage and requests the full quoted amount", async () => {
+  const api = client([
+    quote({
+      quote: { ...quote().quote, depositPercent: 100 },
+      payment: { amountCents: 11000, purpose: "DEPOSIT", state: "READY" },
+    }),
+  ]);
+  const invoice = await api.loadInvoice(id, "direct");
+  assert.equal(invoice.depositPercent, 100);
+  assert.equal(invoice.dueCents, invoice.totalCents);
+  assert.equal(invoice.canPay, true);
+});
 test("Pay sends the displayed version, and does not cache checkout URLs across clicks", async () => {
   const api = client([
     quote(),
