@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { test } from "node:test";
+import { webcrypto } from "node:crypto";
 import ts from "typescript";
 const id = "a0000000-0000-4000-8000-000000000001";
 const quote = (changes = {}) => ({
@@ -42,6 +43,7 @@ function client(responses) {
     exports,
     URL,
     AbortController,
+    crypto: webcrypto,
     Date,
     process: { env: { NEXT_PUBLIC_API_BASE_URL: "https://mock.invalid/api/" } },
     setTimeout: (fn, delay) => {
@@ -73,6 +75,58 @@ test("opening an unpaid order fetches only details, with deposit separate from f
   assert.equal(api.requests.length, 1);
   assert.match(api.requests[0].url, /guest\/direct-sale-payment\//);
   assert.equal(api.timers.size, 0);
+});
+test("direct checkout uses the displayed attempt and a stable request ID", async () => {
+  const api = client([quote({ payment: { ...quote().payment, id: 41, started: false } }),
+    { checkout_qr_url: "https://checkout.example/qr", id: 41 }]);
+  const invoice = await api.loadInvoice(id, "direct");
+  const operation = api.createCheckoutOperation(invoice);
+  assert.match(operation.requestId, /^[0-9a-f-]{36}$/);
+  assert.equal(operation.retry, false);
+  await api.prepareCheckout(invoice, undefined, operation);
+  assert.deepEqual(JSON.parse(api.requests[1].body), JSON.parse(JSON.stringify(operation)));
+});
+test("an initiated checkout uses the retry endpoint and resumes each step with the same operation", async () => {
+  const api = client([quote({ payment: { ...quote().payment, id: 41, started: true } }),
+    { pending: true }, { pending: true }, { checkout: { id: 42, checkout_qr_url: "https://checkout.example/new" } }]);
+  const invoice = await api.loadInvoice(id, "direct");
+  const operation = api.createCheckoutOperation(invoice);
+  assert.equal(operation.retry, true);
+  assert.equal((await api.prepareCheckout(invoice, undefined, operation)).pending, true);
+  assert.equal((await api.prepareCheckout(invoice, undefined, operation)).pending, true);
+  assert.equal((await api.prepareCheckout(invoice, undefined, operation)).checkout.id, 42);
+  assert.equal(new Set(api.requests.slice(1).map(request => request.body)).size, 1);
+  assert.ok(api.requests.slice(1).every(request => request.url.endsWith("/retry")));
+});
+test("a blocked customer retry can resume from server metadata after a reload", async () => {
+  const requestId = "b0000000-0000-4000-8000-000000000002";
+  const api = client([quote({ checkoutBlocked: true,
+    payment: { ...quote().payment, id: 41, started: true, state: "CLOSING", retryRequestId: requestId } }),
+  { pending: true }]);
+  const invoice = await api.loadInvoice(id, "direct");
+  assert.equal(invoice.canPay, false);
+  const operation = api.createCheckoutOperation(invoice);
+  assert.equal(operation.requestId, requestId);
+  assert.equal((await api.prepareCheckout(invoice, undefined, operation)).pending, true);
+});
+test("a payment discovered during retry refreshes the invoice without starting a balance payment", async () => {
+  const api = client([quote({ payment: { ...quote().payment, id: 41, started: true } }),
+    { updated: true }, quote({ paidCents: 3300, balanceCents: 7700, payment: null })]);
+  const invoice = await api.loadInvoice(id, "direct");
+  const result = await api.prepareCheckout(invoice, undefined, api.createCheckoutOperation(invoice));
+  assert.equal(result.updated.canPay, false);
+  assert.equal(result.updated.paidCents, 3300);
+  assert.equal(api.requests.filter(request => request.method === "POST").length, 1);
+});
+test("retry transport failure does not turn into a different request or fall back to a cached URL", async () => {
+  const api = client([quote({ payment: { ...quote().payment, id: 41, started: true } }),
+    new Error("timeout"), { pending: true }]);
+  const invoice = await api.loadInvoice(id, "direct");
+  const operation = api.createCheckoutOperation(invoice);
+  await assert.rejects(api.prepareCheckout(invoice, undefined, operation), /Unable to connect/);
+  await api.prepareCheckout(invoice, undefined, operation);
+  assert.equal(api.requests[1].body, api.requests[2].body);
+  assert.equal(api.requests[1].url, api.requests[2].url);
 });
 test("100% invoice retains its agreed percentage and requests the full quoted amount", async () => {
   const api = client([

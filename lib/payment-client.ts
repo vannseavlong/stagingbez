@@ -3,6 +3,9 @@ export type Invoice = {
   id: string;
   orderId: string;
   version?: number;
+  attemptId?: number;
+  checkoutStarted?: boolean;
+  retryRequestId?: string;
   customer: string;
   customerAddress?: string;
   customerVatNo?: string;
@@ -24,7 +27,33 @@ export type Invoice = {
   canPay: boolean;
   message: string;
 };
-export type Checkout = { abapay_deeplink?: string; checkout_qr_url?: string };
+export type Checkout = {
+  abapay_deeplink?: string;
+  checkout_qr_url?: string;
+  id?: number;
+};
+export type CheckoutOperation = {
+  requestId: string;
+  attemptId: number;
+  quoteVersion: number;
+  retry: boolean;
+};
+export function createCheckoutOperation(invoice: Invoice): CheckoutOperation {
+  // getRandomValues also works on local HTTP test sites where randomUUID is unavailable.
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 15) | 64;
+  bytes[8] = (bytes[8] & 63) | 128;
+  const hex = Array.from(bytes, (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+  const requestId = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  return {
+    requestId: invoice.retryRequestId || requestId,
+    attemptId: invoice.attemptId!,
+    quoteVersion: invoice.version!,
+    retry: !!invoice.checkoutStarted,
+  };
+}
 export class PaymentError extends Error {
   constructor(
     message: string,
@@ -129,6 +158,9 @@ export async function loadInvoice(
       id,
       orderId: data.invoiceNumber || `DS-${data.bulkOrderId}`,
       version: data.quoteVersion,
+      attemptId: data.payment?.id,
+      checkoutStarted: data.payment?.started,
+      retryRequestId: data.payment?.retryRequestId,
       customer: data.customer?.name || "Customer",
       customerAddress: data.customer?.address || undefined,
       customerVatNo: data.customer?.vatNo || undefined,
@@ -254,14 +286,27 @@ export async function loadInvoice(
 export async function prepareCheckout(
   invoice: Invoice,
   signal?: AbortSignal,
-): Promise<{ checkout: Checkout } | { updated: Invoice }> {
-  if (!invoice.canPay) throw new PaymentError("No payment is currently due.");
+  operation?: CheckoutOperation,
+): Promise<{ checkout: Checkout } | { updated: Invoice } | { pending: true }> {
+  if (!invoice.canPay && !invoice.retryRequestId && !operation?.retry)
+    throw new PaymentError("No payment is currently due.");
   if (invoice.kind === "direct") {
     try {
+      if (operation?.retry) {
+        const result = await paymentRequest(
+          `payment/aba/checkout/direct-sale/${encodeURIComponent(invoice.id)}/retry`,
+          operation,
+          signal,
+        );
+        if (result.updated)
+          return { updated: await loadInvoice(invoice.id, invoice.kind, signal) };
+        if (result.pending) return { pending: true };
+        return { checkout: result.checkout };
+      }
       return {
         checkout: await paymentRequest(
           `payment/aba/checkout/direct-sale/${encodeURIComponent(invoice.id)}`,
-          { quoteVersion: invoice.version },
+          operation || { quoteVersion: invoice.version },
           signal,
         ),
       };
@@ -273,6 +318,7 @@ export async function prepareCheckout(
           "DIRECT_SALE_NO_ACTIVE_PAYMENT",
           "DIRECT_SALE_CHECKOUT_BLOCKED",
           "DIRECT_SALE_CANCELLED",
+          "DIRECT_SALE_RETRY_REQUIRED",
         ].includes(error.code)
       ) {
         return { updated: await loadInvoice(invoice.id, invoice.kind, signal) };
