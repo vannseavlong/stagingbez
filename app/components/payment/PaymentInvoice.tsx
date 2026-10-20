@@ -4,10 +4,12 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   checkoutUrls,
+  createCheckoutOperation,
   loadInvoice,
   money,
   prepareCheckout,
   type Invoice,
+  type CheckoutOperation,
 } from "@/lib/payment-client";
 
 export default function PaymentInvoice({
@@ -24,6 +26,17 @@ export default function PaymentInvoice({
   const busy = useRef(false);
   const request = useRef<AbortController | null>(null);
   const fallbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const operation = useRef<CheckoutOperation | null>(null);
+  const storageKey = `direct-sale-checkout:${id}`;
+  const saveOperation = (value: CheckoutOperation | null) => {
+    operation.current = value;
+    try {
+      if (value) window.sessionStorage.setItem(storageKey, JSON.stringify(value));
+      else window.sessionStorage.removeItem(storageKey);
+    } catch {
+      // Storage can be disabled. The server also exposes unfinished retry operations.
+    }
+  };
   const cancelFallback = useCallback(() => {
     if (fallbackTimer.current) clearTimeout(fallbackTimer.current);
     fallbackTimer.current = null;
@@ -54,6 +67,23 @@ export default function PaymentInvoice({
 
   useEffect(() => {
     setInvoice(null);
+    operation.current = null;
+    if (kind === "direct") {
+      try {
+        const saved = JSON.parse(
+          window.sessionStorage.getItem(`direct-sale-checkout:${id}`) || "null",
+        );
+        if (
+          saved &&
+          typeof saved.requestId === "string" &&
+          Number.isSafeInteger(saved.attemptId) &&
+          Number.isSafeInteger(saved.quoteVersion) &&
+          typeof saved.retry === "boolean"
+        ) operation.current = saved;
+      } catch {
+        // A fresh page can recover an unfinished retry from the invoice response.
+      }
+    }
     busy.current = false;
     setIsLoading(false);
     void refresh();
@@ -73,10 +103,14 @@ export default function PaymentInvoice({
       document.removeEventListener("visibilitychange", returned);
       window.removeEventListener("pageshow", returned);
     };
-  }, [refresh, cancelFallback]);
+  }, [refresh, cancelFallback, id, kind]);
 
   const handlePayNow = async () => {
-    if (!invoice || !invoice.canPay || busy.current) return;
+    if (
+      !invoice ||
+      (!invoice.canPay && !invoice.retryRequestId) ||
+      busy.current
+    ) return;
     busy.current = true;
     setIsLoading(true);
     setError("");
@@ -85,9 +119,30 @@ export default function PaymentInvoice({
     const controller = new AbortController();
     request.current = controller;
     try {
-      const result = await prepareCheckout(invoice, controller.signal);
+      if (invoice.kind === "direct" && invoice.attemptId) {
+        if (operation.current?.quoteVersion !== invoice.version) saveOperation(null);
+        if (invoice.retryRequestId && operation.current?.requestId !== invoice.retryRequestId) {
+          saveOperation(createCheckoutOperation(invoice));
+        }
+        if (!operation.current) saveOperation(createCheckoutOperation(invoice));
+      }
+      let result = await prepareCheckout(
+        invoice, controller.signal, operation.current || undefined,
+      );
+      // Each response advances one durable step. Network failures retain the same operation.
+      for (let step = 0; "pending" in result && step < 5; step++) {
+        if (controller.signal.aborted) return;
+        result = await prepareCheckout(
+          invoice, controller.signal, operation.current || undefined,
+        );
+      }
       if (controller.signal.aborted) return;
+      if ("pending" in result) {
+        setError("Payment is still being checked. Select Pay Now to continue.");
+        return;
+      }
       if ("updated" in result) {
+        saveOperation(null);
         setInvoice(result.updated);
         setError(
           result.updated.canPay
@@ -97,6 +152,17 @@ export default function PaymentInvoice({
         return;
       }
       const { app, fallback } = checkoutUrls(result.checkout);
+      saveOperation(null);
+      if (invoice.kind === "direct" && invoice.attemptId) {
+        // A second click is a new attempt, even before the page is refreshed.
+        setInvoice({
+          ...invoice,
+          attemptId: result.checkout.id || invoice.attemptId,
+          checkoutStarted: true,
+          retryRequestId: undefined,
+          canPay: true,
+        });
+      }
       const start = Date.now();
       window.location.assign(app || fallback!);
       if (app && fallback)
@@ -349,7 +415,7 @@ export default function PaymentInvoice({
               {error || invoice.message}
             </p>
           )}
-          {invoice.canPay && (
+          {(invoice.canPay || invoice.retryRequestId) && (
             <button
               disabled={isLoading || loading}
               className="h-12 w-full bg-blue-700 text-white text-lg font-semibold rounded-full hover:bg-blue-800 disabled:bg-gray-500 transition-colors"

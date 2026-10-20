@@ -26,7 +26,7 @@ const invoice = (changes) => ({
   message: "",
   ...changes,
 });
-function pageHarness(client, props = { id: "test", kind: "direct" }) {
+function pageHarness(client, props = { id: "test", kind: "direct" }, storage = new Map()) {
   const slots = [];
   let index = 0;
   const effects = [];
@@ -90,6 +90,11 @@ function pageHarness(client, props = { id: "test", kind: "direct" }) {
       },
     },
     window: {
+      sessionStorage: {
+        setItem: (key, value) => storage.set(key, value),
+        getItem: (key) => storage.get(key) || null,
+        removeItem: (key) => storage.delete(key),
+      },
       location: { assign: (value) => redirects.push(value) },
       addEventListener() {},
       removeEventListener() {},
@@ -110,6 +115,7 @@ function pageHarness(client, props = { id: "test", kind: "direct" }) {
   });
   return {
     redirects,
+    storage,
     documentEvents,
     render: () => {
       index = 0;
@@ -165,6 +171,78 @@ test("invoice layout shows full total and deposit, loads without checkout, and g
   await first;
   assert.deepEqual(page.redirects, ["abamobilebank://fixture"]);
   assert.equal(buttons(page.render())[0].props.disabled, false);
+});
+test("Pay Now retains its wording while advancing retry steps without duplicate clicks", async () => {
+  const calls = [];
+  const saved = { requestId: "retry-operation", attemptId: 41, quoteVersion: 1, retry: true };
+  const page = pageHarness({
+    loadInvoice: async () => invoice({ attemptId: 41, checkoutStarted: true }),
+    createCheckoutOperation: () => saved,
+    prepareCheckout: async (value, signal, operation) => {
+      calls.push(operation);
+      return calls.length < 3 ? { pending: true } : {
+        checkout: { id: 42, abapay_deeplink: "abamobilebank://fresh" },
+      };
+    },
+  });
+  page.render();
+  page.mount();
+  await flush();
+  const view = page.render();
+  assert.equal(buttons(view)[0].props.children, "Pay Now");
+  assert.doesNotMatch(renderToStaticMarkup(view), /closes the previous checkout/);
+  const first = buttons(view)[0].props.onClick();
+  assert.equal(buttons(page.render())[0].props.children, "Loading...");
+  await buttons(view)[0].props.onClick();
+  await first;
+  assert.equal(calls.length, 3);
+  assert.ok(calls.every(call => call === saved));
+  assert.deepEqual(page.redirects, ["abamobilebank://fresh"]);
+  assert.equal(page.storage.size, 0);
+});
+test("a network timeout retains the retry operation across page reloads", async () => {
+  const saved = { requestId: "retry-operation", attemptId: 41, quoteVersion: 1, retry: true };
+  const storage = new Map();
+  const first = pageHarness({
+    loadInvoice: async () => invoice({ attemptId: 41, checkoutStarted: true }),
+    createCheckoutOperation: () => saved,
+    prepareCheckout: async () => { throw new Error("Temporary failure"); },
+  }, undefined, storage);
+  first.render();
+  first.mount();
+  await flush();
+  await buttons(first.render())[0].props.onClick();
+  assert.equal(storage.size, 1);
+  let received;
+  const second = pageHarness({
+    loadInvoice: async () => invoice({ attemptId: 42, checkoutStarted: false }),
+    createCheckoutOperation: () => { throw new Error("Must resume"); },
+    prepareCheckout: async (value, signal, operation) => {
+      received = operation;
+      return { checkout: { id: 42, abapay_deeplink: "abamobilebank://fresh" } };
+    },
+  }, undefined, storage);
+  second.render();
+  second.mount();
+  await flush();
+  await buttons(second.render())[0].props.onClick();
+  assert.equal(JSON.stringify(received), JSON.stringify(saved));
+  assert.equal(storage.size, 0);
+});
+test("an unfinished retry remains actionable while ordinary checkout is blocked", async () => {
+  const page = pageHarness({
+    loadInvoice: async () => invoice({ canPay: false, attemptId: 41, checkoutStarted: true, retryRequestId: "pending" }),
+    createCheckoutOperation: () => ({ requestId: "pending", attemptId: 41, quoteVersion: 1, retry: true }),
+    prepareCheckout: async () => ({ updated: invoice({ canPay: false, paidCents: 3300, message: "Payment received." }) }),
+  });
+  page.render();
+  page.mount();
+  await flush();
+  assert.equal(buttons(page.render())[0].props.children, "Pay Now");
+  await buttons(page.render())[0].props.onClick();
+  assert.equal(buttons(page.render()).length, 0);
+  assert.match(renderToStaticMarkup(page.render()), /Payment received/);
+  assert.equal(page.redirects.length, 0);
 });
 test("100% checkout uses full-payment wording without changing the invoice layout", async () => {
   const page = pageHarness({
