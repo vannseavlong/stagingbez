@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { FaFacebookF, FaInstagram, FaTiktok, FaTelegram } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaTiktok, FaTelegram, FaYoutube } from "react-icons/fa";
 import { Button } from "../ui/button";
 
 export default function Footer() {
@@ -282,6 +282,14 @@ export default function Footer() {
             onClick={() => handleSocialClick("Instagram")}
           >
             <FaInstagram size={16} />
+          </a>
+          <a
+            href="https://www.youtube.com/@bEasy_kh"
+            aria-label="YouTube"
+            className="flex justify-center items-center w-10 h-10 rounded-full bg-white text-black hover:bg-gray-300 transition-all duration-200"
+            onClick={() => handleSocialClick("YouTube")}
+          >
+            <FaYoutube size={16} />
           </a>
         </div>
       </div>

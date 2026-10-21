@@ -141,6 +141,25 @@ export default function FooterSection() {
                   />
                 </a>
                 <a
+                  href="https://www.youtube.com/@bEasy_kh"
+                  aria-label="YouTube"
+                  className="flex justify-center items-center w-12 h-12 hover:opacity-80 transition-all duration-200"
+                  onClick={() =>
+                    handleSocialClick(
+                      "YouTube",
+                      "https://www.youtube.com/@bEasy_kh"
+                    )
+                  }
+                >
+                  <Image
+                    src="/images/footer_icon/youtube.svg"
+                    alt="bEasy on YouTube"
+                    width={40}
+                    height={40}
+                    className="object-contain"
+                  />
+                </a>
+                <a
                   href="https://www.xiaohongshu.com/user/profile/68086663000000000d0099d2?xsec_token=YBHcAGxILC4VcSrFPUH1q1K6H17pJXIiIR78VD3yc0SWc%3D&xsec_source=app_share&xhsshare=CopyLink&shareRedId=ODk5MEhHPTk2NzUyOTgwNjdJOTg7OTpB&apptime=1762182553&share_id=d8f329dda0474128add3e2280ff373d3&share_channel=copy_link"
                   aria-label="RedNote"
                   className="flex justify-center items-center w-12 h-12 hover:opacity-80 transition-all duration-200"

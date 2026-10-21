@@ -60,6 +60,7 @@ export const localBusinessJsonLd = {
     "https://www.facebook.com/bEasy.apps",
     "https://www.instagram.com/beasy.cambodia",
     "https://www.tiktok.com/@beasy_kh",
+    "https://www.youtube.com/@bEasy_kh",
     "https://t.me/bEasy_Cs",
   ],
   hasOfferCatalog: {
