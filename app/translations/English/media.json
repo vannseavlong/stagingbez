@@ -279,9 +279,9 @@
       "title": "How Often Should You Deep Clean Your Home?",
       "date": "26 Oct 2026",
       "sortDate": "26 Oct 2026",
-      "image": "/images/serviceDetail/Deep/DeepCLN-Hero.webp",
+      "image": "/images/media/how-often-deep-clean.webp",
       "body": "As a general guide, many homes benefit from a deep clean every 3–6 months. The right timing depends on how many people live there, whether you have pets, how close you are to a busy road or construction, and how regularly you clean in between.",
-      "draft": true
+      "fullBanner": true
     },
     {
       "id": 13,
@@ -307,11 +307,11 @@
       "id": 15,
       "type": "guide",
       "title": "How Often Should You Clean a Mattress?",
-      "date": "16 Nov 2026",
-      "sortDate": "16 Nov 2026",
-      "image": "/images/serviceDetail/Uphol/mattress.webp",
+      "date": "15 Sep 2026",
+      "sortDate": "15 Sep 2026",
+      "image": "/images/media/mattress-cleaning-frequency.webp",
       "body": "As a general guide, give your mattress a professional clean every 6–12 months, and vacuum it and air it out every 1–2 months at home. Clean it more often if you share the bed with young children or pets, sweat a lot at night, or live in a humid room without air conditioning.",
-      "draft": true
+      "fullBanner": true
     },
     {
       "id": 16,
