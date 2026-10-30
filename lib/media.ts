@@ -67,10 +67,12 @@ export function mediaHref(lang: string, id: number | string): string {
 // Dates are display/sort only and never publish anything by themselves.
 // To release a draft, remove `draft` from its entry in every language's media.json
 // (and set `date`/`sortDate` to the release date so it sorts as newest).
-export function isMediaPublished(article: { draft?: boolean } | undefined): boolean {
-  return !!article && !article.draft;
+// Takes `object` rather than `{ draft?: boolean }`: a type with only optional
+// properties rejects articles that have no `draft` field (true once nothing is a draft).
+export function isMediaPublished(article: object | undefined): boolean {
+  return !!article && !(article as { draft?: boolean }).draft;
 }
 
-export function onlyPublished<T extends { draft?: boolean }>(articles: T[]): T[] {
+export function onlyPublished<T extends object>(articles: T[]): T[] {
   return articles.filter((a) => isMediaPublished(a));
 }
