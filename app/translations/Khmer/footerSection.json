@@ -34,10 +34,6 @@
         "title": "សម្អាតរហ័ស"
       },
       {
-        "key": "generalCleaning",
-        "title": "សម្អាតទូទៅ"
-      },
-      {
         "key": "deepCleaning",
         "title": "សម្អាតស៊ីជម្រៅ"
       },
@@ -48,10 +44,6 @@
       {
         "key": "upholstery",
         "title": "សម្អាតគ្រឿងសង្ហារឹមក្រណាត់"
-      },
-      {
-        "key": "pestControl",
-        "title": "កម្ចាត់សត្វល្អិត"
       },
       {
         "key": "acCleaning",

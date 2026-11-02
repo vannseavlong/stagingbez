@@ -51,7 +51,7 @@ export function getMediaSlug(id: number | string): string {
 }
 
 export function getAllMediaSlugs(): string[] {
-  return mediaEn.articles.map((a) => getMediaSlug(a.id));
+  return mediaEn.articles.filter(isMediaPublished).map((a) => getMediaSlug(a.id));
 }
 
 export function getMediaIdBySlug(slug: string): number | undefined {

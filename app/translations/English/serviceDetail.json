@@ -4,7 +4,7 @@
     "categoryId": 1,
     "banner": {
       "title": "Instant Cleaning Service",
-      "description": "Need a quick clean without booking a full cleaning package? With bEasy Instant Cleaning, you can book by the hour and choose which areas and tasks you want cleaned.",
+      "description": "Flexible hourly cleaning—book by the hour and choose what needs cleaning. Additional cleaning time is subject to service rules, availability and the current booking. Compare with Deep Cleaning for a more thorough clean.",
       "landscape": "/images/serviceDetail/Instant/Instant-Hero.webp",
       "portrait": "/images/serviceDetail/Instant/Instant-Hero-Mobile1.webp",
       "downloadButton": true
@@ -12,7 +12,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Instant/Instant-Task.webp",
       "title": "What Cleaning Tasks Are Included?",
-      "description": "You decide the priorities, and we'll get as much cleaning done as possible within your booked time. The actual amount of work completed depends on the condition of the area and the tasks you request.",
+      "description": "You decide the priorities, and we'll get as much cleaning done as possible within your booked time. The actual amount of work completed depends on the condition of the area, the tasks you request, and availability. For deep, room-by-room cleaning, consider Deep Cleaning.",
       "subtitle": "Within your booked time, choose which tasks you'd like the cleaner to prioritize:"
     },
     "taskList": [
@@ -34,7 +34,7 @@
     ],
     "serviceType": {
       "subtitle": "SERVICE PRICES",
-      "title": "Simple, Flexible Hourly Cleaning",
+      "title": "Simple, Flexible Hourly Cleaning (subject to availability)",
       "bookNow": "Book Now",
       "items": [
         {
@@ -81,7 +81,7 @@
           "Wipe and scrub kitchen stoves",
           "Clean kitchen islands and table tops",
           "Clean the sink",
-          "Clearing of thrash",
+          "Clearing of trash",
           "Sweep and mop the floor",
           "All surfaces must be accesible and reachable"
         ]
@@ -92,7 +92,7 @@
           "Cleaning of toilet, shower, bathtub, sink",
           "Wiping and cleaning of cabinets, mirrors, and all fixtures",
           "Wipe all switches and handles",
-          "Clearing of thrash",
+          "Clearing of trash",
           "Sweep and mop the floor",
           "All surfaces must be accesible and reachable"
         ]
@@ -102,7 +102,7 @@
         "items": [
           "Dust and wipe all reachable and accessible surfaces",
           "Wipe all switches and handles",
-          "Clearing of thrash",
+          "Clearing of trash",
           "Sweep and mop the floor",
           "All surfaces must be accesible and reachable"
         ]
@@ -111,7 +111,7 @@
         "title": "Bedroom",
         "items": [
           "Dust and wipe all accessible and reachable surfaces",
-          "Wipe all swithches and handles",
+          "Wipe all switches and handles",
           "Cleaning of mirrors",
           "Tidy the bed (place new sheets aside if you'd like us to change it for you)",
           "Sweep and mop the floor",
@@ -153,19 +153,19 @@
     },
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Deep/DeepCLN-Task.webp",
-      "title": "What’s Included in Your Cleaning Tasks?",
-      "description": "Get a fresh start with bEasy’s deep cleaning — we tackle hidden dirt and grime to restore your space to its best.",
+      "title": "What’s Included in Your Deep Cleaning?",
+      "description": "Thorough deep cleaning for bedrooms, bathrooms, kitchen, common areas, detailed grime/dust removal and applicable glass cleaning. Add-ons available where applicable.",
       "subtitle": "Information of procedure"
     },
     "taskList": [
       {
         "title": "General Work",
         "items": [
-          "Cleaning ceiling fans, furniture surfaces, spider cobweb",
-          "Clean and wipe mirrors and glasses",
+          "Clean ceiling fans, furniture surfaces, and accessible cobwebs",
+          "Clean and wipe mirrors and glass (accessible)",
           "Sweep and mop the floor",
-          "Clear the thrash",
-          "Lightweight furniture"
+          "Remove trash/recyclables as instructed",
+          "Clean accessible lightweight furniture"
         ]
       },
       {
@@ -174,10 +174,9 @@
           "Clean and wipe all furniture surfaces",
           "Clean and wipe kitchen counter and ventilation",
           "Clean table island, tabletops, countertops",
-          "Clean and wipe electrical appliances",
-          "Scrub and clean the sink",
-          "Vacuum and mop the floor",
-          "Clean the inside of eletrical appliances (microwave, oven, refrigerator etc)"
+          "Clean and wipe electrical appliances (accessible)",
+          "Clean inside of accessible electrical appliances (microwave, oven, refrigerator as appropriate)",
+          "Vacuum and mop the floor"
         ]
       },
       {
@@ -194,9 +193,9 @@
         "title": "Bathroom",
         "items": [
           "Clean and disinfect the toilet, showers, sinks, drainage cover and bathtub",
-          "Clean the surface of cabinets, mirrors, and furniture",
+          "Clean accessible surfaces of cabinets, mirrors, and furniture",
           "Clean all switches and handles",
-          "Clean the inside of the cabinets, lockers, and drawers",
+          "Clean inside of accessible cabinets, lockers, and drawers",
           "Sweep and mop the floor"
         ]
       }
@@ -234,46 +233,48 @@
     "id": 3,
     "categoryId": 7,
     "banner": {
-      "title": "Office Cleaning Service",
-      "description": "Brighten your workplace with bEasy’s office cleaning — return to a fresh space where everyone can focus and do their best.",
+      "title": "Professional Office Cleaning in Phnom Penh",
+      "description": "Keep your workplace spotless with bEasy's office cleaning — clean workstations, meeting rooms, pantry, toilets, common areas, floors, bins, accessible glass and high-touch surfaces.",
       "landscape": "/images/serviceDetail/Office/Office_16_9.webp",
       "portrait": "/images/serviceDetail/Office/Office_2_3.webp",
       "downloadButton": true
     },
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Office/Office_3_2.webp",
-      "title": "What’s Included in Your Cleaning Tasks?",
-      "description": "Brighten your workplace with bEasy’s office cleaning — return to a fresh space where everyone can focus and do their best.",
+      "title": "What’s Included in Your Office Cleaning?",
+      "description": "Professional office cleaning tailored to your space with attention to hygiene and high-touch areas.",
       "subtitle": "Information of procedure"
     },
     "taskList": [
       {
         "items": [
-          "Cleaning behind and under furniture and appliances",
-          "Thorough scrubbing of bathroom tiles, grout, and sinks",
-          "Deep cleaning of AC vents and refrigerator interior",
-          "Light cleaning and vacuuming of mattresses, sofas, and carpets",
-          "Professional removal of stubborn stains, dust mites, and bacteria"
+          "Workstations, desks and chairs (accessible surfaces)",
+          "Meeting rooms, reception and common areas",
+          "Pantry/kitchenette (surfaces, sink, bins)",
+          "Toilets and washrooms (disinfect high-touch areas)",
+          "Floors (sweep/mop/vacuum as appropriate)",
+          "Bins and waste management (general waste)",
+          "Accessible glass, doors and high-touch surfaces"
         ]
       }
     ],
     "serviceType": {
       "subtitle": "SERVICE PRICES",
-      "title": "Find Your Perfect Plan",
-      "bookNow": "Book Now",
+      "title": "Custom quotation",
+      "bookNow": "Get Quote",
       "items": [
         {
-          "key": "General",
-          "description": "General Cleaning",
-          "priceText": "Start From:",
-          "price": "$38",
+          "key": "OneTime",
+          "description": "One-time office cleaning",
+          "priceText": "From:",
+          "price": "Custom",
           "imageSrc": "/images/serviceDetail/Office/general.webp"
         },
         {
-          "key": "Deep",
-          "description": "Deep Cleaning",
-          "priceText": "Start From:",
-          "price": "$75",
+          "key": "Recurring",
+          "description": "Recurring / Monthly agreement",
+          "priceText": "From:",
+          "price": "Custom",
           "imageSrc": "/images/serviceDetail/Office/deep.webp"
         }
       ]
@@ -284,7 +285,7 @@
     "categoryId": 9,
     "banner": {
       "title": "Upholstery Cleaning Service",
-      "description": "Renew your furniture with bEasy's upholstery cleaning - we remove stains, dust, and allergens for a fresher home.",
+      "description": "Renew your furniture with bEasy's upholstery cleaning. Supported materials are inspected before cleaning; unsuitable or damaged materials may be declined.",
       "landscape": "/images/serviceDetail/Uphol/Up-Hero.webp",
       "portrait": "/images/serviceDetail/Uphol/Up-Hero-mobile.webp",
       "downloadButton": true
@@ -292,19 +293,18 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Uphol/Up-Task.webp",
       "title": "What’s Included in Your Cleaning Tasks?",
-      "description": "Upholstery cleaning is the process of removing dirt, stains, allergens, and other contaminants from upholstered furniture such as sofas, chairs, and mattresses. Over time, upholstery can accumulate dust, pet dander, food spills, and other debris that can affect the appearance and hygiene of your furniture. Professional upholstery cleaning services use specialized equipment and cleaning solutions to deep clean and refresh your furniture, helping to extend its lifespan and improve indoor air quality.",
+      "description": "Pre-check required. We clean supported fabrics (sofa, chair, mattress) as appropriate. Leather, suede, silk, velvet or other delicate/sensitive materials are excluded unless separately approved. No absolute guarantee against shrinkage or damage.",
       "subtitle": "Information of procedure"
     },
     "taskList": [
       {
         "title": "Information of procedure",
         "items": [
-          "Vacuum all sofa surfaces",
-          "Spray specialized cleaning solution on all sofa surfaces",
-          "Use scrubber to remove stains and grime",
-          "Vacuum remaining residue",
-          "Rinse and vacuum again",
-          "Vacuum dry",
+          "Pre-inspection of material and condition",
+          "Vacuum all upholstered surfaces",
+          "Test cleaning solution in hidden area if needed",
+          "Clean supported areas with appropriate method",
+          "Extract residue and vacuum dry",
           "Tidy work area"
         ]
       }
@@ -419,7 +419,7 @@
     "categoryId": 17,
     "banner": {
       "title": "Washing Machine Cleaning Service",
-      "description": "Book washing machine cleaning to remove mold and dirt. Keep your washer hygienic, odor-free, and lasting longer—all via our app.",
+      "description": "Non-invasive cleaning of accessible areas and safely removable parts where appropriate. Keep your washer hygienic, odor-free, and lasting longer—all via our app.",
       "landscape": "/images/serviceDetail/Washing/Wash_Hero.webp",
       "portrait": "/images/serviceDetail/Washing/Wash_Hero.webp",
       "downloadButton": true
@@ -427,7 +427,7 @@
     "taskInfo": {
       "imageSrc": "/images/services/washing.webp",
       "title": "What’s Included in Your Cleaning Tasks?",
-      "description": "Book washing machine cleaning to remove mold and dirt. Keep your washer hygienic, odor-free, and lasting longer—all via our app.",
+      "description": "Non-invasive cleaning of accessible areas and safely removable parts where appropriate. Safety-first approach for faulty, unsafe, leaking or damaged units.",
       "subtitle": "Information of procedure"
     },
     "taskList": [
@@ -435,65 +435,25 @@
         "title": "Preparation",
         "items": [
           "Unplug the washing machine from the power source.",
-          "Turn off both water supply inlet valves.",
-          "Ensure the drum is completely empty.",
-          "Prepare the following cleaning materials:",
-          "Washing machine cleaner soap",
-          "Soft cloth or sponge",
-          "Small brush or old toothbrush",
-          "Bucket and towel"
+          "Turn off water supply valves where safe.",
+          "Check unit condition for safety before starting.",
+          "Prepare appropriate cleaning materials."
         ]
       },
       {
-        "title": "Clean the Detergent Drawer",
+        "title": "Clean Accessible Parts",
         "items": [
-          "Pull out the detergent drawer completely.",
-          "Soak it in warm water mixed with mild detergent for a few miniutes.",
-          "Use a small brush to scrub away any residue or mold.",
-          "Rinse thoroughly and dry completely before reinstalling the drawer."
+          "Clean detergent drawer where removable and accessible.",
+          "Clean accessible rubber door seal (front loaders).",
+          "Wipe external surfaces and accessible areas."
         ]
       },
       {
-        "title": "Clean the Rubber Door Seal (Front Loaders)",
+        "title": "Drum Cleaning (as appropriate)",
         "items": [
-          "Open the door and gently pull back the rubber seal.",
-          "Use a damp cloth to remove dirt, lint, and trapped debris.",
-          "Wipe with a mild cleaning solution or disinfectant.",
-          "Dry thoroughly with a towel to prevent mold growth."
-        ]
-      },
-      {
-        "title": "Deep Clean the Drum",
-        "items": [
-          "Add the washing machine cleaner to the detergent tray or directly into the drum.",
-          "Run the Drum Clean or Tub Clean program (if available).",
-          "If no cleaning cycle is available, run a hot water cycle (60-90°C) with drum empty."
-        ]
-      },
-      {
-        "title": "Clean the Drain Pump Filter",
-        "items": [
-          "Locate the drain pump filter (usually at the bottom front panel).",
-          "Place a towel or shallow tray underneath to catch water.",
-          "Open the filter cover and remove lint, coins, or debris.",
-          "Rinse the filter under running water and reinstall it securely."
-        ]
-      },
-      {
-        "title": "Clean the Exterior",
-        "items": [
-          "Wipe all exterior surfaces using a soft cloth dampened with mild detergent.",
-          "Clean the control panel, lid, sides, and base carefully.",
-          "Avoid spraying water directly on buttons or ventilation areas."
-        ]
-      },
-      {
-        "title": "Final Steps",
-        "items": [
-          "Leave the door open for several hours to allow the interior to air dry completely.",
-          "Reconnect the water and power supply.",
-          "Run one short rinse cycle to ensure all cleaner is flushed out.",
-          "Record the cleaning date and initials on the maintenance log."
+          "Apply approved cleaner as appropriate for the unit.",
+          "Run appropriate cycle per manufacturer guidance if safe.",
+          "If unit is faulty, unsafe, leaking or damaged, we may stop for safety reasons."
         ]
       }
     ],
@@ -503,11 +463,18 @@
       "bookNow": "Book Now",
       "items": [
         {
-          "key": "Wash",
-          "description": "Washing Machine",
+          "key": "FrontLoad",
+          "description": "Front Load",
           "priceText": "Start From:",
           "price": "$25",
-          "imageSrc": "/images/serviceDetail/Washing/wash_machine.webp"
+          "imageSrc": "/images/serviceDetail/Washing/frontload.webp"
+        },
+        {
+          "key": "TopLoad",
+          "description": "Top Load",
+          "priceText": "Start From:",
+          "price": "$20",
+          "imageSrc": "/images/serviceDetail/Washing/topload.webp"
         }
       ]
     }
@@ -517,7 +484,7 @@
     "categoryId": 16,
     "banner": {
       "title": "Post Renovation Cleaning Service",
-      "description": "Just renovated? Book a post-renovation cleaning in Phnom Penh through our app. We clear dust, paint, and debris to make your space move-in ready.",
+      "description": "Just renovated? Book a post-renovation cleaning in Phnom Penh through our app. We remove fine dust, paint splatters and residue so your space is ready to move in.",
       "landscape": "/images/serviceDetail/Renovate/Renovate_Hero1.webp",
       "portrait": "/images/serviceDetail/Renovate/Renovate_Hero_Mobile.webp",
       "downloadButton": true
@@ -525,14 +492,14 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Renovate/Reno-Task.webp",
       "title": "What’s Included in Your Cleaning Tasks?",
-      "description": "Just renovated? Book a post-renovation cleaning in Phnom Penh through our app. We clear dust, paint, and debris to make your space move-in ready.",
+      "description": "Just renovated? Book a post-renovation cleaning in Phnom Penh through our app. We remove fine dust, paint splatters and residue so your space is ready to move in.",
       "subtitle": "Information of procedure"
     },
     "taskList": [
       {
         "title": "Initial Dust & Debris Removal",
         "items": [
-          "Remove all construction debris, packaging, and leftover materials.",
+          "Remove packaging and light leftover materials from the cleaned areas (bulk construction waste is not included).",
           "Sweep and vacuum floors to clear fine dust.",
           "Wipe down walls and baseboards to remove dust and paint splatters."
         ]
@@ -546,12 +513,12 @@
         ]
       },
       {
-        "titel": "Window & Glass Cleaning",
         "items": [
           "Wash and polish windows inside and outside.",
           "Clean window frames, tracks, and sills.",
           "Remove paint, dust, or cement splashes on glass."
-        ]
+        ],
+        "title": "Window & Glass Cleaning"
       },
       {
         "title": "Floor Care",
@@ -570,28 +537,28 @@
         ]
       },
       {
-        "titel": "Bathroom Cleaning",
         "items": [
           "Scrub tiles, grout, and remove construction dust.",
           "Clean mirrors, shower glass, sinks, tubs, and toilets.",
           "Polish faucets and stainless-steel fittings."
-        ]
+        ],
+        "title": "Bathroom Cleaning"
       },
       {
-        "titel": "Doors, Fixtures & Furniture",
         "items": [
           "Dust and wipe doors, handles, and hinges.",
           "Clean wardrobes, built-in shelves, and furniture.",
           "Polish metal, wood, or glass fixtures."
-        ]
+        ],
+        "title": "Doors, Fixtures & Furniture"
       },
       {
-        "titel": "Final Touches",
         "items": [
           "Remove protective tape, stickers, and marks.",
           "Wipe air vents, ceiling fans, and AC units.",
-          "Dispose of all trash and ensure site is move-in ready."
-        ]
+          "Dispose of cleaning waste and leave the space ready for move-in."
+        ],
+        "title": "Final Touches"
       }
     ],
     "serviceType": {

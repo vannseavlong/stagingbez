@@ -18,6 +18,8 @@ import { LOCALES, SITE_URL, defaultOgImage, localeAlternates, ogLocale } from "@
 import { SERVICE_SLUGS, getServiceBookingLink, getServiceIdBySlug, getServiceKeywords, SERVICE_META_OVERRIDES } from "@/lib/services";
 import { siteKeywords } from "@/lib/seo";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
+import RelatedLinks from "@/app/components/common/RelatedLinks";
+import { guidesForService } from "@/lib/related";
 import faqServiceEn from "@/app/translations/English/faq-service-detail.json";
 import faqServiceKm from "@/app/translations/Khmer/faq-service-detail.json";
 
@@ -297,6 +299,12 @@ export default async function ServiceDetailPage({
           {/* FAQ */}
           <ContainWrapper>
             <FAQServiceDetail serviceKey={String(currentId)} />
+          </ContainWrapper>
+
+          <ContainWrapper>
+            <div className="pt-8">
+              <RelatedLinks lang={languageCode} guideIds={guidesForService(currentId)} />
+            </div>
           </ContainWrapper>
 
           {/* Install app section */}

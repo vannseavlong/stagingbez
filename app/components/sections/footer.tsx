@@ -147,7 +147,7 @@ export default function Footer() {
                       className="hover:underline underline-offset-2 decoration-2 transition-all duration-200"
                     >
                       {" "}
-                      General Cleaning
+                      Instant Cleaning
                     </Link>
                   </li>
 
@@ -185,15 +185,6 @@ export default function Footer() {
                       href="#service"
                       className="hover:underline underline-offset-2 decoration-2 transition-all duration-200"
                     >
-                      Pest Control
-                    </Link>
-                  </li>
-                  <li>
-                    {" "}
-                    <Link
-                      href="#service"
-                      className="hover:underline underline-offset-2 decoration-2 transition-all duration-200"
-                    >
                       {" "}
                       AC Cleaning
                     </Link>
@@ -204,27 +195,16 @@ export default function Footer() {
                       href="#service"
                       className="hover:underline underline-offset-2 decoration-2 transition-all duration-200"
                     >
-                      {" "}
-                      Post Renovation
-                    </Link>
-                  </li>
-                  <li>
-                    {" "}
-                    <Link
-                      href="#service"
-                      className="hover:underline underline-offset-2 decoration-2 transition-all duration-200"
-                    >
-                      Laundry
-                    </Link>
-                  </li>
-
-                  <li>
-                    {" "}
-                    <Link
-                      href="#service"
-                      className="hover:underline underline-offset-2 decoration-2 transition-all duration-200"
-                    >
                       Washing Machine
+                    </Link>
+                  </li>
+                  <li>
+                    {" "}
+                    <Link
+                      href="#service"
+                      className="hover:underline underline-offset-2 decoration-2 transition-all duration-200"
+                    >
+                      Post-Renovation Cleaning
                     </Link>
                   </li>
                 </ul>

@@ -28,8 +28,8 @@
       },
       {
         "id": "5",
-        "question": "Is Instant Cleaning the same as General Cleaning?",
-        "answer": "No. General Cleaning follows bEasy's standard home cleaning scope. Instant Cleaning is more flexible—you decide what needs cleaning, and the cleaner works on it within your booked time."
+        "question": "Is Instant Cleaning the same as Deep Cleaning?",
+        "answer": "No. Instant Cleaning is flexible hourly cleaning—you decide what needs cleaning, and the cleaner works on it within your booked time. Deep Cleaning is a more thorough, room-by-room clean."
       },
       {
         "id": "6",
@@ -81,8 +81,8 @@
     "items": [
       {
         "id": "1",
-        "question": "What is the difference between Deep Cleaning and General Cleaning?",
-        "answer": "Our Deep Cleaning services are suitable for customers who want to ensure hidden grime and dirt are tackled to give your home a complete restart."
+        "question": "What is the difference between Deep Cleaning and Instant Cleaning?",
+        "answer": "Deep Cleaning suits customers who want a more thorough clean of hidden grime and dirt to give your home a complete restart. Instant Cleaning is flexible hourly cleaning for lighter needs or short-notice bookings."
       },
       {
         "id": "2",
@@ -308,7 +308,7 @@
       {
         "id": "9",
         "question": "Will cleaning remove mould and bad odours?",
-        "answer": "Yes. Cleaning helps remove mould and bacteria buildup, which typically eliminates 90–100% of odours unless there is deeper internal damage."
+        "answer": "Yes. Cleaning helps remove mould and bacteria buildup, which typically helps reduce odours unless there is deeper internal damage."
       },
       {
         "id": "10",
@@ -407,7 +407,7 @@
       {
         "id": "14",
         "question": "What is NOT included in post-renovation cleaning?",
-        "answer": "Common exclusions: removal of large construction debris, polishing or waxing of floors, steam cleaning of upholstery, high ladder work above safety height, pest control, and AC servicing. These can be added as optional add-ons."
+        "answer": "Common exclusions: removal of large construction debris, polishing or waxing of floors, steam cleaning of upholstery, high ladder work above safety height, and AC servicing. These can be added as optional add-ons."
       },
       {
         "id": "15",

@@ -15,20 +15,20 @@
       "date": "11 Nov 2025",
       "sortDate": "11 Nov 2025",
       "image": "/images/media/What_is_bEasy.png",
-      "body": "In today’s fast-paced life, keeping your home or office clean can feel overwhelming. That’s where the bEasy App comes in – Cambodia’s all-in-one platform for professional cleaning and maintenance services.",
-      "highlight": "with bEasy, you can easily book trusted service providers for your home, office, or business, all from your smartphone, whether it’s AC cleaning, sofa and mattress washing, pest control, or general cleaning, bEasy connects you with verified professionals who deliver quality results - fast, safe, and reliable.",
+      "body": "bEasy is a Phnom Penh-based cleaning and home-service platform designed to make professional cleaning easier to book and manage. From hourly home cleaning and deep cleaning to offices, air conditioners, washing machines, upholstery and post-renovation work, customers can arrange services through the bEasy app.",
+      "highlight": "With bEasy, you can easily book trusted service providers for your home, office, or business, all from your smartphone — from AC cleaning and upholstery cleaning to Instant Cleaning, Deep Cleaning and Post-Renovation Cleaning. bEasy connects you with verified professionals who deliver quality results — fast, safe, and reliable.",
       "sections": [
         {
-          "heading": "Cleaning",
-          "content": "With the help of our general cleaning service, keep your house hygienic, liveable, and inviting. Our skilled experts take care of every little thing, from mopping and dusting to thorough sanitization, so your family may live in a more secure, hygienic, and cozy environment. We give you peace of mind while transforming your house with dependable service, reasonable prices, and unwavering quality."
+          "heading": "Services",
+          "content": "bEasy offers a range of services including Instant Cleaning, Deep Cleaning, Office Cleaning, Upholstery Cleaning, Washing Machine Cleaning, Aircon Cleaning, and Post-Renovation Cleaning through the bEasy app."
         },
         {
           "heading": "Deep Cleaning",
-          "content": "An in-depth cleaning service for anyone if they have been living in the residence for years and want to restore it to its original state, making the place feel fresh again.A deep clean will help you manage the dust, dirt, grime and bacteria in the residence and it will also help with any unpleasant odours. So, if yo have pets, a deep clean can completely rid your residence of smells and help you prevent them from returning. The more pets you have, the more beneficial it is to engage in our deep cleaning service."
+          "content": "For a more thorough clean, Deep Cleaning targets hidden dirt and grime in bedrooms, bathrooms, kitchen, common areas and accessible surfaces to restore your space to its best."
         },
         {
           "heading": "Office Cleaning",
-          "content": "The cornerstone of a professional, productive, and healthy work environment is a clean office. Our general cleaning service gives your company the everyday orderly appearance it needs to stay presentable. By addressing high-traffic areas and hidden debris, our office cleaning service goes above and beyond to return your business to its immaculate state."
+          "content": "The cornerstone of a professional, productive, and healthy work environment is a clean office. Our regular cleaning service gives your company the everyday orderly appearance it needs to stay presentable. By addressing high-traffic areas and hidden debris, our office cleaning service goes above and beyond to return your business to its immaculate state."
         },
         {
           "heading": "Upholstery",
@@ -51,8 +51,8 @@
           "content": "Our expert air conditioning cleaning service enhance energy efficiency, eliminate hidden pollutants, and improve the quality of the air in your house or place of business. We help you stay healthy by removing mouldy ductwork and dusty filters while improving the condition of your AC."
         },
         {
-          "heading": "Pest Control",
-          "content": "Pest control is an essential part of maintaining a safe, healthy, and hygienic environment for both homes and businesses. Our pest control service provides comprehensive solutions to identify, treat, and prevent a wide range of common pests, including insects, rodents, and others. We use a combination of targeted treatments and preventative measures to ensure long-term protection, with a focus on solutions that are safe for your family, pets, and employees."
+          "heading": "Additional Services",
+          "content": "We also provide Washing Machine Cleaning and Post-Renovation Cleaning to cover a wide range of home and move-in/move-out needs."
         }
       ]
     },
@@ -73,6 +73,7 @@
     },
     {
       "id": 3,
+      "draft": true,
       "title": "General Cleaning vs Deep Cleaning – Keep Your Home Fresh with bEasy",
       "date": "11 Nov 2025",
       "sortDate": "11 Nov 2025",

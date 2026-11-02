@@ -31,10 +31,6 @@
         "name": "Instant Cleaning"
       },
       {
-        "id": 1,
-        "name": "General Cleaning"
-      },
-      {
         "id": 2,
         "name": "Deep Cleaning"
       },
@@ -47,16 +43,12 @@
         "name": "Upholstery"
       },
       {
-        "id": 5,
-        "name": "Pest Control"
-      },
-      {
         "id": 6,
         "name": "Washing Machine"
       },
       {
         "id": 7,
-        "name": "Post Renovation"
+        "name": "Post-Renovation Cleaning"
       },
       {
         "id": 8,

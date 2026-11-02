@@ -15,7 +15,7 @@
       "id": "allServices",
       "title": "All Services in One Place",
       "imageName": "allService",
-      "description": "Find cleaning, AC service, pest control and more — all from the app."
+      "description": "Find cleaning, AC cleaning, upholstery and more — all from the app."
     },
     {
       "id": "paymentOptions",
@@ -39,7 +39,7 @@
       "id": "rating",
       "title": "Trusted Cleaners",
       "imageName": "rating",
-      "description": "Rate and choose our top-rated professionals for consistent results."
+      "description": "Your service is assigned to trained and qualified bEasy cleaners or service professionals based on job requirements and availability."
     }
   ]
 }

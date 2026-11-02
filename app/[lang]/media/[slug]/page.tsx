@@ -9,6 +9,8 @@ import { LOCALES, SITE_URL, defaultOgImage, localeAlternates, ogLocale } from "@
 import { getAllMediaSlugs, getMediaIdBySlug, isMediaPublished } from "@/lib/media";
 import { getGuide } from "@/data/guides";
 import GuideBody from "@/app/components/sections/GuideBody";
+import RelatedLinks from "@/app/components/common/RelatedLinks";
+import { servicesForGuide } from "@/lib/related";
 import mediaEn from "@/app/translations/English/media.json";
 import mediaKm from "@/app/translations/Khmer/media.json";
 import mediaZh from "@/app/translations/Chinese/media.json";
@@ -270,6 +272,8 @@ export default async function MediaDetail({ params }: { params: Params }) {
             ))}
           </div>
         )}
+
+        <RelatedLinks lang={lang} serviceIds={servicesForGuide(Number(article.id))} />
 
         {/* Similar Articles */}
         <div className="mb-16 md:mb-24" data-aos="fade-up">

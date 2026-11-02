@@ -34,10 +34,6 @@
         "title": "Instant Cleaning"
       },
       {
-        "key": "generalCleaning",
-        "title": "General Cleaning"
-      },
-      {
         "key": "deepCleaning",
         "title": "Deep Cleaning"
       },
@@ -50,20 +46,16 @@
         "title": "Upholstery"
       },
       {
-        "key": "pestControl",
-        "title": "Pest Control"
-      },
-      {
         "key": "acCleaning",
         "title": "AC Cleaning"
       },
       {
-        "key": "postRenovation",
-        "title": "Post Renovation"
-      },
-      {
         "key": "washingMachine",
         "title": "Washing Machine"
+      },
+      {
+        "key": "postRenovation",
+        "title": "Post-Renovation Cleaning"
       }
     ]
   },
