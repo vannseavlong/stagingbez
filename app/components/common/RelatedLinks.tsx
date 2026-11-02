@@ -3,23 +3,25 @@ import { isMediaPublished, mediaHref } from "@/lib/media";
 import { isServiceVisible, serviceHref } from "@/lib/services";
 import mediaEn from "@/app/translations/English/media.json";
 import mediaKm from "@/app/translations/Khmer/media.json";
+import mediaZh from "@/app/translations/Chinese/media.json";
 import serviceDetailEn from "@/app/translations/English/serviceDetail.json";
 import serviceDetailKm from "@/app/translations/Khmer/serviceDetail.json";
+import serviceDetailZh from "@/app/translations/Chinese/serviceDetail.json";
 
 const HEADINGS = {
-  guides: { en: "Related guides", km: "អត្ថបទដែលពាក់ព័ន្ធ" },
-  services: { en: "Related services", km: "សេវាកម្មដែលពាក់ព័ន្ធ" },
+  guides: { en: "Related guides", km: "អត្ថបទដែលពាក់ព័ន្ធ", zh: "相关指南" },
+  services: { en: "Related services", km: "សេវាកម្មដែលពាក់ព័ន្ធ", zh: "相关服务" },
 } as const;
 
 type Titles = Record<string, { banner?: { title?: string } }>;
 
 function guideTitle(lang: string, id: number) {
-  const list = (lang === "km" ? mediaKm : mediaEn).articles;
+  const list = (lang === "km" ? mediaKm : lang === "zh" ? mediaZh : mediaEn).articles;
   return list.find((a) => a.id === id)?.title;
 }
 
 function serviceTitle(lang: string, id: number) {
-  const data = (lang === "km" ? serviceDetailKm : serviceDetailEn) as Titles;
+  const data = (lang === "km" ? serviceDetailKm : lang === "zh" ? serviceDetailZh : serviceDetailEn) as Titles;
   return data[String(id)]?.banner?.title;
 }
 
@@ -33,10 +35,10 @@ export default function RelatedLinks({
   guideIds?: number[];
   serviceIds?: number[];
 }) {
-  const key = lang === "km" ? "km" : "en";
+  const key = lang === "km" || lang === "zh" ? lang : "en";
   // Must be published in this language too, or the link would 404
   const published = new Set(
-    (key === "km" ? mediaKm : mediaEn).articles.filter(isMediaPublished).map((a) => a.id)
+    (key === "km" ? mediaKm : key === "zh" ? mediaZh : mediaEn).articles.filter(isMediaPublished).map((a) => a.id)
   );
   const groups = [
     {

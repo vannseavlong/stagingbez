@@ -34,10 +34,6 @@
         "title": "即时清洁"
       },
       {
-        "key": "generalCleaning",
-        "title": "一般清洁"
-      },
-      {
         "key": "deepCleaning",
         "title": "深度清洁"
       },
@@ -48,10 +44,6 @@
       {
         "key": "upholstery",
         "title": "布艺清洁"
-      },
-      {
-        "key": "pestControl",
-        "title": "虫害控制"
       },
       {
         "key": "acCleaning",

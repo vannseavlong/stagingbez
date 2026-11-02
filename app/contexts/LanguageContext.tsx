@@ -39,6 +39,12 @@ const AVAILABLE_LANGUAGES: Language[] = [
     displayName: "ខ្មែរ",
     flag: "/icons/flags/KmFlag.webp",
   },
+  {
+    code: "zh",
+    name: "Chinese",
+    displayName: "中文",
+    flag: "/icons/flags/CnFlag.webp",
+  },
 ];
 
 export function LanguageProvider({
@@ -58,7 +64,7 @@ export function LanguageProvider({
   useEffect(() => {
     const segments = pathname.split("/").filter(Boolean);
     const langSegment = segments[0];
-    if (["en", "km"].includes(langSegment)) {
+    if (["en", "km", "zh"].includes(langSegment)) {
       setCurrentLanguageCode(langSegment);
     }
   }, [pathname]);
@@ -70,7 +76,7 @@ export function LanguageProvider({
     const segments = pathname.split("/").filter(Boolean);
     const currentLang = segments[0];
 
-    if (["en", "km"].includes(currentLang)) {
+    if (["en", "km", "zh"].includes(currentLang)) {
       // Replace first segment with new language
       segments[0] = code;
     } else {

@@ -22,6 +22,7 @@ import RelatedLinks from "@/app/components/common/RelatedLinks";
 import { guidesForService } from "@/lib/related";
 import faqServiceEn from "@/app/translations/English/faq-service-detail.json";
 import faqServiceKm from "@/app/translations/Khmer/faq-service-detail.json";
+import faqServiceZh from "@/app/translations/Chinese/faq-service-detail.json";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -65,7 +66,7 @@ export async function generateMetadata({
   if (!detail) return {};
 
   const override = SERVICE_META_OVERRIDES[Number(getServiceIdBySlug(slug))]?.[
-    lang === "km" ? "km" : "en"
+    lang === "km" || lang === "zh" ? lang : "en"
   ];
   const title =
     override?.title ?? `${localTitle(lang, detail.banner?.title ?? "")} | bEasy`;
@@ -150,13 +151,13 @@ export default async function ServiceDetailPage({
       .filter((o: any) => o.price),
   };
 
-  const homeName = languageCode === "km" ? "ទំព័រដើម" : "Home";
+  const homeName = languageCode === "km" ? "ទំព័រដើម" : languageCode === "zh" ? "首页" : "Home";
   const breadcrumbs = breadcrumbJsonLd(languageCode, [
     { name: homeName, path: "" },
     { name: detail.banner?.title ?? "", path: `/services/${slug}` },
   ]);
   const faqData: Record<string, { items?: { question?: string; answer?: string }[] }> =
-    languageCode === "km" ? faqServiceKm : faqServiceEn;
+    languageCode === "km" ? faqServiceKm : languageCode === "zh" ? faqServiceZh : faqServiceEn;
   const faqLd = faqJsonLd(faqData[String(currentId)]?.items ?? []);
 
   return (

@@ -23,29 +23,29 @@ const nextConfig: NextConfig = {
   // Old numeric media URLs (/km/media-detail/3) -> slug URLs (/km/media/instant-cleaning-vs-deep-cleaning for the retired article 3)
   async redirects() {
     const services = Object.entries(SERVICE_SLUGS).map(([id, slug]) => ({
-      source: `/:lang(en|km)/service-detail/${id}`,
+      source: `/:lang(en|km|zh)/service-detail/${id}`,
       destination: `/:lang/services/${slug}`,
       permanent: true,
     }));
     // Add explicit redirects for discontinued services
     const extraServiceRedirects = [
       {
-        source: `/:lang(en|km)/service-detail/1`,
+        source: `/:lang(en|km|zh)/service-detail/1`,
         destination: `/:lang/services/${SERVICE_SLUGS[9]}`,
         permanent: true,
       },
       {
-        source: `/:lang(en|km)/service-detail/5`,
+        source: `/:lang(en|km|zh)/service-detail/5`,
         destination: `/:lang`,
         permanent: true,
       },
       {
-        source: `/:lang(en|km)/services/general-cleaning`,
+        source: `/:lang(en|km|zh)/services/general-cleaning`,
         destination: `/:lang/services/${SERVICE_SLUGS[9]}`,
         permanent: true,
       },
       {
-        source: `/:lang(en|km)/services/pest-control`,
+        source: `/:lang(en|km|zh)/services/pest-control`,
         destination: `/:lang`,
         permanent: true,
       },
@@ -54,13 +54,13 @@ const nextConfig: NextConfig = {
       // Redirect obsolete General Cleaning vs Deep Cleaning article to Instant vs Deep
       if (a.id === 3) {
         return {
-          source: `/:lang(en|km)/media-detail/${a.id}`,
+          source: `/:lang(en|km|zh)/media-detail/${a.id}`,
           destination: `/:lang/media/${getMediaSlug(11)}`,
           permanent: true,
         };
       }
       return {
-        source: `/:lang(en|km)/media-detail/${a.id}`,
+        source: `/:lang(en|km|zh)/media-detail/${a.id}`,
         destination: `/:lang/media/${getMediaSlug(a.id)}`,
         permanent: true,
       };
@@ -68,7 +68,7 @@ const nextConfig: NextConfig = {
     // Also redirect media slug for the old article
     const extraMediaRedirects = [
       {
-        source: `/:lang(en|km)/media/general-cleaning-vs-deep-cleaning`,
+        source: `/:lang(en|km|zh)/media/general-cleaning-vs-deep-cleaning`,
         destination: `/:lang/media/${getMediaSlug(11)}`,
         permanent: true,
       },

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://beasy.info";
-export const LOCALES = ["en", "km"] as const;
+export const LOCALES = ["en", "km", "zh"] as const;
 export const DEFAULT_LOCALE = "km";
 
 const OG_LOCALES: Record<string, string> = {
   en: "en_US",
   km: "km_KH",
+  zh: "zh_CN",
 };
 
 export const ogLocale = (lang: string) => OG_LOCALES[lang] ?? OG_LOCALES.en;
@@ -53,6 +54,19 @@ const BASE_KEYWORDS: Record<string, string[]> = {
     "សម្អាតម៉ាស៊ីនត្រជាក់ ភ្នំពេញ",
     "សម្អាតសាឡុង ភ្នំពេញ",
     "កក់អ្នកសម្អាត",
+    "bEasy",
+  ],
+  zh: [
+    "金边即时清洁",
+    "金边按小时清洁",
+    "金边家政清洁服务",
+    "金边家居清洁",
+    "柬埔寨家居清洁",
+    "金边办公室清洁",
+    "金边深度清洁",
+    "金边空调清洗",
+    "金边沙发清洁",
+    "在线预约清洁人员 柬埔寨",
     "bEasy",
   ],
 };

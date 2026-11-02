@@ -96,11 +96,13 @@ const SERVICE_KEYWORDS: Record<number, Record<"en" | "km", string[]>> = {
 
 export function getServiceKeywords(id: number | string, lang: string): string[] {
   const k = SERVICE_KEYWORDS[Number(id)];
+  // zh has no per-service set; pages fall back to the site-wide Chinese keywords in lib/seo.ts
+  if (lang === "zh") return [];
   return k ? (lang === "km" ? k.km : k.en) : [];
 }
 
 // Hand-written search snippets for services where price is the selling point
-export const SERVICE_META_OVERRIDES: Record<number, Record<"en" | "km", { title: string; description: string }>> = {
+export const SERVICE_META_OVERRIDES: Record<number, Record<"en" | "km" | "zh", { title: string; description: string }>> = {
   9: {
     en: {
       title: "Instant Cleaning from $15/Hour in Phnom Penh | bEasy",
@@ -111,6 +113,11 @@ export const SERVICE_META_OVERRIDES: Record<number, Record<"en" | "km", { title:
       title: "សេវាសម្អាតរហ័ស ចាប់ពី $15/ម៉ោង នៅភ្នំពេញ | bEasy",
       description:
         "កក់អ្នកសម្អាតតាមម៉ោង នៅភ្នំពេញ ចាប់ពី $15/ម៉ោង។ ជ្រើសរើសតំបន់ និងកិច្ចការដែលចង់សម្អាត មិនចាំបាច់កក់កញ្ចប់ពេញ។ សេវាសម្អាតរហ័ស bEasy។",
+    },
+    zh: {
+      title: "金边即时清洁，每小时 $15 起 | bEasy",
+      description:
+        "在金边按小时预订清洁人员，每小时 $15 起。自选区域和任务，无需预订整套服务。bEasy 即时清洁。",
     },
   },
 };

@@ -22,4 +22,4 @@ export interface GuideContent {
   blocks: GuideBlock[];
 }
 
-export type Guide = Record<"en" | "km", GuideContent>;
+export type Guide = Record<"en" | "km" | "zh", GuideContent>;

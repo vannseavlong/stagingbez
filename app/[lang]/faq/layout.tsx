@@ -24,7 +24,7 @@ export default async function Layout({
   const data = t[lang] ?? en;
   const faq = faqJsonLd(data.faqs.flatMap((c) => c.items));
   const crumbs = breadcrumbJsonLd(lang, [
-    { name: lang === "km" ? "ទំព័រដើម" : "Home", path: "" },
+    { name: lang === "km" ? "ទំព័រដើម" : lang === "zh" ? "首页" : "Home", path: "" },
     { name: data.header.subtitle, path: "/faq" },
   ]);
   return (

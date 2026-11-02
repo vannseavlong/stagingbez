@@ -107,6 +107,8 @@ export default function InstallSection() {
                   src={
                     currentLanguage === "km"
                       ? "/images/mock-screen_KH.webp"
+                      : currentLanguage === "zh"
+                      ? "/images/mock-screen_CN.webp"
                       : "/images/mock-screen_EN.webp"
                   }
                   alt="bEasy app booking screen on a phone"
@@ -127,6 +129,8 @@ export default function InstallSection() {
                 src={
                   currentLanguage === "km"
                     ? "/images/mock-screen_KH.webp"
+                    : currentLanguage === "zh"
+                    ? "/images/mock-screen_CN.webp"
                     : "/images/mock-screen_EN.webp"
                 }
                 alt="bEasy app booking screen on a phone"

@@ -12,6 +12,7 @@ import sectionAKm from "@/app/translations/Khmer/sectionA.json";
 import sectionAZh from "@/app/translations/Chinese/sectionA.json";
 import mediaEn from "@/app/translations/English/media.json";
 import mediaKm from "@/app/translations/Khmer/media.json";
+import mediaZh from "@/app/translations/Chinese/media.json";
 
 type Entry = {
   path: string;
@@ -80,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
       // Khmer guides can carry their own language-specific banner
       images: (lang: string) => [
-        (lang === "km" ? mediaKm.articles : mediaEn.articles).find((x) => x.id === a.id)?.image ?? a.image,
+        (lang === "km" ? mediaKm.articles : lang === "zh" ? mediaZh.articles : mediaEn.articles).find((x) => x.id === a.id)?.image ?? a.image,
       ],
     })),
   ];

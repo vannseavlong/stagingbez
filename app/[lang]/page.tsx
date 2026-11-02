@@ -25,6 +25,22 @@ const HOME_META: Record<string, { title: string; description: string }> = {
     description:
       "ថ្មី៖ សេវាសម្អាតរហ័ស ចាប់ពី $15/ម៉ោង នៅភ្នំពេញ។ ព្រមទាំងសម្អាតផ្ទះ ការិយាល័យ ស៊ីជម្រៅ និងម៉ាស៊ីនត្រជាក់។ តម្លៃច្បាស់លាស់ កក់ងាយតាម bEasy app។",
   },
+  zh: {
+    title: "金边家居与办公室清洁服务",
+    description:
+      "全新推出：金边即时清洁，每小时 $15 起。另有家居、办公室、深度、空调和沙发清洁。经过审核的清洁人员，通过 bEasy 应用程序轻松预订。",
+  },
+};
+
+const HOME_KEYWORDS: Record<string, string[]> = {
+  km: ["សម្អាតរហ័ស ភ្នំពេញ", "សម្អាតតាមម៉ោង", "សម្អាត $15 ក្នុងមួយម៉ោង"],
+  zh: ["金边即时清洁", "金边按小时清洁", "金边家政服务", "柬埔寨清洁服务"],
+  en: [
+    "instant cleaning Phnom Penh",
+    "hourly cleaning Phnom Penh",
+    "cleaner $15 per hour Cambodia",
+    "1 hour cleaning service",
+  ],
 };
 
 export async function generateMetadata({
@@ -36,15 +52,7 @@ export async function generateMetadata({
   const home = HOME_META[lang] ?? HOME_META.en;
   return pageMetadata(lang, "", {
     ...home,
-    keywords:
-      lang === "km"
-        ? ["សម្អាតរហ័ស ភ្នំពេញ", "សម្អាតតាមម៉ោង", "សម្អាត $15 ក្នុងមួយម៉ោង"]
-        : [
-            "instant cleaning Phnom Penh",
-            "hourly cleaning Phnom Penh",
-            "cleaner $15 per hour Cambodia",
-            "1 hour cleaning service",
-          ],
+    keywords: HOME_KEYWORDS[lang] ?? HOME_KEYWORDS.en,
   });
 }
 

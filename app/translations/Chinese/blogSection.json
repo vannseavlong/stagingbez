@@ -15,7 +15,7 @@
       "id": "allServices",
       "title": "一站式服务",
       "imageName": "allService",
-      "description": "清洁、空调、除虫等服务，一应俱全。"
+      "description": "清洁、空调清洗、软装清洁等服务，一应俱全，尽在应用程序。"
     },
     {
       "id": "paymentOptions",
@@ -39,7 +39,7 @@
       "id": "rating",
       "title": "信赖的服务人员",
       "imageName": "rating",
-      "description": "为您提供高评分的专业清洁人员。"
+      "description": "您的服务将根据工作需求和人员安排，指派给经过培训、符合资质的 bEasy 清洁人员或服务专业人员。"
     }
   ]
 }

@@ -1,18 +1,11 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const locales = ["en", "km"];
+const locales = ["en", "km", "zh"];
 const defaultLocale = "km";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-
-  // Chinese was retired: send old /zh URLs to the default locale
-  if (pathname === "/zh" || pathname.startsWith("/zh/")) {
-    const url = request.nextUrl.clone();
-    url.pathname = `/${defaultLocale}${pathname.slice(3)}`;
-    return NextResponse.redirect(url, 308);
-  }
 
   const pathnameHasLocale = locales.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,

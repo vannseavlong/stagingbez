@@ -1,20 +1,23 @@
 {
   "id": "sectionA",
   "slides": [
-     {
+    {
       "title": "Instant",
       "image_landscape": "/images/hero/Desktop-Instant-Cn.webp",
-      "image_vertical": "/images/hero/Mobile-Instant-Cn.webp"
+      "image_vertical": "/images/hero/Mobile-Instant-Cn.webp",
+      "alt": "金边 bEasy 即时清洁——按小时预订清洁人员，每小时 $15 起"
     },
     {
       "title": "AC App",
       "image_landscape": "/images/hero/AC-Web-CN.webp",
-      "image_vertical": "/images/hero/AC-Mobile-CN.webp"
+      "image_vertical": "/images/hero/AC-Mobile-CN.webp",
+      "alt": "通过 bEasy 应用程序在金边预订空调清洗服务"
     },
     {
       "title": "特别优惠",
       "image_landscape": "/images/hero/PC_Web_Luxury_CN.webp",
-      "image_vertical": "/images/hero/Mobile_Luxury_CN.webp"
+      "image_vertical": "/images/hero/Mobile_Luxury_CN.webp",
+      "alt": "bEasy 特别优惠——在柬埔寨预订家居清洁"
     }
   ]
 }

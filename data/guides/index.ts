@@ -35,5 +35,5 @@ export function getGuide(id: number | undefined, lang: string): GuideContent | u
   if (id === undefined) return undefined;
   const guide = GUIDES[Number(id)];
   if (!guide) return undefined;
-  return guide[lang === "km" ? "km" : "en"];
+  return guide[lang === "km" || lang === "zh" ? lang : "en"];
 }
