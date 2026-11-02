@@ -463,18 +463,18 @@
       "bookNow": "កក់ឥឡូវ",
       "items": [
         {
-          "key": "FrontLoad",
-          "description": "បើកខាងមុខ",
-          "priceText": "ចាប់ពី:",
-          "price": "$25",
-          "imageSrc": "/images/serviceDetail/Washing/frontload.webp"
-        },
-        {
           "key": "TopLoad",
           "description": "បើកពីលើ",
           "priceText": "ចាប់ពី៖",
-          "price": "$20",
-          "imageSrc": "/images/serviceDetail/Washing/topload.webp"
+          "price": "$25",
+          "imageSrc": "/images/serviceDetail/Washing/wash_machine.webp"
+        },
+        {
+          "key": "FrontLoad",
+          "description": "បើកខាងមុខ",
+          "priceText": "ចាប់ពី:",
+          "price": "$35",
+          "imageSrc": "/images/serviceDetail/Washing/wash_machine.webp"
         }
       ]
     }

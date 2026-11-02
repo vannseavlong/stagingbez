@@ -463,18 +463,18 @@
       "bookNow": "立即预订",
       "items": [
         {
-          "key": "FrontLoad",
-          "description": "前置式",
-          "priceText": "起价:",
-          "price": "$25",
-          "imageSrc": "/images/serviceDetail/Washing/frontload.webp"
-        },
-        {
           "key": "TopLoad",
           "description": "顶置式",
           "priceText": "起价：",
-          "price": "$20",
-          "imageSrc": "/images/serviceDetail/Washing/topload.webp"
+          "price": "$25",
+          "imageSrc": "/images/serviceDetail/Washing/wash_machine.webp"
+        },
+        {
+          "key": "FrontLoad",
+          "description": "前置式",
+          "priceText": "起价:",
+          "price": "$35",
+          "imageSrc": "/images/serviceDetail/Washing/wash_machine.webp"
         }
       ]
     }

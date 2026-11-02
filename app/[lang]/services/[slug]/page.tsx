@@ -302,11 +302,17 @@ export default async function ServiceDetailPage({
             <FAQServiceDetail serviceKey={String(currentId)} />
           </ContainWrapper>
 
-          <ContainWrapper>
-            <div className="pt-8">
-              <RelatedLinks lang={languageCode} guideIds={guidesForService(currentId)} />
+          {/* Article cards: same nested containers as the FAQ above (ContainWrapper
+              without its 160px top padding), so both share one left edge at every width. */}
+          <div className="bg-white">
+            <div className="lg:max-w-[1440px] lg:mx-auto px-6 sm:px-8 lg:px-16 -mt-6 md:-mt-10">
+              <div className="max-w-360 mx-auto px-4">
+                <div className="max-w-4xl mx-auto">
+                  <RelatedLinks lang={languageCode} guideIds={guidesForService(currentId)} className="" />
+                </div>
+              </div>
             </div>
-          </ContainWrapper>
+          </div>
 
           {/* Install app section */}
           <ContainWrapper>
