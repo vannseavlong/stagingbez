@@ -30,6 +30,8 @@ export type Invoice = {
 export type Checkout = {
   abapay_deeplink?: string;
   checkout_qr_url?: string;
+  qrImage?: string;
+  expiresAt?: string;
   id?: number;
 };
 export type CheckoutOperation = {
@@ -353,6 +355,14 @@ export function checkoutUrls(checkout: Checkout) {
   };
   const app = safeUrl(checkout.abapay_deeplink, true);
   const fallback = safeUrl(checkout.checkout_qr_url);
+  if (checkout.qrImage !== undefined) {
+    const expiresAt = Date.parse(checkout.expiresAt || "");
+    if (typeof checkout.qrImage !== "string" || !checkout.qrImage.startsWith("data:image/png;base64,iVBORw0KGgo") ||
+        !Number.isFinite(expiresAt) || expiresAt <= Date.now() || !app?.startsWith("abamobilebank://")) {
+      throw new PaymentError("This payment QR is unavailable. Refresh the invoice and try again.");
+    }
+    return { app, fallback, qr: { image: checkout.qrImage, expiresAt } };
+  }
   if (!app && !fallback)
     throw new PaymentError("Checkout is unavailable. Please retry.");
   return { app, fallback };

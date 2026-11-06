@@ -103,7 +103,7 @@ function pageHarness(client, props = { id: "test", kind: "direct" }, storage = n
       if (name === "react") return hooks;
       if (name === "react/jsx-runtime") return require(name);
       if (name === "next/image")
-        return { __esModule: true, default: () => null };
+        return { __esModule: true, default: ({ src, alt }) => React.createElement("img", { src, alt }) };
       if (name === "@/lib/payment-client")
         return {
           money: (cents) => `$${(cents / 100).toFixed(2)}`,
@@ -132,6 +132,34 @@ function buttons(node) {
   return node.type === "button" ? [node, ...children] : children;
 }
 const flush = () => new Promise((resolve) => setImmediate(resolve));
+test("a direct-sale QR stays on the invoice and disappears when the payment is received", async () => {
+  const image = "data:image/png;base64,iVBORw0KGgo=";
+  const app = "abamobilebank://ababank.com?qrcode=test";
+  let paid = false;
+  const page = pageHarness({
+    loadInvoice: async () => invoice({ version: 1, attemptId: 41, canPay: !paid,
+      message: paid ? "Payment received." : "" }),
+    createCheckoutOperation: () => ({ requestId: "test", attemptId: 41, quoteVersion: 1, retry: false }),
+    prepareCheckout: async () => ({ checkout: { id: 41, abapay_deeplink: app, qrImage: image } }),
+    checkoutUrls: () => ({ app, qr: { image, expiresAt: Date.now() + 7200000 } }),
+  });
+  page.render();
+  page.mount();
+  await flush();
+  await buttons(page.render())[0].props.onClick();
+  const open = renderToStaticMarkup(page.render());
+  assert.ok(open.includes(image));
+  assert.match(open, /Open ABA Mobile/);
+  assert.match(open, /abamobilebank:/);
+  assert.deepEqual(page.redirects, []);
+  paid = true;
+  page.documentEvents.visibilitychange();
+  await flush();
+  const settled = renderToStaticMarkup(page.render());
+  assert.match(settled, /Payment received/);
+  assert.ok(!settled.includes(image));
+  assert.doesNotMatch(settled, /Open ABA Mobile|Pay Now/);
+});
 test("invoice layout shows full total and deposit, loads without checkout, and guards duplicate Pay clicks", async () => {
   let checkouts = 0;
   let resolve;

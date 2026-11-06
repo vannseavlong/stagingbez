@@ -23,6 +23,9 @@ export default function PaymentInvoice({
   const [loading, setLoading] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [qr, setQr] = useState<{
+    image: string; expiresAt: number; app: string; attemptId: number; version: number | undefined;
+  } | null>(null);
   const busy = useRef(false);
   const request = useRef<AbortController | null>(null);
   const fallbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -50,10 +53,15 @@ export default function PaymentInvoice({
     setError("");
     try {
       const next = await loadInvoice(id, kind, controller.signal);
-      if (!controller.signal.aborted) setInvoice(next);
+      if (!controller.signal.aborted) {
+        setInvoice(next);
+        setQr(current => current && next.canPay && current.attemptId === next.attemptId &&
+          current.version === next.version ? current : null);
+      }
     } catch (error) {
       if (!controller.signal.aborted) {
         setInvoice(null);
+        setQr(null);
         setError(
           error instanceof Error
             ? error.message
@@ -67,6 +75,7 @@ export default function PaymentInvoice({
 
   useEffect(() => {
     setInvoice(null);
+    setQr(null);
     operation.current = null;
     if (kind === "direct") {
       try {
@@ -104,6 +113,19 @@ export default function PaymentInvoice({
       window.removeEventListener("pageshow", returned);
     };
   }, [refresh, cancelFallback, id, kind]);
+
+  useEffect(() => {
+    if (!qr) return;
+    const expiry = setTimeout(() => {
+      setQr(null);
+      void refresh();
+    }, Math.max(0, qr.expiresAt - Date.now()));
+    // A desktop showing the QR stays open while the customer pays on a phone.
+    const status = setInterval(() => {
+      if (document.visibilityState === "visible" && !busy.current) void refresh();
+    }, 15000);
+    return () => { clearTimeout(expiry); clearInterval(status); };
+  }, [qr, refresh]);
 
   const handlePayNow = async () => {
     if (
@@ -143,6 +165,7 @@ export default function PaymentInvoice({
       }
       if ("updated" in result) {
         saveOperation(null);
+        setQr(null);
         setInvoice(result.updated);
         setError(
           result.updated.canPay
@@ -151,10 +174,11 @@ export default function PaymentInvoice({
         );
         return;
       }
-      const { app, fallback } = checkoutUrls(result.checkout);
+      const targets = checkoutUrls(result.checkout);
+      const { app, fallback } = targets;
       saveOperation(null);
       if (invoice.kind === "direct" && invoice.attemptId) {
-        // A second click is a new attempt, even before the page is refreshed.
+        // Keep the attempt ID for retries made before the invoice refreshes.
         setInvoice({
           ...invoice,
           attemptId: result.checkout.id || invoice.attemptId,
@@ -162,6 +186,10 @@ export default function PaymentInvoice({
           retryRequestId: undefined,
           canPay: true,
         });
+        if (targets.qr && app) {
+          setQr({ ...targets.qr, app, attemptId: result.checkout.id || invoice.attemptId, version: invoice.version });
+          return;
+        }
       }
       const start = Date.now();
       window.location.assign(app || fallback!);
@@ -415,7 +443,14 @@ export default function PaymentInvoice({
               {error || invoice.message}
             </p>
           )}
-          {(invoice.canPay || invoice.retryRequestId) && (
+          {qr && invoice.canPay && (
+            <div className="text-center">
+              <Image src={qr.image} alt="Scan to pay this invoice with KHQR" width={320} height={400}
+                unoptimized className="mx-auto h-auto w-full max-w-80" />
+              <a href={qr.app} className="mt-4 inline-block font-semibold text-blue-700 md:hidden">Open ABA Mobile</a>
+            </div>
+          )}
+          {!qr && (invoice.canPay || invoice.retryRequestId) && (
             <button
               disabled={isLoading || loading}
               className="h-12 w-full bg-blue-700 text-white text-lg font-semibold rounded-full hover:bg-blue-800 disabled:bg-gray-500 transition-colors"
