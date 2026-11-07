@@ -163,6 +163,27 @@ test("a direct-sale QR stays on the invoice and disappears when the payment is r
   assert.ok(!settled.includes(image));
   assert.doesNotMatch(settled, /Open ABA Mobile|Pay Now/);
 });
+test("compact QR display keeps the ABA title, square size and mobile deeplink", async () => {
+  const image = "data:image/png;base64,iVBORw0KGgo=";
+  const app = "abamobilebank://ababank.com?qrcode=test";
+  const page = pageHarness({
+    loadInvoice: async () => invoice({ version: 1, attemptId: 41 }),
+    createCheckoutOperation: () => ({ requestId: "test", attemptId: 41, quoteVersion: 1, retry: false }),
+    prepareCheckout: async () => ({ checkout: { id: 41 } }),
+    checkoutUrls: () => ({ app, qr: { image, expiresAt: Date.now() + 7200000, compact: true } }),
+  });
+  page.render();
+  page.mount();
+  await flush();
+  await buttons(page.render())[0].props.onClick();
+  const html = renderToStaticMarkup(page.render());
+  assert.match(html, /ABA PAY/);
+  assert.match(html, /width="240" height="240"/);
+  assert.match(html, /w-\[240px\] max-w-full/);
+  assert.match(html, /Open ABA Mobile/);
+  assert.ok(html.includes(app));
+  assert.deepEqual(page.redirects, []);
+});
 test("invoice layout shows full total and deposit, loads without checkout, and guards duplicate Pay clicks", async () => {
   let checkouts = 0;
   let resolve;

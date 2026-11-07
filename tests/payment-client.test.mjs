@@ -70,6 +70,8 @@ test("direct-sale checkout accepts a current QR image and refuses expired or uns
   const checkout = { abapay_deeplink: "abamobilebank://ababank.com?qrcode=test",
     qrImage: "data:image/png;base64,iVBORw0KGgo=", expiresAt: new Date(Date.now() + 60000).toISOString() };
   assert.equal(api.checkoutUrls(checkout).qr.image, checkout.qrImage);
+  assert.equal(api.checkoutUrls(checkout).qr.compact, false);
+  assert.equal(api.checkoutUrls({ ...checkout, qrImageLayout: "compact" }).qr.compact, true);
   assert.throws(() => api.checkoutUrls({ ...checkout, expiresAt: "2000-01-01" }), /unavailable/);
   assert.throws(() => api.checkoutUrls({ ...checkout, qrImage: "data:image/svg+xml,unsafe" }), /unavailable/);
   assert.throws(() => api.checkoutUrls({ ...checkout, abapay_deeplink: "javascript:alert(1)" }), /unavailable/);

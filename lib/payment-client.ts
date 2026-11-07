@@ -31,6 +31,7 @@ export type Checkout = {
   abapay_deeplink?: string;
   checkout_qr_url?: string;
   qrImage?: string;
+  qrImageLayout?: "compact";
   expiresAt?: string;
   id?: number;
 };
@@ -366,7 +367,7 @@ export function checkoutUrls(checkout: Checkout) {
         !Number.isFinite(expiresAt) || expiresAt <= Date.now() || !app?.startsWith("abamobilebank://")) {
       throw new PaymentError("This payment QR is unavailable. Refresh the invoice and try again.");
     }
-    return { app, fallback, qr: { image: checkout.qrImage, expiresAt } };
+    return { app, fallback, qr: { image: checkout.qrImage, expiresAt, compact: checkout.qrImageLayout === "compact" } };
   }
   if (!app && !fallback)
     throw new PaymentError("Checkout is unavailable. Please retry.");

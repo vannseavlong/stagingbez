@@ -24,7 +24,7 @@ export default function PaymentInvoice({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [qr, setQr] = useState<{
-    image: string; expiresAt: number; app: string; attemptId: number; version: number | undefined;
+    image: string; expiresAt: number; compact?: boolean; app: string; attemptId: number; version: number | undefined;
   } | null>(null);
   const busy = useRef(false);
   const request = useRef<AbortController | null>(null);
@@ -445,8 +445,9 @@ export default function PaymentInvoice({
           )}
           {qr && invoice.canPay && (
             <div className="text-center">
-              <Image src={qr.image} alt="Scan to pay this invoice with KHQR" width={216} height={448}
-                unoptimized className="mx-auto h-auto w-auto max-w-full" />
+              {qr.compact && <div className="mb-1 text-xl font-bold text-[#00566b]">ABA PAY</div>}
+              <Image src={qr.image} alt="Scan to pay this invoice with KHQR" width={qr.compact ? 240 : 216} height={qr.compact ? 240 : 448}
+                unoptimized className={qr.compact ? "mx-auto h-auto w-[240px] max-w-full" : "mx-auto h-auto w-auto max-w-full"} />
               <a href={qr.app} className="mt-4 inline-block font-semibold text-blue-700 md:hidden">Open ABA Mobile</a>
             </div>
           )}
