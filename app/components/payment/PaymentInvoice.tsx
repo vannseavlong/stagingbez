@@ -23,6 +23,8 @@ export default function PaymentInvoice({
   const [loading, setLoading] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showInvoice, setShowInvoice] = useState(false);
+  const [qrNow, setQrNow] = useState(0);
   const [qr, setQr] = useState<{
     image: string; expiresAt: number; compact?: boolean; app: string; attemptId: number; version: number | undefined;
   } | null>(null);
@@ -76,6 +78,7 @@ export default function PaymentInvoice({
   useEffect(() => {
     setInvoice(null);
     setQr(null);
+    setShowInvoice(false);
     operation.current = null;
     if (kind === "direct") {
       try {
@@ -124,7 +127,9 @@ export default function PaymentInvoice({
     const status = setInterval(() => {
       if (document.visibilityState === "visible" && !busy.current) void refresh();
     }, 15000);
-    return () => { clearTimeout(expiry); clearInterval(status); };
+    // Use elapsed wall time so a background tab cannot extend the countdown.
+    const countdown = setInterval(() => setQrNow(Date.now()), 1000);
+    return () => { clearTimeout(expiry); clearInterval(status); clearInterval(countdown); };
   }, [qr, refresh]);
 
   const handlePayNow = async () => {
@@ -187,7 +192,9 @@ export default function PaymentInvoice({
           canPay: true,
         });
         if (targets.qr && app) {
+          setQrNow(Date.now());
           setQr({ ...targets.qr, app, attemptId: result.checkout.id || invoice.attemptId, version: invoice.version });
+          setShowInvoice(false);
           return;
         }
       }
@@ -232,6 +239,31 @@ export default function PaymentInvoice({
         )}
       </div>
     );
+  if (qr && invoice.canPay && !showInvoice) {
+    const seconds = Math.max(0, Math.ceil((qr.expiresAt - qrNow) / 1000));
+    const countdown = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+      .map(value => String(value).padStart(2, "0")).join(":");
+    return (
+      <div className="min-h-screen bg-gray-900 px-2 py-4 flex items-center justify-center">
+        <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden px-8 py-6">
+          <button type="button" onClick={() => setShowInvoice(true)}
+            className="mb-6 text-sm font-semibold text-blue-700">
+            ← Back to invoice
+          </button>
+          <div className="text-center">
+            {qr.compact && <div className="mb-1 text-xl font-bold text-[#00566b]">ABA PAY</div>}
+            <Image src={qr.image} alt="Scan to pay this invoice with KHQR" width={qr.compact ? 240 : 216} height={qr.compact ? 240 : 448}
+              unoptimized className={qr.compact ? "mx-auto h-auto w-[240px] max-w-full" : "mx-auto h-auto w-[280px] max-w-full"} />
+            <p className="mt-4 text-sm text-gray-600">
+              QR expires in <span role="timer" aria-label="QR time remaining" className="font-semibold tabular-nums">{countdown}</span>
+            </p>
+            <a href={qr.app} className="mt-4 inline-block font-semibold text-blue-700 md:hidden">Open ABA Mobile</a>
+            {(error || invoice.message) && <p role="status" className="mt-4 text-sm">{error || invoice.message}</p>}
+          </div>
+        </div>
+      </div>
+    );
+  }
   const subtotal = (invoice.subtotalCents / 100).toFixed(2);
   const vat = (invoice.vatCents / 100).toFixed(2);
   const total = (invoice.totalCents / 100).toFixed(2);
@@ -444,12 +476,10 @@ export default function PaymentInvoice({
             </p>
           )}
           {qr && invoice.canPay && (
-            <div className="text-center">
-              {qr.compact && <div className="mb-1 text-xl font-bold text-[#00566b]">ABA PAY</div>}
-              <Image src={qr.image} alt="Scan to pay this invoice with KHQR" width={qr.compact ? 240 : 216} height={qr.compact ? 240 : 448}
-                unoptimized className={qr.compact ? "mx-auto h-auto w-[240px] max-w-full" : "mx-auto h-auto w-auto max-w-full"} />
-              <a href={qr.app} className="mt-4 inline-block font-semibold text-blue-700 md:hidden">Open ABA Mobile</a>
-            </div>
+            <button type="button" onClick={() => setShowInvoice(false)}
+              className="h-12 w-full bg-blue-700 text-white text-lg font-semibold rounded-full hover:bg-blue-800 transition-colors">
+              Back to payment
+            </button>
           )}
           {!qr && (invoice.canPay || invoice.retryRequestId) && (
             <button

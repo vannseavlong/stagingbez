@@ -56,8 +56,13 @@ function pageHarness(client, props = { id: "test", kind: "direct" }, storage = n
     useRef: (init) => state(() => ({ current: init }))[0],
     useCallback: callback,
     useEffect: (effect, deps) => {
-      const saved = callback(effect, deps);
-      if (!effects.includes(saved)) effects.push(saved);
+      const slot = index++;
+      const old = slots[slot];
+      if (!old || deps.some((value, i) => value !== old.deps[i])) {
+        const next = { deps, cleanup: old?.cleanup };
+        slots[slot] = next;
+        effects.push(() => { old?.cleanup?.(); next.cleanup = effect(); });
+      }
     },
   };
   const exports = {};
@@ -80,6 +85,8 @@ function pageHarness(client, props = { id: "test", kind: "direct" }, storage = n
     Date,
     setTimeout,
     clearTimeout,
+    setInterval,
+    clearInterval,
     document: {
       visibilityState: "visible",
       addEventListener: (name, handler) => {
@@ -123,6 +130,7 @@ function pageHarness(client, props = { id: "test", kind: "direct" }, storage = n
       return exports.default(props);
     },
     mount: () => effects.splice(0).map((effect) => effect()),
+    unmount: () => slots.forEach(slot => slot?.cleanup?.()),
   };
 }
 function buttons(node) {
@@ -133,7 +141,53 @@ function buttons(node) {
   return node.type === "button" ? [node, ...children] : children;
 }
 const flush = () => new Promise((resolve) => setImmediate(resolve));
-test("a direct-sale QR stays on the invoice and disappears when the payment is received", async () => {
+test("QR countdown uses the saved expiry, catches up after suspension, and stops at expiry", async t => {
+  const start = Date.parse("2026-11-07T06:00:00Z");
+  t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });
+  const image = "data:image/png;base64,iVBORw0KGgo=";
+  let checkouts = 0;
+  let reads = 0;
+  const page = pageHarness({
+    loadInvoice: async () => { reads++; return invoice({ version: 1, attemptId: 41 }); },
+    createCheckoutOperation: () => ({ requestId: "test", attemptId: 41, quoteVersion: 1, retry: false }),
+    prepareCheckout: async () => { checkouts++; return { checkout: { id: 41 } }; },
+    checkoutUrls: () => ({ app: "abamobilebank://ababank.com?qrcode=test",
+      qr: { image, expiresAt: start + 7200000 } }),
+  });
+  t.after(() => page.unmount());
+  const render = () => {
+    const html = renderToStaticMarkup(page.render());
+    page.mount();
+    return html;
+  };
+  render(); await flush();
+  await buttons(page.render())[0].props.onClick();
+  assert.match(render(), /QR expires in.*02:00:00/);
+  t.mock.timers.tick(1000);
+  assert.match(render(), /01:59:59/);
+  buttons(page.render())[0].props.onClick();
+  assert.doesNotMatch(render(), /QR expires in/);
+  t.mock.timers.tick(1000);
+  buttons(page.render())[0].props.onClick();
+  assert.match(render(), /01:59:58/);
+  assert.equal(checkouts, 1);
+  // Timers may be suspended while the customer is in a banking app.
+  t.mock.timers.setTime(start + 7198500);
+  t.mock.timers.tick(1000);
+  await flush();
+  assert.match(render(), /00:00:01/);
+  t.mock.timers.tick(500);
+  await flush();
+  const expired = render();
+  assert.doesNotMatch(expired, /QR expires in|Open ABA Mobile/);
+  assert.ok(!expired.includes(image));
+  assert.equal(checkouts, 1);
+  const readsAfterExpiry = reads;
+  t.mock.timers.tick(15000);
+  await flush();
+  assert.equal(reads, readsAfterExpiry);
+});
+test("Pay Now replaces the invoice with the QR screen and returns to the invoice after payment", async () => {
   const image = "data:image/png;base64,iVBORw0KGgo=";
   const app = "abamobilebank://ababank.com?qrcode=test";
   let paid = false;
@@ -151,7 +205,9 @@ test("a direct-sale QR stays on the invoice and disappears when the payment is r
   const open = renderToStaticMarkup(page.render());
   assert.ok(open.includes(image));
   assert.match(open, /width="216" height="448"/);
-  assert.match(open, /mx-auto h-auto w-auto max-w-full/);
+  assert.match(open, /mx-auto h-auto w-\[280px\] max-w-full/);
+  assert.match(open, /Back to invoice/);
+  assert.doesNotMatch(open, /ITEM DETAIL|Subtotal|Deposit due now|Billed to/);
   assert.match(open, /Open ABA Mobile/);
   assert.match(open, /abamobilebank:/);
   assert.deepEqual(page.redirects, []);
@@ -160,8 +216,34 @@ test("a direct-sale QR stays on the invoice and disappears when the payment is r
   await flush();
   const settled = renderToStaticMarkup(page.render());
   assert.match(settled, /Payment received/);
+  assert.match(settled, /ITEM DETAIL/);
   assert.ok(!settled.includes(image));
   assert.doesNotMatch(settled, /Open ABA Mobile|Pay Now/);
+});
+test("switching between the invoice and QR screen preserves the same payment attempt", async () => {
+  const image = "data:image/png;base64,iVBORw0KGgo=";
+  const app = "abamobilebank://ababank.com?qrcode=test";
+  let checkouts = 0;
+  const page = pageHarness({
+    loadInvoice: async () => invoice({ version: 1, attemptId: 41 }),
+    createCheckoutOperation: () => ({ requestId: "test", attemptId: 41, quoteVersion: 1, retry: false }),
+    prepareCheckout: async () => { checkouts++; return { checkout: { id: 41 } }; },
+    checkoutUrls: () => ({ app, qr: { image, expiresAt: Date.now() + 7200000 } }),
+  });
+  page.render(); page.mount(); await flush();
+  await buttons(page.render())[0].props.onClick();
+  buttons(page.render())[0].props.onClick();
+  const invoiceView = renderToStaticMarkup(page.render());
+  assert.match(invoiceView, /ITEM DETAIL|Subtotal/);
+  assert.match(invoiceView, /Back to payment/);
+  assert.ok(!invoiceView.includes(image));
+  assert.doesNotMatch(invoiceView, /Pay Now|Open ABA Mobile/);
+  buttons(page.render())[0].props.onClick();
+  const qrView = renderToStaticMarkup(page.render());
+  assert.ok(qrView.includes(image));
+  assert.ok(qrView.includes(app));
+  assert.doesNotMatch(qrView, /ITEM DETAIL|Subtotal/);
+  assert.equal(checkouts, 1);
 });
 test("compact QR display keeps the ABA title, square size and mobile deeplink", async () => {
   const image = "data:image/png;base64,iVBORw0KGgo=";
