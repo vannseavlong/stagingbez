@@ -205,7 +205,7 @@ test("Pay Now replaces the invoice with the QR screen and returns to the invoice
   const open = renderToStaticMarkup(page.render());
   assert.ok(open.includes(image));
   assert.match(open, /width="216" height="448"/);
-  assert.match(open, /mx-auto h-auto w-\[280px\] max-w-full/);
+  assert.match(open, /mx-auto h-auto w-auto max-w-full/);
   assert.match(open, /Back to invoice/);
   assert.doesNotMatch(open, /ITEM DETAIL|Subtotal|Deposit due now|Billed to/);
   assert.match(open, /Open ABA Mobile/);

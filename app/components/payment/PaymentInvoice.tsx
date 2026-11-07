@@ -253,7 +253,7 @@ export default function PaymentInvoice({
           <div className="text-center">
             {qr.compact && <div className="mb-1 text-xl font-bold text-[#00566b]">ABA PAY</div>}
             <Image src={qr.image} alt="Scan to pay this invoice with KHQR" width={qr.compact ? 240 : 216} height={qr.compact ? 240 : 448}
-              unoptimized className={qr.compact ? "mx-auto h-auto w-[240px] max-w-full" : "mx-auto h-auto w-[280px] max-w-full"} />
+              unoptimized className={qr.compact ? "mx-auto h-auto w-[240px] max-w-full" : "mx-auto h-auto w-auto max-w-full"} />
             <p className="mt-4 text-sm text-gray-600">
               QR expires in <span role="timer" aria-label="QR time remaining" className="font-semibold tabular-nums">{countdown}</span>
             </p>
