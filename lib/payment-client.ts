@@ -289,7 +289,7 @@ export async function prepareCheckout(
   invoice: Invoice,
   signal?: AbortSignal,
   operation?: CheckoutOperation,
-): Promise<{ checkout: Checkout } | { updated: Invoice } | { pending: true }> {
+): Promise<{ checkout: Checkout } | { updated: Invoice; message?: string } | { pending: true }> {
   if (!invoice.canPay && !invoice.retryRequestId && !operation?.retry)
     throw new PaymentError("No payment is currently due.");
   if (invoice.kind === "direct") {
@@ -313,6 +313,11 @@ export async function prepareCheckout(
         ),
       };
     } catch (error) {
+      if (
+        error instanceof PaymentError && error.code === "DIRECT_SALE_QR_NOT_CREATED"
+      ) {
+        return { updated: await loadInvoice(invoice.id, invoice.kind, signal), message: error.message };
+      }
       if (
         error instanceof PaymentError &&
         [

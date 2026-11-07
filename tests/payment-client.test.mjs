@@ -118,6 +118,28 @@ test("a blocked customer retry can resume from server metadata after a reload", 
   assert.equal(operation.requestId, requestId);
   assert.equal((await api.prepareCheckout(invoice, undefined, operation)).pending, true);
 });
+
+test("a confirmed QR rejection refreshes the same invoice and allows a deliberate new attempt", async () => {
+  const payment = { ...quote().payment, id: 41 };
+  const message = "The payment QR could not be created. You can try again.";
+  const api = client([quote({ payment }),
+    { success: false, code: "DIRECT_SALE_QR_NOT_CREATED", message },
+    quote({ payment: { ...payment, id: 42, state: "READY", started: false } }),
+    { id: 42 }]);
+  const invoice = await api.loadInvoice(id, "direct");
+  const first = api.createCheckoutOperation(invoice);
+  const result = await api.prepareCheckout(invoice, undefined, first);
+  assert.equal(result.message, message);
+  assert.equal(result.updated.canPay, true);
+  assert.equal(result.updated.id, invoice.id);
+  assert.equal(api.requests.filter(request => request.method === "POST").length, 1);
+  const next = api.createCheckoutOperation(result.updated);
+  assert.equal(next.retry, false);
+  assert.equal(next.attemptId, 42);
+  assert.notEqual(next.requestId, first.requestId);
+  assert.equal((await api.prepareCheckout(result.updated, undefined, next)).checkout.id, 42);
+  assert.ok(api.requests.at(-1).url.endsWith("/" + id));
+});
 test("a payment discovered during retry refreshes the invoice without starting a balance payment", async () => {
   const api = client([quote({ payment: { ...quote().payment, id: 41, started: true } }),
     { updated: true }, quote({ paidCents: 3300, balanceCents: 7700, payment: null })]);

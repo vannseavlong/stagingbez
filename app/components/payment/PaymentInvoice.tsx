@@ -168,9 +168,9 @@ export default function PaymentInvoice({
         setQr(null);
         setInvoice(result.updated);
         setError(
-          result.updated.canPay
+          result.message || (result.updated.canPay
             ? "Payment details changed. Review the updated amount, then select Pay Now again."
-            : "",
+            : ""),
         );
         return;
       }
@@ -445,8 +445,8 @@ export default function PaymentInvoice({
           )}
           {qr && invoice.canPay && (
             <div className="text-center">
-              <Image src={qr.image} alt="Scan to pay this invoice with KHQR" width={320} height={400}
-                unoptimized className="mx-auto h-auto w-full max-w-80" />
+              <Image src={qr.image} alt="Scan to pay this invoice with KHQR" width={216} height={448}
+                unoptimized className="mx-auto h-auto w-auto max-w-full" />
               <a href={qr.app} className="mt-4 inline-block font-semibold text-blue-700 md:hidden">Open ABA Mobile</a>
             </div>
           )}

@@ -103,7 +103,8 @@ function pageHarness(client, props = { id: "test", kind: "direct" }, storage = n
       if (name === "react") return hooks;
       if (name === "react/jsx-runtime") return require(name);
       if (name === "next/image")
-        return { __esModule: true, default: ({ src, alt }) => React.createElement("img", { src, alt }) };
+        return { __esModule: true, default: ({ src, alt, width, height, className }) =>
+          React.createElement("img", { src, alt, width, height, className }) };
       if (name === "@/lib/payment-client")
         return {
           money: (cents) => `$${(cents / 100).toFixed(2)}`,
@@ -149,6 +150,8 @@ test("a direct-sale QR stays on the invoice and disappears when the payment is r
   await buttons(page.render())[0].props.onClick();
   const open = renderToStaticMarkup(page.render());
   assert.ok(open.includes(image));
+  assert.match(open, /width="216" height="448"/);
+  assert.match(open, /mx-auto h-auto w-auto max-w-full/);
   assert.match(open, /Open ABA Mobile/);
   assert.match(open, /abamobilebank:/);
   assert.deepEqual(page.redirects, []);
