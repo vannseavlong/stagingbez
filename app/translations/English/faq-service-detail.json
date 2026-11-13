@@ -37,9 +37,24 @@
         "answer": "For heavy stains, detailed cleaning, move-in/move-out cleaning, or homes that need intensive cleaning, we recommend choosing Deep Cleaning."
       },
       {
-        "id": "7",
-        "question": "Will the cleaner bring cleaning supplies and equipment?",
-        "answer": "Please check the booking options in the bEasy app to see which cleaning supplies and equipment are included with your selected service."
+        "id": "FAQ-025",
+        "question": "Does Instant Cleaning include a vacuum?",
+        "answer": "No. Vacuum service and vacuum equipment are not offered for Instant Cleaning. bEasy supplies the basic cleaning supplies for this service."
+      },
+      {
+        "id": "FAQ-154",
+        "question": "How late can I book Instant Cleaning for the same day?",
+        "answer": "The cleaning must start at least 2 hours after you book and usually finishes by 7 PM, so late-afternoon or evening bookings for the same day are usually not available."
+      },
+      {
+        "id": "FAQ-158",
+        "question": "Can I buy one more hour while cleaning?",
+        "answer": "If you booked one hour, you can request one extra paid hour, as long as the cleaner is available and the extra hour can finish by 7 PM. The price is shown in the app."
+      },
+      {
+        "id": "FAQ-030",
+        "question": "What if my cleaner starts late?",
+        "answer": "If the delay is caused by bEasy, you still get the full cleaning time you paid for, even if it runs past 7 PM."
       }
     ]
   },
@@ -90,14 +105,34 @@
         "answer": "Deep Cleaning does not cover post renovation cleanups. Please book our Post Renovation Cleaning Service instead!"
       },
       {
-        "id": "3",
-        "question": "Will hard to reach areas be cleaned too?",
-        "answer": "Yes! Our cleaners will reach every area of your home to ensure a complete clean and fresh restart. "
+        "id": "FAQ-052",
+        "question": "Does Deep Cleaning include the inside of cabinets and drawers?",
+        "answer": "Yes. Inside-cabinet and drawer cleaning is included, but cabinets and drawers must be emptied by the customer before the team arrives."
       },
       {
-        "id": "4",
-        "question": "Will you clean the inside of furniture and electrical appliances?",
-        "answer": "bEasy is available for booking from 10:00 to 18:00"
+        "id": "FAQ-054",
+        "question": "Will the team move furniture or belongings?",
+        "answer": "No. Deep Cleaning does not include moving furniture or personal belongings. Please clear access to the areas to be cleaned."
+      },
+      {
+        "id": "FAQ-055",
+        "question": "What if the home is larger or dirtier than described?",
+        "answer": "We will explain any scope or price adjustment and request your approval before extra work. If you decline, we will complete the feasible original scope or ask Customer Service to help."
+      },
+      {
+        "id": "FAQ-208",
+        "question": "Does Deep Cleaning include interior windows?",
+        "answer": "Yes, where the windows can be reached safely."
+      },
+      {
+        "id": "FAQ-209",
+        "question": "Can cleaners clean exterior high-rise windows?",
+        "answer": "No. Exterior high-rise cleaning is excluded."
+      },
+      {
+        "id": "FAQ-217",
+        "question": "What if the team leaves an agreed area uncleaned?",
+        "answer": "Report it in Order Details in the bEasy app. We will come back to finish the agreed work at no extra charge, or offer another suitable solution."
       }
     ]
   },
@@ -109,24 +144,29 @@
     },
     "items": [
       {
-        "id": "1",
-        "question": "Will there be cleaning service on Holidays and Khmer New Year?",
-        "answer": "bEasy operates all day including the New Year. We recommend booking your services a few days in advance to secure your slot. Extra charges will be added during holidays."
+        "id": "FAQ-063",
+        "question": "Does Office Cleaning operate at night?",
+        "answer": "No. Office Cleaning is currently offered in daytime hours only. Available slots are shown when booking."
       },
       {
-        "id": "2",
-        "question": "How long does it take to book a service from bEasy?",
-        "answer": "Booking with our app has never been easier! A service booking can be done in as fast as 30 seconds."
+        "id": "FAQ-065",
+        "question": "Do you clean inside office cabinets or interior windows?",
+        "answer": "No. Both inside-cabinet cleaning and interior-window cleaning are excluded from Office Cleaning."
       },
       {
-        "id": "3",
-        "question": "I do not know the size of my house. Can I still book a service?",
-        "answer": "Yes you absolutely can! If you do not know the size of your house, just assume an estimate of the size. The cleaners will advise you if any changes have to be made upon arrival."
+        "id": "FAQ-230",
+        "question": "Can I book regular office cleaning?",
+        "answer": "bEasy supports one-time bookings and separately administered regular Office Cleaning agreements."
       },
       {
-        "id": "4",
-        "question": "What are the time frames to book with bEasy?",
-        "answer": "bEasy is available for booking from 10:00 to 18:00"
+        "id": "FAQ-236",
+        "question": "Who brings office cleaning products?",
+        "answer": "bEasy provides standard cleaning supplies; specialised equipment must be separately agreed."
+      },
+      {
+        "id": "FAQ-241",
+        "question": "Can we request extra cleaning areas?",
+        "answer": "Yes. We will send you a revised quote first, and the extra work starts only after you approve it."
       }
     ]
   },
@@ -138,9 +178,9 @@
     },
     "items": [
       {
-        "id": "1",
-        "question": "What types of upholstery do you clean?",
-        "answer": "We clean fabric and felt sofas, leather sofas, mattresses, rugs, and carpets."
+        "id": "FAQ-048",
+        "question": "Do you clean leather, silk, suede or velvet?",
+        "answer": "No. Delicate materials including leather, silk, suede and velvet are excluded from bEasy Fabric Care."
       },
       {
         "id": "2",
@@ -153,9 +193,9 @@
         "answer": "We use a combination of dry vacuuming, specialised cleaning solution, scrubbing, and wet vacuuming."
       },
       {
-        "id": "4",
-        "question": "Can all stains be removed?",
-        "answer": "We can remove most stains, but some deep or old stains (e.g., dye transfer, permanent ink) may not fully disappear. We’ll do our best to remove those stains."
+        "id": "FAQ-047",
+        "question": "Will all stains and odours be removed?",
+        "answer": "No. Professional cleaning can improve cleanliness, but complete removal of permanent stains or odours is not guaranteed. You can still report concerns about the quality of the agreed cleaning work."
       },
       {
         "id": "5",
@@ -163,14 +203,14 @@
         "answer": "Yes. Our cleaning solutions are non-toxic and safe once the upholstery is dry."
       },
       {
-        "id": "6",
-        "question": "How long does the upholstery take to dry?",
-        "answer": "Typically 4–6 hours, depending on ventilation and fabric thickness. Leather items dry faster."
-      },
-      {
         "id": "7",
         "question": "Do I need to prepare anything before the cleaners arrive?",
         "answer": "Just remove loose items (pillows, toys, small objects). We’ll handle the rest. No heavy lifting needed from you."
+      },
+      {
+        "id": "FAQ-049",
+        "question": "Will cleaners move my sofa or furniture?",
+        "answer": "No. Fabric Care does not include moving furniture or dismantling it. Please arrange access to the areas you want cleaned before the team arrives."
       },
       {
         "id": "8",
@@ -178,19 +218,9 @@
         "answer": "We recommend waiting until the upholstery is fully dry to avoid re-soiling or damaging the fabric."
       },
       {
-        "id": "13",
-        "question": "Can upholstery shrink or get damaged?",
-        "answer": "No. Our cleaning solution is material friendly and will not damage any of your upholstery."
-      },
-      {
-        "id": "14",
-        "question": "Do you offer a warranty or guarantee?",
-        "answer": "We guarantee best-effort stain removal and safe handling. However, results may vary depending on age, fabric, and existing damage."
-      },
-      {
-        "id": "15",
-        "question": "Can you remove mould from upholstery?",
-        "answer": "Yes, light mould can be treated due to our heat treatment however, severe mould that has penetrated deep into the padding may not be fully recoverable."
+        "id": "FAQ-202",
+        "question": "What if my sofa has more seats than I booked?",
+        "answer": "A revised price must be shown and approved before additional work begins."
       }
     ]
   },
@@ -281,19 +311,9 @@
         "answer": "For regular use, we recommend cleaning every 6 months. Homes with children, pets, or frequent laundry may need monthly cleaning."
       },
       {
-        "id": "3",
-        "question": "What types of washing machines do you clean?",
-        "answer": "We clean: Top-load washing machines, Front-load washing machines, Washer–dryer combos, and Semi-automatic machines."
-      },
-      {
-        "id": "5",
-        "question": "Do you dismantle the washing machine?",
-        "answer": "Yes, partial dismantling is done when necessary (e.g., remove gasket, filters, covers). Full dismantling is only done if required and safe for the model."
-      },
-      {
-        "id": "6",
-        "question": "Is the service safe for all machine brands?",
-        "answer": "Yes. We handle all major brands (LG, Samsung, Panasonic, Hitachi, Toshiba, etc.) and use methods suitable for each design."
+        "id": "FAQ-041",
+        "question": "Will the technician dismantle the washing machine?",
+        "answer": "No major dismantling is included. Cleaning is non-invasive and limited to accessible parts approved for removal on the applicable model."
       },
       {
         "id": "7",
@@ -301,14 +321,19 @@
         "answer": "Typically 120 minutes, depending on machine type and dirt level."
       },
       {
-        "id": "8",
-        "question": "Do you fix washing machine issues or only clean?",
-        "answer": "Our service focuses on cleaning, not technical repairs. However, we will inform you if we spot issues (e.g., worn gasket, leaking hoses)."
+        "id": "FAQ-042",
+        "question": "Will cleaning repair a faulty washing machine?",
+        "answer": "No. Standard washing machine cleaning does not include mechanical, electronic or plumbing repairs and cannot guarantee a solution to existing faults."
       },
       {
-        "id": "9",
-        "question": "Will cleaning remove mould and bad odours?",
-        "answer": "Yes. Cleaning helps remove mould and bacteria buildup, which typically helps reduce odours unless there is deeper internal damage."
+        "id": "FAQ-184",
+        "question": "Will cleaning fix a bad smell?",
+        "answer": "Appropriate cleaning may help, but specific odour or mechanical results are not guaranteed."
+      },
+      {
+        "id": "FAQ-187",
+        "question": "Do you clean my detergent drawer?",
+        "answer": "Accessible, removable parts may be cleaned when the machine model and approved method permit."
       },
       {
         "id": "10",
@@ -324,16 +349,6 @@
         "id": "12",
         "question": "How do I maintain my washing machine after professional cleaning?",
         "answer": "Leave the door open after each wash to reduce moisture, clean the filter monthly, wipe the gasket weekly, avoid overloading, and use recommended detergents."
-      },
-      {
-        "id": "13",
-        "question": "Will my clothes smell better after the cleaning?",
-        "answer": "Absolutely. Removing dirt buildup and mould significantly improves washing results and removes stale smells from clothes."
-      },
-      {
-        "id": "14",
-        "question": "Can professional cleaning extend the life of the machine?",
-        "answer": "Yes. Regular cleaning reduces strain on the motor, pump, and drum, helping the machine run more efficiently and last longer."
       },
       {
         "id": "15",
@@ -352,12 +367,17 @@
       {
         "id": "1",
         "question": "What is included in a post-renovation cleaning service?",
-        "answer": "Post-renovation cleaning typically includes: removal of dust, debris, and construction residue; deep cleaning of floors, walls, and built-in items; cleaning of windows, frames, and tracks; wiping all surfaces (cabinets, counters, shelves); bathroom and kitchen sanitation; vacuuming and mopping of all areas; and disposal of small renovation debris. (Heavy debris removal may incur additional charges.)"
+        "answer": "Post-renovation cleaning typically includes: removal of dust, debris, and construction residue; deep cleaning of floors, walls, and built-in items; cleaning of windows, frames, and tracks; wiping all surfaces (cabinets, counters, shelves); bathroom and kitchen sanitation; vacuuming and mopping of all areas; and disposal of small renovation debris. (Major rubble and heavy construction debris must be cleared before the team arrives.)"
       },
       {
         "id": "2",
         "question": "Why do I need post-renovation cleaning?",
         "answer": "Renovation dust is very fine and can spread everywhere, including inside cabinets, lighting fixtures, air vents, and window tracks. A professional team ensures the home is safe, clean, and ready for move-in."
+      },
+      {
+        "id": "FAQ-057",
+        "question": "Can I book while renovation work is still ongoing?",
+        "answer": "No. Renovation work must be completed before Post-Renovation Cleaning, with no active drilling, sanding, painting or other substantial dust-producing work during the appointment."
       },
       {
         "id": "3",
@@ -375,24 +395,29 @@
         "answer": "It’s optional. You can choose to be present or come during the final inspection to check the work."
       },
       {
-        "id": "6",
-        "question": "Can I book post-renovation cleaning before the contractor finishes work?",
-        "answer": "It is a must to book after all renovation work is completed, including touch-ups. Ongoing construction creates new dust and debris that will affect the cleaning results."
+        "id": "FAQ-058",
+        "question": "Will you remove construction rubble?",
+        "answer": "No. Major rubble and heavy construction debris must be cleared before the cleaning appointment."
       },
       {
-        "id": "7",
-        "question": "Do you remove paint stains, cement, and silicone marks?",
-        "answer": "Yes, we remove light paint stains, grout haze, and cement dust. Heavy paint drips, silicone residue, or hardened cement will require specialised treatment and may incur extra charges."
+        "id": "FAQ-060",
+        "question": "Can the cleaners move new furniture or appliances?",
+        "answer": "No. Post-Renovation Cleaning does not include moving furniture or belongings."
       },
       {
-        "id": "9",
-        "question": "Can the cleaning completely remove renovation dust?",
-        "answer": "We aim for 95–100% dust removal, but renovation dust is very fine. Some dust may still settle a few days after due to air movement. A quick follow-up wipe-down is normal."
+        "id": "FAQ-221",
+        "question": "Does post-renovation cleaning include interior windows?",
+        "answer": "Yes, where the windows can be reached safely."
+      },
+      {
+        "id": "FAQ-224",
+        "question": "Is glue or paint scraping included?",
+        "answer": "Only suitable minor residue treatment expressly in the approved scope; specialist removal is not automatically included."
       },
       {
         "id": "10",
         "question": "What should I prepare before the team arrives?",
-        "answer": "Ensure renovation is fully completed, remove large debris (or ask if disposal is needed), provide access to water and electricity, keep the house vacant if possible, and clear personal belongings for easier cleaning."
+        "answer": "Ensure renovation is fully completed, clear all large debris and rubble, provide access to water and electricity, keep the house vacant if possible, and clear personal belongings for easier cleaning."
       },
       {
         "id": "12",
@@ -405,14 +430,33 @@
         "answer": "Yes. We use safe, non-toxic, and effective cleaning solutions. Heavy-duty products are only used when necessary."
       },
       {
-        "id": "14",
-        "question": "What is NOT included in post-renovation cleaning?",
-        "answer": "Common exclusions: removal of large construction debris, polishing or waxing of floors, steam cleaning of upholstery, high ladder work above safety height, and AC servicing. These can be added as optional add-ons."
-      },
-      {
         "id": "15",
         "question": "Do you guarantee the results?",
         "answer": "We guarantee best-effort cleaning and will handle your property with care. However, certain marks or damages caused by renovation may not be removable."
+      }
+    ]
+  },
+  "8": {
+    "header": {
+      "subtitle": "FAQ",
+      "title": "Everything You Need to Know",
+      "description": "Quick answers to your most common questions–so you can book, manage, and enjoy our cleaning service with ease."
+    },
+    "items": [
+      {
+        "id": "FAQ-035",
+        "question": "Which aircon units do you clean?",
+        "answer": "Standard Aircon Cleaning covers eligible wall-mounted and cassette units. Access and technical suitability will be checked before servicing."
+      },
+      {
+        "id": "FAQ-036",
+        "question": "Does Aircon Cleaning repair cooling problems?",
+        "answer": "No. The standard service is routine non-invasive cleaning and a basic function check, not repair. It does not guarantee a fix for pre-existing cooling, electrical or mechanical faults."
+      },
+      {
+        "id": "FAQ-178",
+        "question": "Why is my aircon still not cold after cleaning?",
+        "answer": "Cleaning does not guarantee a fix for underlying faults. Contact support if you believe the agreed cleaning was inadequate."
       }
     ]
   }

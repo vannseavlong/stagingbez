@@ -14,22 +14,22 @@
         {
           "id": "faq_1",
           "question": "What types of services do you offer?",
-          "answer": "We offer Instant Cleaning (hourly/home cleaning), Deep Cleaning (Residential), Office Cleaning, Upholstery Cleaning (Sofa & Carpet), Washing Machine Cleaning, Aircon Cleaning, and Post-Renovation Cleaning."
+          "answer": "We offer Instant Cleaning (hourly/home cleaning), Deep Cleaning (Residential), Office Cleaning, Upholstery Cleaning (Sofa & Mattress), Washing Machine Cleaning, Aircon Cleaning, and Post-Renovation Cleaning."
         },
         {
           "id": "faq_2",
           "question": "Do you provide one-time cleaning or only recurring services?",
-          "answer": "Currently we only provide on-demand services. Keep a lookout for updates in the app!"
+          "answer": "You can book any service as a one-time booking. Regular cleaning agreements are available for Office Cleaning. Please contact us for details."
         },
         {
           "id": "faq_3",
           "question": "Can I book a same-day or urgent cleaning?",
-          "answer": "Yes, it depends on the availability of the cleaners. If there are no available cleaners, please contact us immediately."
+          "answer": "Same-day availability depends on the service, the minimum booking time and available cleaners. For Instant Cleaning, the cleaning must start at least 2 hours after you book. If no slot is shown in the app, please contact us."
         },
         {
           "id": "faq_4",
           "question": "Are cleaning supplies and equipment provided, or do I need to prepare them?",
-          "answer": "Our cleaners bring everything needed unless you prefer to use your own. Please provide our cleaners an electrical and water source."
+          "answer": "Our cleaners bring standard cleaning supplies. What is included depends on the service, so please check the booking options in the app. For example, Instant Cleaning does not include a vacuum. Please give our cleaners access to electricity and water."
         }
       ]
     },
