@@ -1,0 +1,545 @@
+{
+  "source": "https://api.beasy.info/api/customer (public, read 2026-11-13)",
+  "labels": {
+    "howItWorks": {
+      "subtitle": "HOW IT WORKS",
+      "title": "Step by Step on the Day"
+    }
+  },
+  "services": {
+    "2": {
+      "categoryId": 2,
+      "howItWorks": [],
+      "products": [
+        {
+          "id": 37,
+          "from": 35,
+          "options": [
+            {
+              "id": 83,
+              "price": 35
+            },
+            {
+              "id": 84,
+              "price": 75
+            },
+            {
+              "id": 85,
+              "price": 110
+            },
+            {
+              "id": 87,
+              "price": 225
+            },
+            {
+              "id": 86,
+              "price": 135
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "from": 120,
+          "options": [
+            {
+              "id": 174,
+              "price": 120
+            },
+            {
+              "id": 175,
+              "price": 190
+            },
+            {
+              "id": 176,
+              "price": 240
+            },
+            {
+              "id": 177,
+              "price": 130
+            },
+            {
+              "id": 178,
+              "price": 200
+            },
+            {
+              "id": 179,
+              "price": 250
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "from": 280,
+          "options": [
+            {
+              "id": 180,
+              "price": 280
+            },
+            {
+              "id": 181,
+              "price": 340
+            },
+            {
+              "id": 182,
+              "price": 390
+            },
+            {
+              "id": 183,
+              "price": 450
+            },
+            {
+              "id": 184,
+              "price": 500
+            },
+            {
+              "id": 185,
+              "price": 550
+            }
+          ]
+        }
+      ]
+    },
+    "3": {
+      "categoryId": 7,
+      "howItWorks": [],
+      "products": [
+        {
+          "id": 40,
+          "from": 38,
+          "options": [
+            {
+              "id": 92,
+              "price": 38
+            },
+            {
+              "id": 93,
+              "price": 60
+            },
+            {
+              "id": 94,
+              "price": 85
+            },
+            {
+              "id": 95,
+              "price": 110
+            },
+            {
+              "id": 96,
+              "price": 130
+            }
+          ]
+        },
+        {
+          "id": 41,
+          "from": 75,
+          "options": [
+            {
+              "id": 97,
+              "price": 75
+            },
+            {
+              "id": 98,
+              "price": 125
+            },
+            {
+              "id": 99,
+              "price": 175
+            },
+            {
+              "id": 100,
+              "price": 225
+            },
+            {
+              "id": 101,
+              "price": 275
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "categoryId": 9,
+      "howItWorks": [
+        {
+          "id": "vacuum-the-dust",
+          "title": "Vacuum the dust",
+          "description": "We vacuum the sofa cushions, seams, and gaps to remove loose dust, hair, and crumbs.",
+          "image": "/images/service-api/steps/products-sofa-01-dry-vacuuming.webp"
+        },
+        {
+          "id": "shampoo-the-fabric",
+          "title": "Shampoo the fabric",
+          "description": "We gently brush the upholstery with a cleaning solution suited to the fabric to loosen built-up dirt.",
+          "image": "/images/service-api/steps/products-sofa-02-foam-shampoo.webp"
+        },
+        {
+          "id": "pull-out-dirt-and-water",
+          "title": "Pull out dirt and water",
+          "description": "We use an extraction machine to lift loosened dirt and remove excess moisture from the upholstery.",
+          "image": "/images/service-api/steps/products-sofa-03-dirt-and-water-extraction.webp"
+        },
+        {
+          "id": "let-it-dry-fully",
+          "title": "Let it dry fully",
+          "description": "We use an air mover to help the sofa dry. Let the fabric dry completely before sitting on it again.",
+          "image": "/images/service-api/steps/products-sofa-04-drying.webp"
+        }
+      ],
+      "products": [
+        {
+          "id": 20,
+          "from": 15,
+          "options": [
+            {
+              "id": 16,
+              "price": 15
+            },
+            {
+              "id": 17,
+              "price": 25
+            },
+            {
+              "id": 18,
+              "price": 35
+            },
+            {
+              "id": 19,
+              "price": 45
+            },
+            {
+              "id": 20,
+              "price": 55
+            }
+          ]
+        },
+        {
+          "id": 43,
+          "from": 15,
+          "options": [
+            {
+              "id": 102,
+              "price": 15
+            },
+            {
+              "id": 103,
+              "price": 20
+            },
+            {
+              "id": 104,
+              "price": 25
+            },
+            {
+              "id": 105,
+              "price": 30
+            },
+            {
+              "id": 106,
+              "price": 35
+            },
+            {
+              "id": 107,
+              "price": 40
+            },
+            {
+              "id": 108,
+              "price": 45
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "from": 25,
+          "options": [
+            {
+              "id": 109,
+              "price": 25
+            },
+            {
+              "id": 110,
+              "price": 35
+            },
+            {
+              "id": 111,
+              "price": 50
+            },
+            {
+              "id": 112,
+              "price": 75
+            }
+          ]
+        }
+      ]
+    },
+    "6": {
+      "categoryId": 17,
+      "howItWorks": [
+        {
+          "id": "unplug-and-turn-off-the-water",
+          "title": "Unplug and Turn Off the Water",
+          "description": "We unplug the washing machine and shut off its water supply before cleaning.",
+          "image": "/images/service-api/steps/products-washing-machine-01-unplug-and-turn-off-the-water.webp"
+        },
+        {
+          "id": "clean-the-detergent-drawer",
+          "title": "Clean the Detergent Drawer",
+          "description": "We remove and rinse the drawer to clear away built-up detergent and fabric softener.",
+          "image": "/images/service-api/steps/products-washing-machine-02-clean-the-detergent-drawer.webp"
+        },
+        {
+          "id": "clean-the-rubber-door-seal",
+          "title": "Wipe the Rubber Door Seal",
+          "description": "We wipe inside the folds of the door seal to remove trapped lint, dirt, and residue.",
+          "image": "/images/service-api/steps/products-washing-machine-03-clean-the-rubber-door-seal.webp"
+        },
+        {
+          "id": "deep-clean-the-drum",
+          "title": "Clean the Drum",
+          "description": "We clean the inside of the drum to remove detergent residue and other buildup.",
+          "image": "/images/service-api/steps/products-washing-machine-04-deep-clean-the-drum.webp"
+        },
+        {
+          "id": "clean-the-drain-pump-filter",
+          "title": "Clean the Drain Pump Filter",
+          "description": "We remove lint and small debris from the filter, rinse it, and fit it back into place.",
+          "image": "/images/service-api/steps/products-washing-machine-05-clean-the-drain-pump-filter.webp"
+        }
+      ],
+      "products": [
+        {
+          "id": 204,
+          "from": 25,
+          "options": [
+            {
+              "id": 162,
+              "price": 25
+            },
+            {
+              "id": 163,
+              "price": 35
+            }
+          ]
+        }
+      ]
+    },
+    "7": {
+      "categoryId": 16,
+      "howItWorks": [],
+      "products": [
+        {
+          "id": 201,
+          "from": 400,
+          "options": [
+            {
+              "id": 140,
+              "price": 400
+            },
+            {
+              "id": 141,
+              "price": 550
+            },
+            {
+              "id": 142,
+              "price": 700
+            },
+            {
+              "id": 143,
+              "price": 1000
+            }
+          ]
+        },
+        {
+          "id": 200,
+          "from": 200,
+          "options": [
+            {
+              "id": 148,
+              "price": 200
+            },
+            {
+              "id": 149,
+              "price": 300
+            },
+            {
+              "id": 150,
+              "price": 200
+            },
+            {
+              "id": 151,
+              "price": 300
+            }
+          ]
+        },
+        {
+          "id": 199,
+          "from": 60,
+          "options": [
+            {
+              "id": 152,
+              "price": 60
+            },
+            {
+              "id": 153,
+              "price": 135
+            },
+            {
+              "id": 154,
+              "price": 200
+            },
+            {
+              "id": 155,
+              "price": 240
+            },
+            {
+              "id": 156,
+              "price": 400
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from": 150,
+          "options": [
+            {
+              "id": 157,
+              "price": 150
+            },
+            {
+              "id": 158,
+              "price": 250
+            },
+            {
+              "id": 159,
+              "price": 350
+            },
+            {
+              "id": 160,
+              "price": 450
+            },
+            {
+              "id": 161,
+              "price": 550
+            }
+          ]
+        }
+      ]
+    },
+    "8": {
+      "categoryId": 15,
+      "howItWorks": [
+        {
+          "id": "safety-preparation",
+          "title": "Safety Preparation",
+          "description": "We switch off the power and protect the area around the AC before cleaning.",
+          "image": "/images/service-api/steps/products-ac-cleaning-01-safety-preparation.webp"
+        },
+        {
+          "id": "clean-the-indoor-unit-and-filters",
+          "title": "Clean the Indoor Unit and Filters",
+          "description": "We wash the filters and remove built-up dust and dirt from the indoor coil and fan.",
+          "image": "/images/service-api/steps/products-ac-cleaning-02-clean-the-indoor-unit-and-filters.webp"
+        },
+        {
+          "id": "clean-the-outdoor-unit",
+          "title": "Clean the Outdoor Unit",
+          "description": "We clear away loose debris and clean the outdoor coil so air can flow freely through the unit.",
+          "image": "/images/service-api/steps/products-ac-cleaning-03-clean-the-outdoor-unit.webp"
+        },
+        {
+          "id": "flush-the-drain-line",
+          "title": "Flush the Drain Line",
+          "description": "We flush the drain line to clear buildup and check that water drains properly.",
+          "image": "/images/service-api/steps/products-ac-cleaning-04-flush-the-drain-line.webp"
+        },
+        {
+          "id": "check-wiring-and-cooling",
+          "title": "Check Wiring and Cooling",
+          "description": "We visually check accessible wiring and connections, then prepare the unit for a cooling test.",
+          "image": "/images/service-api/steps/products-ac-cleaning-05-check-wiring-and-cooling.webp"
+        },
+        {
+          "id": "reinstall-wipe-down-and-test",
+          "title": "Reinstall, Wipe Down, and Test",
+          "description": "We reinstall the cleaned parts, wipe down the exterior, and turn the AC on to check airflow and cooling.",
+          "image": "/images/service-api/steps/products-ac-cleaning-06-reinstall-wipe-down-and-test.webp"
+        }
+      ],
+      "products": [
+        {
+          "id": 49,
+          "from": 10,
+          "options": [
+            {
+              "id": 132,
+              "price": 10
+            },
+            {
+              "id": 133,
+              "price": 15
+            },
+            {
+              "id": 134,
+              "price": 18
+            },
+            {
+              "id": 135,
+              "price": 25
+            }
+          ]
+        }
+      ]
+    },
+    "10": {
+      "categoryId": 21,
+      "howItWorks": [
+        {
+          "id": "remove-food",
+          "title": "Remove food with permission",
+          "description": "Ask for your permission, remove food and belongings, and set aside removable shelves and drawers. No food is discarded without your approval.",
+          "image": "/images/service-api/steps/products-refrigerator-01-remove-food.webp"
+        },
+        {
+          "id": "clean-interior",
+          "title": "Clean the refrigerator interior",
+          "description": "Clean the shelves, drawers, interior surfaces, door compartments and rubber seals with a mild, food-safe solution. Remove stains, spills and food residue.",
+          "image": "/images/service-api/steps/products-refrigerator-02-clean-interior.webp"
+        },
+        {
+          "id": "clean-exterior",
+          "title": "Clean the exterior and handles",
+          "description": "Wipe the outside surfaces, door and handles. Avoid abrasive tools and do not spray liquid directly onto electrical parts, vents or controls.",
+          "image": "/images/service-api/steps/products-refrigerator-03-clean-exterior.webp"
+        },
+        {
+          "id": "dry-and-reassemble",
+          "title": "Dry, reassemble and return food",
+          "description": "Dry all cleaned parts, reinstall shelves and drawers, and return food with your permission. Check the result with you and take before-and-after photos if required.",
+          "image": "/images/service-api/steps/products-refrigerator-04-dry-and-reassemble.webp"
+        }
+      ],
+      "products": [
+        {
+          "id": 211,
+          "from": 5,
+          "options": [
+            {
+              "id": 210,
+              "price": 5
+            },
+            {
+              "id": 211,
+              "price": 8
+            },
+            {
+              "id": 212,
+              "price": 10
+            },
+            {
+              "id": 213,
+              "price": 15
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

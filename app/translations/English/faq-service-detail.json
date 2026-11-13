@@ -459,5 +459,39 @@
         "answer": "Cleaning does not guarantee a fix for underlying faults. Contact support if you believe the agreed cleaning was inadequate."
       }
     ]
+  },
+  "10": {
+    "header": {
+      "subtitle": "FAQ",
+      "title": "Everything You Need to Know",
+      "description": "Quick answers to your most common questions–so you can book, manage, and enjoy our cleaning service with ease."
+    },
+    "items": [
+      {
+        "id": "FRIDGE-1",
+        "question": "What sizes of refrigerator can you clean?",
+        "answer": "Fridges from 50 L to 600 L. Choose the size when you book."
+      },
+      {
+        "id": "FRIDGE-2",
+        "question": "How long does it take?",
+        "answer": "About 15–60 minutes, depending on the size."
+      },
+      {
+        "id": "FRIDGE-3",
+        "question": "Will you throw away my food?",
+        "answer": "No. Food is only removed, returned or thrown away with your permission."
+      },
+      {
+        "id": "FRIDGE-4",
+        "question": "What cleaning products do you use?",
+        "answer": "A mild, food-safe cleaning solution."
+      },
+      {
+        "id": "FRIDGE-5",
+        "question": "When can I book?",
+        "answer": "Service hours are 9 AM to 5 PM. Book at least 2 hours ahead."
+      }
+    ]
   }
 }

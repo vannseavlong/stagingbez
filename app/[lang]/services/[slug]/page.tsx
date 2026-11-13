@@ -23,6 +23,9 @@ import { guidesForService } from "@/lib/related";
 import faqServiceEn from "@/app/translations/English/faq-service-detail.json";
 import faqServiceKm from "@/app/translations/Khmer/faq-service-detail.json";
 import faqServiceZh from "@/app/translations/Chinese/faq-service-detail.json";
+import { getServiceExtras } from "@/lib/service-extras";
+import { resolvePriceCards } from "@/lib/price-cards";
+import ServiceSteps from "@/app/components/service-detail/ServiceSteps";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -127,6 +130,15 @@ export default async function ServiceDetailPage({
     serviceDetailAboutMap[languageCode] || serviceDetailAboutEn;
   const aboutEntry = serviceDetailAbout?.[String(currentId)] ?? null;
 
+  // "Start from" cards: only products/options active in the app, with API prices
+  const { labels: extraLabels, extras } = getServiceExtras(languageCode, currentId);
+  const priceCards: any[] = resolvePriceCards(
+    currentId,
+    detail.serviceType?.items ?? [],
+    extras?.products ?? null,
+  );
+  const serviceName = detail.banner?.title ?? "";
+
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -139,7 +151,7 @@ export default async function ServiceDetailPage({
       : undefined,
     areaServed: { "@type": "Country", name: "Cambodia" },
     provider: { "@id": `${SITE_URL}/#business` },
-    offers: (detail.serviceType?.items ?? [])
+    offers: priceCards
       .map((it: any) => ({
         "@type": "Offer",
         name: [it.description, it.priceText].filter(Boolean).join(" – "),
@@ -260,17 +272,19 @@ export default async function ServiceDetailPage({
             </ContainWrapper>
           </div>
 
-          {/* Services carousel */}
+          {/* Services carousel ("Start from" prices, always above How it works) */}
           <ContainWrapper>
             <div className="pt-8">
               <ServiceCarouselWithHeader
                 subtitle={detail?.serviceType?.subtitle || "SERVICE PRICES"}
                 title={detail?.serviceType?.title || "Find Your Perfect Plan"}
               >
-                {/* Render service items from translations */}
-                {detail?.serviceType?.items?.map((it: any, idx: number) => {
+                {/* Cards from translations, filtered to active products (lib/price-cards.ts) */}
+                {priceCards.map((it: any, idx: number) => {
                   const rawPrice = String(it?.price ?? "");
+                  // Numeric prices show as "$n"; text like "Custom" shows as written (was "$0")
                   const cleanPrice = rawPrice.replace(/[^0-9.]/g, "");
+                  const displayPrice = cleanPrice ? `$${cleanPrice}` : rawPrice;
 
                   return (
                     <div
@@ -280,7 +294,7 @@ export default async function ServiceDetailPage({
                       <ServiceItem
                         title={it?.description || it?.key || "Service"}
                         imageSrc={it?.imageSrc}
-                        price={cleanPrice || "0"}
+                        price={displayPrice}
                         priceText={it?.priceText}
                         bookNow={detail?.serviceType?.bookNow}
                         href={getServiceBookingLink(currentId)}
@@ -291,6 +305,13 @@ export default async function ServiceDetailPage({
               </ServiceCarouselWithHeader>
             </div>
           </ContainWrapper>
+
+          {/* How it works (steps synced from the app), below the prices */}
+          {extras && extras.howItWorks.length > 0 && (
+            <ContainWrapper>
+              <ServiceSteps label={extraLabels.howItWorks} steps={extras.howItWorks} serviceName={serviceName} />
+            </ContainWrapper>
+          )}
 
           {/* How it works */}
           {/* <ContainWrapper>

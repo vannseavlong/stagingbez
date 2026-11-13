@@ -1,0 +1,545 @@
+{
+  "source": "https://api.beasy.info/api/customer (public, read 2026-11-13)",
+  "labels": {
+    "howItWorks": {
+      "subtitle": "服务流程",
+      "title": "服务当天的每一步"
+    }
+  },
+  "services": {
+    "2": {
+      "categoryId": 2,
+      "howItWorks": [],
+      "products": [
+        {
+          "id": 37,
+          "from": 35,
+          "options": [
+            {
+              "id": 83,
+              "price": 35
+            },
+            {
+              "id": 84,
+              "price": 75
+            },
+            {
+              "id": 85,
+              "price": 110
+            },
+            {
+              "id": 87,
+              "price": 225
+            },
+            {
+              "id": 86,
+              "price": 135
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "from": 120,
+          "options": [
+            {
+              "id": 174,
+              "price": 120
+            },
+            {
+              "id": 175,
+              "price": 190
+            },
+            {
+              "id": 176,
+              "price": 240
+            },
+            {
+              "id": 177,
+              "price": 130
+            },
+            {
+              "id": 178,
+              "price": 200
+            },
+            {
+              "id": 179,
+              "price": 250
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "from": 280,
+          "options": [
+            {
+              "id": 180,
+              "price": 280
+            },
+            {
+              "id": 181,
+              "price": 340
+            },
+            {
+              "id": 182,
+              "price": 390
+            },
+            {
+              "id": 183,
+              "price": 450
+            },
+            {
+              "id": 184,
+              "price": 500
+            },
+            {
+              "id": 185,
+              "price": 550
+            }
+          ]
+        }
+      ]
+    },
+    "3": {
+      "categoryId": 7,
+      "howItWorks": [],
+      "products": [
+        {
+          "id": 40,
+          "from": 38,
+          "options": [
+            {
+              "id": 92,
+              "price": 38
+            },
+            {
+              "id": 93,
+              "price": 60
+            },
+            {
+              "id": 94,
+              "price": 85
+            },
+            {
+              "id": 95,
+              "price": 110
+            },
+            {
+              "id": 96,
+              "price": 130
+            }
+          ]
+        },
+        {
+          "id": 41,
+          "from": 75,
+          "options": [
+            {
+              "id": 97,
+              "price": 75
+            },
+            {
+              "id": 98,
+              "price": 125
+            },
+            {
+              "id": 99,
+              "price": 175
+            },
+            {
+              "id": 100,
+              "price": 225
+            },
+            {
+              "id": 101,
+              "price": 275
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "categoryId": 9,
+      "howItWorks": [
+        {
+          "id": "vacuum-the-dust",
+          "title": "吸除灰尘",
+          "description": "我们用吸尘器清理沙发坐垫、接缝和缝隙，去除浮尘、毛发和碎屑。",
+          "image": "/images/service-api/steps/products-sofa-01-dry-vacuuming.webp"
+        },
+        {
+          "id": "shampoo-the-fabric",
+          "title": "清洗面料",
+          "description": "我们使用适合面料的清洁液轻刷沙发表面，使积存的污垢松脱。",
+          "image": "/images/service-api/steps/products-sofa-02-foam-shampoo.webp"
+        },
+        {
+          "id": "pull-out-dirt-and-water",
+          "title": "抽出污垢和水分",
+          "description": "我们使用抽洗机吸走松脱的污垢，并去除沙发面料中的多余水分。",
+          "image": "/images/service-api/steps/products-sofa-03-dirt-and-water-extraction.webp"
+        },
+        {
+          "id": "let-it-dry-fully",
+          "title": "彻底晾干",
+          "description": "我们使用吹风机辅助干燥。请等沙发面料完全干透后再坐。",
+          "image": "/images/service-api/steps/products-sofa-04-drying.webp"
+        }
+      ],
+      "products": [
+        {
+          "id": 20,
+          "from": 15,
+          "options": [
+            {
+              "id": 16,
+              "price": 15
+            },
+            {
+              "id": 17,
+              "price": 25
+            },
+            {
+              "id": 18,
+              "price": 35
+            },
+            {
+              "id": 19,
+              "price": 45
+            },
+            {
+              "id": 20,
+              "price": 55
+            }
+          ]
+        },
+        {
+          "id": 43,
+          "from": 15,
+          "options": [
+            {
+              "id": 102,
+              "price": 15
+            },
+            {
+              "id": 103,
+              "price": 20
+            },
+            {
+              "id": 104,
+              "price": 25
+            },
+            {
+              "id": 105,
+              "price": 30
+            },
+            {
+              "id": 106,
+              "price": 35
+            },
+            {
+              "id": 107,
+              "price": 40
+            },
+            {
+              "id": 108,
+              "price": 45
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "from": 25,
+          "options": [
+            {
+              "id": 109,
+              "price": 25
+            },
+            {
+              "id": 110,
+              "price": 35
+            },
+            {
+              "id": 111,
+              "price": 50
+            },
+            {
+              "id": 112,
+              "price": 75
+            }
+          ]
+        }
+      ]
+    },
+    "6": {
+      "categoryId": 17,
+      "howItWorks": [
+        {
+          "id": "unplug-and-turn-off-the-water",
+          "title": "拔掉插头并关闭进水阀",
+          "description": "清洁前，我们会拔掉洗衣机电源插头，并关闭进水阀。",
+          "image": "/images/service-api/steps/products-washing-machine-01-unplug-and-turn-off-the-water.webp"
+        },
+        {
+          "id": "clean-the-detergent-drawer",
+          "title": "清洗洗涤剂盒",
+          "description": "我们取出并冲洗洗涤剂盒，去除积存的洗涤剂和柔顺剂残留。",
+          "image": "/images/service-api/steps/products-washing-machine-02-clean-the-detergent-drawer.webp"
+        },
+        {
+          "id": "clean-the-rubber-door-seal",
+          "title": "擦拭门封胶圈",
+          "description": "我们擦拭门封胶圈的褶皱内侧，去除积在里面的绒毛、污垢和残留物。",
+          "image": "/images/service-api/steps/products-washing-machine-03-clean-the-rubber-door-seal.webp"
+        },
+        {
+          "id": "deep-clean-the-drum",
+          "title": "清洁洗衣桶",
+          "description": "我们清洁洗衣桶内壁，去除洗涤剂残留和其他积垢。",
+          "image": "/images/service-api/steps/products-washing-machine-04-deep-clean-the-drum.webp"
+        },
+        {
+          "id": "clean-the-drain-pump-filter",
+          "title": "清洁排水泵过滤器",
+          "description": "我们清除排水泵过滤器内的绒毛和细小杂物，冲洗干净后再装回原位。",
+          "image": "/images/service-api/steps/products-washing-machine-05-clean-the-drain-pump-filter.webp"
+        }
+      ],
+      "products": [
+        {
+          "id": 204,
+          "from": 25,
+          "options": [
+            {
+              "id": 162,
+              "price": 25
+            },
+            {
+              "id": 163,
+              "price": 35
+            }
+          ]
+        }
+      ]
+    },
+    "7": {
+      "categoryId": 16,
+      "howItWorks": [],
+      "products": [
+        {
+          "id": 201,
+          "from": 400,
+          "options": [
+            {
+              "id": 140,
+              "price": 400
+            },
+            {
+              "id": 141,
+              "price": 550
+            },
+            {
+              "id": 142,
+              "price": 700
+            },
+            {
+              "id": 143,
+              "price": 1000
+            }
+          ]
+        },
+        {
+          "id": 200,
+          "from": 200,
+          "options": [
+            {
+              "id": 148,
+              "price": 200
+            },
+            {
+              "id": 149,
+              "price": 300
+            },
+            {
+              "id": 150,
+              "price": 200
+            },
+            {
+              "id": 151,
+              "price": 300
+            }
+          ]
+        },
+        {
+          "id": 199,
+          "from": 60,
+          "options": [
+            {
+              "id": 152,
+              "price": 60
+            },
+            {
+              "id": 153,
+              "price": 135
+            },
+            {
+              "id": 154,
+              "price": 200
+            },
+            {
+              "id": 155,
+              "price": 240
+            },
+            {
+              "id": 156,
+              "price": 400
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from": 150,
+          "options": [
+            {
+              "id": 157,
+              "price": 150
+            },
+            {
+              "id": 158,
+              "price": 250
+            },
+            {
+              "id": 159,
+              "price": 350
+            },
+            {
+              "id": 160,
+              "price": 450
+            },
+            {
+              "id": 161,
+              "price": 550
+            }
+          ]
+        }
+      ]
+    },
+    "8": {
+      "categoryId": 15,
+      "howItWorks": [
+        {
+          "id": "safety-preparation",
+          "title": "清洗前的安全准备",
+          "description": "清洗前，我们会切断电源，并做好空调周围的防护。",
+          "image": "/images/service-api/steps/products-ac-cleaning-01-safety-preparation.webp"
+        },
+        {
+          "id": "clean-the-indoor-unit-and-filters",
+          "title": "清洗室内机和过滤网",
+          "description": "我们清洗过滤网，并去除室内机换热器和风扇上积存的灰尘与污垢。",
+          "image": "/images/service-api/steps/products-ac-cleaning-02-clean-the-indoor-unit-and-filters.webp"
+        },
+        {
+          "id": "clean-the-outdoor-unit",
+          "title": "清洗室外机",
+          "description": "我们清除杂物并清洗室外机换热器，使空气顺畅流通。",
+          "image": "/images/service-api/steps/products-ac-cleaning-03-clean-the-outdoor-unit.webp"
+        },
+        {
+          "id": "flush-the-drain-line",
+          "title": "冲洗排水管",
+          "description": "我们冲洗排水管以清除积垢，并检查排水是否顺畅。",
+          "image": "/images/service-api/steps/products-ac-cleaning-04-flush-the-drain-line.webp"
+        },
+        {
+          "id": "check-wiring-and-cooling",
+          "title": "检查接线和制冷",
+          "description": "我们目视检查可接触的电线和接线处，然后准备进行制冷测试。",
+          "image": "/images/service-api/steps/products-ac-cleaning-05-check-wiring-and-cooling.webp"
+        },
+        {
+          "id": "reinstall-wipe-down-and-test",
+          "title": "装回部件、擦拭并试机",
+          "description": "我们装回清洁过的部件，擦拭外壳，然后开机检查出风和制冷情况。",
+          "image": "/images/service-api/steps/products-ac-cleaning-06-reinstall-wipe-down-and-test.webp"
+        }
+      ],
+      "products": [
+        {
+          "id": 49,
+          "from": 10,
+          "options": [
+            {
+              "id": 132,
+              "price": 10
+            },
+            {
+              "id": 133,
+              "price": 15
+            },
+            {
+              "id": 134,
+              "price": 18
+            },
+            {
+              "id": 135,
+              "price": 25
+            }
+          ]
+        }
+      ]
+    },
+    "10": {
+      "categoryId": 21,
+      "howItWorks": [
+        {
+          "id": "remove-food",
+          "title": "经同意后移出食品",
+          "description": "先征得您的同意，移出食品和物品，并取出可拆卸的隔板及抽屉。未经您批准不会丢弃食品。",
+          "image": "/images/service-api/steps/products-refrigerator-01-remove-food.webp"
+        },
+        {
+          "id": "clean-interior",
+          "title": "清洁冰箱内部",
+          "description": "使用温和、适用于食品接触表面的清洁剂清洁隔板、抽屉、内部表面、门内置物格及门封条，去除污渍、溢出物和食物残渣。",
+          "image": "/images/service-api/steps/products-refrigerator-02-clean-interior.webp"
+        },
+        {
+          "id": "clean-exterior",
+          "title": "清洁外部及把手",
+          "description": "擦拭外部表面、冰箱门和把手。避免使用研磨工具，不要将液体直接喷在电气部件、通风口或控制装置上。",
+          "image": "/images/service-api/steps/products-refrigerator-03-clean-exterior.webp"
+        },
+        {
+          "id": "dry-and-reassemble",
+          "title": "擦干、装回部件并放回食品",
+          "description": "擦干所有清洁过的部件，装回隔板和抽屉，经您同意后放回食品。与您一起检查结果，并在需要时拍摄清洁前后的照片。",
+          "image": "/images/service-api/steps/products-refrigerator-04-dry-and-reassemble.webp"
+        }
+      ],
+      "products": [
+        {
+          "id": 211,
+          "from": 5,
+          "options": [
+            {
+              "id": 210,
+              "price": 5
+            },
+            {
+              "id": 211,
+              "price": 8
+            },
+            {
+              "id": 212,
+              "price": 10
+            },
+            {
+              "id": 213,
+              "price": 15
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

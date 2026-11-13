@@ -331,5 +331,42 @@
         "description": "We use safe methods to protect your AC and home."
       }
     ]
+  },
+  "10": {
+    "id": 10,
+    "header": {
+      "subtitle": "WHY CHOOSE US",
+      "title": "Why You’ll Love Our Refrigerator Cleaning",
+      "description": "A cleaner, fresher fridge in under an hour, with your food handled the way you want.",
+      "Imagebg": "/images/serviceDetail/Fridge/Fridge-Para.webp"
+    },
+    "item-icons": [
+      "/images/about/Deep_Clean_hygiene.webp",
+      "/images/about/Professional_Cleaner.webp",
+      "/images/about/Improve_Performance.webp",
+      "/images/about/Sefty.webp"
+    ],
+    "items": [
+      {
+        "key": "foodSafe",
+        "title": "Food-Safe Cleaning",
+        "description": "A mild solution made for surfaces that touch food."
+      },
+      {
+        "key": "permission",
+        "title": "Your Food, Your Call",
+        "description": "Nothing is moved or thrown away without your permission."
+      },
+      {
+        "key": "quick",
+        "title": "Quick Visit",
+        "description": "Most fridges take 15–60 minutes, depending on size."
+      },
+      {
+        "key": "careful",
+        "title": "Careful With Electrics",
+        "description": "No spraying onto controls, vents or electrical parts."
+      }
+    ]
   }
 }

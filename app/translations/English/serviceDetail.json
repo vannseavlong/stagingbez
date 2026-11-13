@@ -209,14 +209,14 @@
           "key": "Villa",
           "description": "Villa",
           "priceText": "Start From:",
-          "price": "$320",
+          "price": "$280",
           "imageSrc": "/images/serviceDetail/General/villa.webp"
         },
         {
           "key": "Flat",
           "description": "Flat & Shop House",
           "priceText": "Start From:",
-          "price": "$115",
+          "price": "$120",
           "imageSrc": "/images/serviceDetail/General/flat.webp"
         },
         {
@@ -260,22 +260,29 @@
     ],
     "serviceType": {
       "subtitle": "SERVICE PRICES",
-      "title": "Custom quotation",
-      "bookNow": "Get Quote",
+      "title": "Find Your Perfect Plan",
+      "bookNow": "Book Now",
       "items": [
         {
-          "key": "OneTime",
-          "description": "One-time office cleaning",
-          "priceText": "From:",
-          "price": "Custom",
+          "key": "General",
+          "description": "General Cleaning",
+          "priceText": "Start From:",
+          "price": "$38",
           "imageSrc": "/images/serviceDetail/Office/general.webp"
+        },
+        {
+          "key": "Deep",
+          "description": "Deep Cleaning",
+          "priceText": "Start From:",
+          "price": "$75",
+          "imageSrc": "/images/serviceDetail/Office/deep.webp"
         },
         {
           "key": "Recurring",
           "description": "Recurring / Monthly agreement",
           "priceText": "From:",
           "price": "Custom",
-          "imageSrc": "/images/serviceDetail/Office/deep.webp"
+          "imageSrc": "/images/serviceDetail/Office/general.webp"
         }
       ]
     }
@@ -673,8 +680,66 @@
           "key": "AC",
           "description": "Aircon Cleaning",
           "priceText": "Start From:",
-          "price": "$15",
+          "price": "$10",
           "imageSrc": "/images/serviceDetail/AC/AC.webp"
+        }
+      ]
+    }
+  },
+  "10": {
+    "id": 10,
+    "categoryId": 21,
+    "banner": {
+      "title": "Refrigerator Cleaning Service",
+      "description": "Cleaning for accessible refrigerator interiors and exterior surfaces, with a mild, food-safe solution. Book in the bEasy app from $5.",
+      "landscape": "/images/serviceDetail/Fridge/Fridge-Hero.webp",
+      "portrait": "/images/serviceDetail/Fridge/Fridge-Hero-Mobile.webp",
+      "downloadButton": true
+    },
+    "taskInfo": {
+      "imageSrc": "/images/serviceDetail/Fridge/Fridge-Task.webp",
+      "title": "What’s Included in Your Cleaning Tasks?",
+      "description": "Cleaning for accessible refrigerator interiors and exterior surfaces.",
+      "subtitle": "Information of procedure"
+    },
+    "taskList": [
+      {
+        "title": "Inside the Fridge",
+        "items": [
+          "Shelves and drawers",
+          "Interior surfaces and door compartments",
+          "Rubber door seals",
+          "Stains, spills and food residue"
+        ]
+      },
+      {
+        "title": "Outside the Fridge",
+        "items": [
+          "Outside surfaces and door",
+          "Handles"
+        ]
+      },
+      {
+        "title": "How We Take Care",
+        "items": [
+          "Food is removed and returned only with your permission",
+          "No food is thrown away without your approval",
+          "Mild, food-safe cleaning solution",
+          "No liquid sprayed onto electrical parts, vents or controls"
+        ]
+      }
+    ],
+    "serviceType": {
+      "subtitle": "SERVICE PRICES",
+      "title": "Find Your Perfect Plan",
+      "bookNow": "Book Now",
+      "items": [
+        {
+          "key": "Fridge",
+          "description": "Refrigerator Cleaning",
+          "priceText": "Start From:",
+          "price": "$5",
+          "imageSrc": "/images/serviceDetail/Fridge/Fridge.webp"
         }
       ]
     }

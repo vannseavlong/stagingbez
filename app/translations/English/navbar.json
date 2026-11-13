@@ -53,6 +53,10 @@
       {
         "id": 8,
         "name": "AC Cleaning"
+      },
+      {
+        "id": 10,
+        "name": "Refrigerator Cleaning"
       }
     ],
     "media": "Media"
