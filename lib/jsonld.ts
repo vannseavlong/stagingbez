@@ -36,7 +36,7 @@ export const localBusinessJsonLd = {
   description:
     "Book home, office, deep, AC, sofa and post-renovation cleaning in Phnom Penh and across Cambodia with the bEasy app.",
   url: SITE_URL,
-  telephone: "+85510957098",
+  telephone: "+85523922220",
   email: "support@beasy.info",
   address: {
     "@type": "PostalAddress",
