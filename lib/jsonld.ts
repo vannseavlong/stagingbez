@@ -44,7 +44,7 @@ export const localBusinessJsonLd = {
     addressLocality: "Khan Toul Kork, Phnom Penh",
     addressCountry: "KH",
   },
-  openingHours: "Mo-Su 08:00-20:00",
+  openingHours: "Mo-Su 08:00-18:00",
   image: [
     `${SITE_URL}/images/bEasy_logo.webp`,
     `${SITE_URL}/images/services/general.webp`,

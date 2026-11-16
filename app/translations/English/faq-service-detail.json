@@ -44,17 +44,17 @@
       {
         "id": "FAQ-154",
         "question": "How late can I book Instant Cleaning for the same day?",
-        "answer": "The cleaning must start at least 2 hours after you book and usually finishes by 7 PM, so late-afternoon or evening bookings for the same day are usually not available."
+        "answer": "The cleaning must start at least 2 hours after you book and usually finishes by 6 PM, so late-afternoon or evening bookings for the same day are usually not available."
       },
       {
         "id": "FAQ-158",
         "question": "Can I buy one more hour while cleaning?",
-        "answer": "If you booked one hour, you can request one extra paid hour, as long as the cleaner is available and the extra hour can finish by 7 PM. The price is shown in the app."
+        "answer": "If you booked one hour, you can request one extra paid hour, as long as the cleaner is available and the extra hour can finish by 6 PM. The price is shown in the app."
       },
       {
         "id": "FAQ-030",
         "question": "What if my cleaner starts late?",
-        "answer": "If the delay is caused by bEasy, you still get the full cleaning time you paid for, even if it runs past 7 PM."
+        "answer": "If the delay is caused by bEasy, you still get the full cleaning time you paid for, even if it runs past 6 PM."
       }
     ]
   },
@@ -83,7 +83,7 @@
       {
         "id": "4",
         "question": "What are the time frames to book with bEasy?",
-        "answer": "bEasy is available for booking from 10:00 to 18:00"
+        "answer": "bEasy is available for booking from 8:00 to 18:00"
       }
     ]
   },
