@@ -42,6 +42,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Only en/km/zh exist: any other first segment (e.g. /sitemaps.xml) is a real 404, not the homepage
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return [{ lang: "en" }, { lang: "km" }, { lang: "zh" }];
 }

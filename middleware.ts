@@ -4,8 +4,20 @@ import type { NextRequest } from "next/server";
 const locales = ["en", "km", "zh"];
 const defaultLocale = "km";
 
+// Discontinued Pest Control pages: 410 tells Google they are gone for good,
+// so they drop out of results (a redirect to the homepage counts as a soft-404)
+const GONE = /^\/(en|km|zh)\/(services\/pest-control|service-detail\/5)\/?$/;
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const gone = pathname.match(GONE);
+  if (gone) {
+    return new NextResponse(
+      `<!doctype html><meta charset="utf-8"><title>410 Gone</title><p>This service is no longer offered. <a href="/${gone[1]}">bEasy home</a></p>`,
+      { status: 410, headers: { "content-type": "text/html; charset=utf-8" } },
+    );
+  }
 
   const pathnameHasLocale = locales.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,

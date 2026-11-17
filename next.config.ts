@@ -35,18 +35,15 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: `/:lang(en|km|zh)/service-detail/5`,
-        destination: `/:lang`,
-        permanent: true,
-      },
-      {
         source: `/:lang(en|km|zh)/services/general-cleaning`,
         destination: `/:lang/services/${SERVICE_SLUGS[9]}`,
         permanent: true,
       },
+      // Pest Control (5) is discontinued: its URLs return 410 Gone in middleware.ts
+      // Old privacy URL from the previous site
       {
-        source: `/:lang(en|km|zh)/services/pest-control`,
-        destination: `/:lang`,
+        source: `/en-privacy-and-policy`,
+        destination: `/en/privacy-policy`,
         permanent: true,
       },
     ];
