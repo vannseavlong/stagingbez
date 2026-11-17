@@ -4,7 +4,7 @@
     "categoryId": 1,
     "banner": {
       "title": "Instant Cleaning Service",
-      "description": "Flexible hourly cleaning—book by the hour and choose what needs cleaning. Additional cleaning time is subject to service rules, availability and the current booking. Compare with Deep Cleaning for a more thorough clean.",
+      "description": "Instant Cleaning in Phnom Penh costs $15 for 1 hour or $30 for 2 hours. Choose the tasks to prioritize, then check your address and available times in the bEasy app. Same-day bookings need at least 2 hours’ notice and an open slot. For a thorough room-by-room clean, choose Deep Cleaning.",
       "landscape": "/images/serviceDetail/Instant/Instant-Hero.webp",
       "portrait": "/images/serviceDetail/Instant/Instant-Hero-Mobile1.webp",
       "downloadButton": true
@@ -12,7 +12,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Instant/Instant-Task.webp",
       "title": "What Cleaning Tasks Are Included?",
-      "description": "You decide the priorities, and we'll get as much cleaning done as possible within your booked time. The actual amount of work completed depends on the condition of the area, the tasks you request, and availability. For deep, room-by-room cleaning, consider Deep Cleaning.",
+      "description": "You decide the priorities, and the cleaner gets as much done as possible within your booked time. The amount depends on the size and condition of the area and the tasks you request. bEasy supplies basic cleaning supplies; a vacuum is not included. For heavy stains or move-in/move-out cleaning, choose Deep Cleaning.",
       "subtitle": "Within your booked time, choose which tasks you'd like the cleaner to prioritize:"
     },
     "taskList": [
@@ -34,7 +34,7 @@
     ],
     "serviceType": {
       "subtitle": "SERVICE PRICES",
-      "title": "Simple, Flexible Hourly Cleaning (subject to availability)",
+      "title": "Simple Hourly Pricing: $15 for 1 Hour, $30 for 2 Hours (subject to availability)",
       "bookNow": "Book Now",
       "items": [
         {
@@ -146,7 +146,7 @@
     "categoryId": 2,
     "banner": {
       "title": "Deep Cleaning Service",
-      "description": "Get a fresh start with bEasy’s deep cleaning — we tackle hidden dirt and grime to restore your space to its best.",
+      "description": "Deep Cleaning in Phnom Penh has starting prices of $35 for a condo, $120 for a flat or shophouse and $280 for a villa. The final price depends on the property type and cleaning scope. Book in the bEasy app.",
       "landscape": "/images/serviceDetail/Deep/DeepCLN-Hero.webp",
       "portrait": "/images/serviceDetail/Deep/DeepCLN-Hero-Mobile.webp",
       "downloadButton": true
@@ -154,7 +154,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Deep/DeepCLN-Task.webp",
       "title": "What’s Included in Your Deep Cleaning?",
-      "description": "Thorough deep cleaning for bedrooms, bathrooms, kitchen, common areas, detailed grime/dust removal and applicable glass cleaning. Add-ons available where applicable.",
+      "description": "Deep Cleaning covers bedrooms, bathrooms, kitchen and common areas, with detailed grime and dust removal, plus interior glass that can be reached safely. Cabinets and drawers are cleaned inside if you empty them first. Add-ons are available where applicable.",
       "subtitle": "Information of procedure"
     },
     "taskList": [
@@ -202,21 +202,21 @@
     ],
     "serviceType": {
       "subtitle": "SERVICE PRICES",
-      "title": "Find Your Perfect Plan",
+      "title": "Starting Prices by Property Type",
       "bookNow": "Book Now",
       "items": [
         {
           "key": "Villa",
           "description": "Villa",
           "priceText": "Start From:",
-          "price": "$320",
+          "price": "$280",
           "imageSrc": "/images/serviceDetail/General/villa.webp"
         },
         {
           "key": "Flat",
           "description": "Flat & Shop House",
           "priceText": "Start From:",
-          "price": "$115",
+          "price": "$120",
           "imageSrc": "/images/serviceDetail/General/flat.webp"
         },
         {
@@ -234,7 +234,7 @@
     "categoryId": 7,
     "banner": {
       "title": "Professional Office Cleaning in Phnom Penh",
-      "description": "Keep your workplace spotless with bEasy's office cleaning — clean workstations, meeting rooms, pantry, toilets, common areas, floors, bins, accessible glass and high-touch surfaces.",
+      "description": "Office cleaning in Phnom Penh starts from $38 for general cleaning or $75 for deep cleaning (offices up to 100 m²); the price rises with office size. Book one-time office cleaning in the bEasy app. For recurring agreements or a custom scope, message bEasy on Telegram. Covers workstations, meeting rooms, pantry, toilets and common areas.",
       "landscape": "/images/serviceDetail/Office/Office_16_9.webp",
       "portrait": "/images/serviceDetail/Office/Office_2_3.webp",
       "downloadButton": true
@@ -242,7 +242,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Office/Office_3_2.webp",
       "title": "What’s Included in Your Office Cleaning?",
-      "description": "Professional office cleaning tailored to your space with attention to hygiene and high-touch areas.",
+      "description": "Cleaning is tailored to your space, with attention to hygiene and high-touch areas. Office Cleaning is offered in daytime hours only, and bEasy provides standard cleaning supplies. Inside cabinets and interior windows are not included.",
       "subtitle": "Information of procedure"
     },
     "taskList": [
@@ -260,19 +260,21 @@
     ],
     "serviceType": {
       "subtitle": "SERVICE PRICES",
-      "title": "Custom quotation",
-      "bookNow": "Get Quote",
+      "title": "Office Cleaning Starting Prices",
+      "bookNow": "Book Now",
       "items": [
         {
-          "key": "OneTime",
-          "description": "One-time office cleaning",
-          "priceText": "Price on request",
+          "key": "General",
+          "description": "General office cleaning",
+          "priceText": "Start From:",
+          "price": "$38",
           "imageSrc": "/images/serviceDetail/Office/general.webp"
         },
         {
-          "key": "Recurring",
-          "description": "Recurring / Monthly agreement",
-          "priceText": "Price on request",
+          "key": "Deep",
+          "description": "Deep office cleaning",
+          "priceText": "Start From:",
+          "price": "$75",
           "imageSrc": "/images/serviceDetail/Office/deep.webp"
         }
       ]
@@ -671,7 +673,7 @@
           "key": "AC",
           "description": "Aircon Cleaning",
           "priceText": "Start From:",
-          "price": "$15",
+          "price": "$10",
           "imageSrc": "/images/serviceDetail/AC/AC.webp"
         }
       ]

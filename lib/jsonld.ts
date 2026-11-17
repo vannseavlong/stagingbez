@@ -34,7 +34,7 @@ export const localBusinessJsonLd = {
   "@id": `${SITE_URL}/#business`,
   name: "bEasy Cambodia",
   description:
-    "Book home, office, deep, AC, sofa and post-renovation cleaning in Phnom Penh and across Cambodia with the bEasy app.",
+    "Book home, office, deep, AC, sofa and post-renovation cleaning in Phnom Penh with the bEasy app.",
   url: SITE_URL,
   telephone: "+85523922220",
   email: "support@beasy.info",
