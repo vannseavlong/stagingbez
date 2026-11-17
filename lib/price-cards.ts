@@ -42,3 +42,27 @@ export function resolvePriceCards<T extends PriceCard>(
     return price === null ? [] : [{ ...card, price: `$${price}` }];
   });
 }
+
+/** Numeric value of a card price ("$38" -> 38); null when there is no number (e.g. "Custom"). */
+export function cardPriceValue(price: unknown): number | null {
+  const clean = String(price ?? "").replace(/[^0-9.]/g, "");
+  const value = Number.parseFloat(clean);
+  return Number.isFinite(value) ? value : null;
+}
+
+/**
+ * Cards in ascending order of their "Start from" price.
+ * Cards without a numeric price go last; equal prices keep their written order.
+ */
+export function sortPriceCardsAscending<T extends PriceCard>(cards: T[]): T[] {
+  return cards
+    .map((card, index) => ({ card, index, value: cardPriceValue(card.price) }))
+    .sort((a, b) => {
+      if (a.value === null || b.value === null) {
+        if (a.value === b.value) return a.index - b.index;
+        return a.value === null ? 1 : -1;
+      }
+      return a.value - b.value || a.index - b.index;
+    })
+    .map(({ card }) => card);
+}

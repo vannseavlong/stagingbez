@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { resolvePriceCards } from "../lib/price-cards.ts";
+import { resolvePriceCards, sortPriceCardsAscending } from "../lib/price-cards.ts";
 
 const deepCards = [
   { key: "Villa", price: "$320" },
@@ -40,4 +40,15 @@ test("unmapped cards and services without API data stay as written", () => {
   const instant = [{ key: "Instant1", price: "$15" }];
   assert.deepEqual(resolvePriceCards(9, instant, []), instant);
   assert.deepEqual(resolvePriceCards(2, deepCards, null), deepCards);
+});
+
+test("sorts cards by start price, ascending, text prices last", () => {
+  const out = sortPriceCardsAscending([
+    { key: "Villa", price: "$280" },
+    { key: "Custom", price: "Custom" },
+    { key: "Condo", price: "$35" },
+    { key: "Flat", price: "$120" },
+    { key: "SameAsCondo", price: "$35" },
+  ]);
+  assert.deepEqual(out.map((c) => c.key), ["Condo", "SameAsCondo", "Flat", "Villa", "Custom"]);
 });

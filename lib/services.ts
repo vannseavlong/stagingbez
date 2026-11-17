@@ -26,6 +26,7 @@ const DEFAULT_BOOKING_LINK = "https://beasy.onelink.me/n7UZ/6tsirqzp";
 const SERVICE_BOOKING_LINKS: Record<number, string> = {
   1: "https://beasy.onelink.me/n7UZ/uf1duqd3",
   2: "https://beasy.onelink.me/n7UZ/j2woz63h",
+  3: "https://beasy.onelink.me/n7UZ/9bc1c99o",
   4: "https://beasy.onelink.me/n7UZ/rr4cxrbr",
   6: "https://beasy.onelink.me/n7UZ/dxq7gxpk",
   7: "https://beasy.onelink.me/n7UZ/jmh0c54e",

@@ -24,7 +24,7 @@ import faqServiceEn from "@/app/translations/English/faq-service-detail.json";
 import faqServiceKm from "@/app/translations/Khmer/faq-service-detail.json";
 import faqServiceZh from "@/app/translations/Chinese/faq-service-detail.json";
 import { getServiceExtras } from "@/lib/service-extras";
-import { resolvePriceCards } from "@/lib/price-cards";
+import { resolvePriceCards, sortPriceCardsAscending } from "@/lib/price-cards";
 import ServiceSteps from "@/app/components/service-detail/ServiceSteps";
 
 type Params = Promise<{ lang: string; slug: string }>;
@@ -119,9 +119,7 @@ export default async function ServiceDetailPage({
     notFound();
   }
   const currentId = id;
-  const bookingHref = slug === "office-cleaning"
-    ? `/${languageCode}/install`
-    : getServiceBookingLink(currentId);
+  const bookingHref = getServiceBookingLink(currentId);
 
   // Load the service-detail-specific 'about' translations for the route
   const serviceDetailAboutMap: Record<string, any> = {
@@ -137,10 +135,9 @@ export default async function ServiceDetailPage({
 
   // "Start from" cards: only products/options active in the app, with API prices
   const { labels: extraLabels, extras } = getServiceExtras(languageCode, currentId);
-  const priceCards: any[] = resolvePriceCards(
-    currentId,
-    detail.serviceType?.items ?? [],
-    extras?.products ?? null,
+  // Active cards with API prices, cheapest first
+  const priceCards: any[] = sortPriceCardsAscending(
+    resolvePriceCards(currentId, detail.serviceType?.items ?? [], extras?.products ?? null),
   );
   const serviceName = detail.banner?.title ?? "";
 
