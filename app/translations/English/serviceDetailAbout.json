@@ -184,43 +184,6 @@
       }
     ]
   },
-  "5": {
-    "id": 1,
-    "header": {
-      "subtitle": "WHY CHOOSE US",
-      "title": "Why You’ll Love Our AC Cleaning",
-      "description": "We treat every space with expert care - for results that keep pests away, protect your home, and last longer.",
-      "Imagebg": "/images/serviceDetail/Pest/Pest-bg.webp"
-    },
-    "item-icons": [
-      "/images/about/Effective_Long_Lasting.webp",
-      "/images/about/Professional_Cleaner.webp",
-      "/images/about/Sefty.webp",
-      "/images/about/Quick_Booking.webp"
-    ],
-    "items": [
-      {
-        "key": "effective&lasting",
-        "title": "Effective & Long-Lasting",
-        "description": "We eliminate pests and prevent them from returning."
-      },
-      {
-        "key": "professional",
-        "title": "Trained Professionals",
-        "description": "Experts handle treatments safely and efficiently."
-      },
-      {
-        "key": "family&petsafe",
-        "title": "Safe for Family & Pets",
-        "description": "Eco-friendly solutions protect your home without harm."
-      },
-      {
-        "key": "quick",
-        "title": "Quick & Convenient",
-        "description": "Easy booking, fast service and ready-to-use result."
-      }
-    ]
-  },
   "6": {
     "id": 1,
     "header": {
