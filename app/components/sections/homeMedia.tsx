@@ -63,6 +63,7 @@ export default function HomeMedia() {
           >
             <MediaCard
               image={item.image || ""}
+              imageSizes="(min-width: 1024px) 384px, (min-width: 768px) 300px, (min-width: 640px) 55vw, 75vw"
               date={item.date || ""}
               title={item.title || ""}
               body={item.body || ""}

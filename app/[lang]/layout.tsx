@@ -60,6 +60,12 @@ export default async function LangLayout({
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
+        {lang === "km" && (
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;500;700&display=swap"
+          />
+        )}
         {/* In-app embed mode (?embed=true); see the component for details */}
         <EmbedFlagScript />
         <script

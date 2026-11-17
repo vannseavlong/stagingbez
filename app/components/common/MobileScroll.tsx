@@ -70,7 +70,6 @@ export function MobileScroll({ items }: MobileScrollProps) {
                 key={index}
                 item={item}
                 isActive={index === activeIndex}
-                isPriority={index === 0}
               />
             ))}
           </div>
@@ -126,11 +125,9 @@ function TextItem({
 function ImageItem({
   item,
   isActive,
-  isPriority,
 }: {
   item: ScrollItem;
   isActive: boolean;
-  isPriority: boolean;
 }) {
   return (
     <motion.div
@@ -144,7 +141,8 @@ function ImageItem({
           alt={item.title}
           fill
           className="object-contain"
-          priority={isPriority}
+          sizes="(min-width: 640px) 576px, 100vw"
+          loading="lazy"
         />
       </div>
     </motion.div>

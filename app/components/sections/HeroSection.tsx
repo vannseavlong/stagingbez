@@ -1,6 +1,7 @@
 // components/HeroSection.tsx
 "use client";
 
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay, Pagination } from "swiper/modules";
@@ -20,19 +21,9 @@ export default function HeroSection() {
   const { getSection, currentLanguage } = useTranslate();
   const sectionAData = getSection("sectionA") as { slides?: Slide[] } | null;
 
-  // Use explicit slides array from JSON to ensure correct banner ordering
-  const slides: Slide[] = [];
-  if (sectionAData?.slides && Array.isArray(sectionAData.slides)) {
-    for (const item of sectionAData.slides) {
-      if (item && (item.image_landscape || item.image_vertical || item.title)) {
-        slides.push(item);
-      }
-    }
-  }
-
-  // Tailwind Classes for the Hero Banner
-  // Desktop/Default: aspect-[16/9], Mobile (<769px): max-md:aspect-[10/16]
-  const bannerWrapperClasses = "relative w-full overflow-hidden";
+  const slides = (sectionAData?.slides ?? []).filter(
+    (slide) => slide.image_landscape || slide.image_vertical,
+  );
 
   return (
     <section className="w-full overflow-hidden bg-white">
@@ -44,18 +35,37 @@ export default function HeroSection() {
         autoplay={{ delay: 7000, disableOnInteraction: false }}
         loop={slides.length > 1}
         initialSlide={0}
-        // Use a utility class for base Swiper styling, or just the default Swiper class
         className="w-full"
       >
         {slides.map((slide, idx) => {
+          const desktopSrc = slide.image_landscape || slide.image_vertical;
+          if (!desktopSrc) return null;
+
+          const alt = slide.alt || slide.title || "Banner";
+          const { props: desktop } = getImageProps({
+            src: desktopSrc,
+            alt,
+            width: 2400,
+            height: 1200,
+            sizes: "100vw",
+            loading: idx === 0 ? "eager" : "lazy",
+            fetchPriority: idx === 0 ? "high" : "low",
+          });
+          const { props: mobile } = getImageProps({
+            src: slide.image_vertical || desktopSrc,
+            alt,
+            width: 1600,
+            height: 2400,
+            sizes: "100vw",
+          });
+
           const picture = (
-            <picture>
-              <source media="(max-width: 768px)" srcSet={slide.image_vertical} />
-              <source media="(min-width: 769px)" srcSet={slide.image_landscape} />
+            <picture className="block aspect-[2/3] min-[769px]:aspect-[2/1]">
+              <source media="(max-width: 768px)" srcSet={mobile.srcSet} sizes={mobile.sizes} />
               <img
-                src={slide.image_landscape}
-                alt={slide.alt || slide.title || "Banner"}
-                className="w-full h-auto select-none object-cover"
+                {...desktop}
+                alt={alt}
+                className="w-full h-full select-none object-cover"
                 draggable={false}
               />
             </picture>
@@ -63,7 +73,7 @@ export default function HeroSection() {
 
           return (
             <SwiperSlide key={idx} className="w-full">
-              <div className={bannerWrapperClasses}>
+              <div className="relative w-full overflow-hidden">
                 {slide.booking ? (
                   <Link
                     href={serviceHref(currentLanguage, slide.booking.serviceId)}
