@@ -97,7 +97,7 @@
       {
         "id": "cost",
         "question": "How much does Deep Cleaning cost in Phnom Penh?",
-        "answer": "Deep Cleaning starts at $35 for a condo, $120 for a flat or shophouse and $280 for a villa. These are starting prices: the final price depends on the property type and the cleaning scope. If your home is larger or dirtier than described, we explain any price change and ask for your approval before extra work."
+        "answer": "Deep Cleaning starts at $35 for a condo, $120 for a flat, $130 for a shophouse, and $280 for a villa. These are starting prices: the final price depends on the property type and the cleaning scope. If your home is larger or dirtier than described, we explain any price change and ask for your approval before extra work."
       },
       {
         "id": "how-to-book",
@@ -156,12 +156,12 @@
       {
         "id": "price",
         "question": "How much does office cleaning cost in Phnom Penh?",
-        "answer": "General office cleaning starts from $38 and deep office cleaning from $75, both for offices up to 100 m². The price rises with office size, for example $60 (general) or $125 (deep) for 101–150 m². Select Book Now to book in the bEasy app."
+        "answer": "General office cleaning starts from $38 and deep office cleaning from $75, both for offices up to 100 m². The price rises with office size, for example $60 (general) or $125 (deep) for 101–150 m². Open the bEasy app and select Office Cleaning to see the price for your office."
       },
       {
         "id": "how-to-book",
         "question": "How do I book office cleaning or arrange regular cleaning?",
-        "answer": "Select Book Now to book one-time office cleaning in the bEasy app; the price depends on your office size and whether you choose general or deep cleaning. For a regular (recurring) agreement or a custom scope, message bEasy on Telegram (t.me/bEasy_Cs) and describe your office and the areas to clean."
+        "answer": "For a one-time booking, open bEasy and select Office Cleaning. If you need to install it, select Get the bEasy app on this page. The price depends on your office size and whether you choose general or deep cleaning. For a regular (recurring) agreement or a custom scope, message bEasy on Telegram (t.me/bEasy_Cs) and describe your office and the areas to clean."
       },
       {
         "id": "FAQ-063",

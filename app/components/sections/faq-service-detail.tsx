@@ -3,6 +3,30 @@
 import React, { useState } from "react";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { trackFAQInteraction } from "@/lib/analytics";
+import { TELEGRAM_SUPPORT_URL } from "@/lib/constants";
+
+const telegramLabel = TELEGRAM_SUPPORT_URL.replace("https://", "");
+
+function withSupportLink(answer: string, isOpen: boolean) {
+  const start = answer.indexOf(telegramLabel);
+  if (start === -1) return answer;
+
+  return (
+    <>
+      {answer.slice(0, start)}
+      <a
+        href={TELEGRAM_SUPPORT_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={isOpen ? undefined : -1}
+        className="underline"
+      >
+        {telegramLabel}
+      </a>
+      {answer.slice(start + telegramLabel.length)}
+    </>
+  );
+}
 
 type FAQItem = {
   id?: string;
@@ -127,6 +151,7 @@ const FAQServiceDetail: React.FC<FAQServiceDetailProps> = ({ serviceKey }) => {
                   </button>
 
                   <div
+                    aria-hidden={!isOpen}
                     className={`overflow-hidden transition-all duration-300 ease-in-out ${
                       isOpen
                         ? "max-h-500 opacity-100 py-4"
@@ -134,7 +159,7 @@ const FAQServiceDetail: React.FC<FAQServiceDetailProps> = ({ serviceKey }) => {
                     }`}
                   >
                     <div className="text-[14px] md:text-[16px] font-medium text-gray-700 leading-[150%] font-sans">
-                      <p>{faq?.answer || ""}</p>
+                      <p>{withSupportLink(faq?.answer || "", isOpen)}</p>
                     </div>
                   </div>
                 </div>

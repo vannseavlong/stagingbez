@@ -19,7 +19,7 @@ export const SERVICE_SLUGS: Record<number, string> = {
   9: "instant-cleaning",
 };
 
-// App deep links for bookings. Office (3) has no dedicated link and uses the default.
+// App deep links for services with a dedicated booking destination.
 const DEFAULT_BOOKING_LINK = "https://beasy.onelink.me/n7UZ/6tsirqzp";
 
 const SERVICE_BOOKING_LINKS: Record<number, string> = {

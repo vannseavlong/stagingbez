@@ -146,7 +146,7 @@
     "categoryId": 2,
     "banner": {
       "title": "深度清洁服务",
-      "description": "金边深度清洁起价：公寓／住宅单位 $35，联栋屋／店屋 $120，别墅 $280。最终价格取决于房屋类型和清洁范围。请在 bEasy 应用中预订。",
+      "description": "金边深度清洁起价：公寓／住宅单位 $35，联栋屋 $120，店屋 $130，别墅 $280。最终价格取决于房屋类型和清洁范围。请在 bEasy 应用中预订。",
       "landscape": "/images/serviceDetail/Deep/DeepCLN-Hero.webp",
       "portrait": "/images/serviceDetail/Deep/DeepCLN-Hero-Mobile.webp",
       "downloadButton": true
@@ -261,7 +261,7 @@
     "serviceType": {
       "subtitle": "服务价格",
       "title": "办公室清洁起价",
-      "bookNow": "立即预订",
+      "bookNow": "获取 bEasy 应用",
       "items": [
         {
           "key": "General",

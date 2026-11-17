@@ -116,6 +116,9 @@ export default async function ServiceDetailPage({
     notFound();
   }
   const currentId = id;
+  const bookingHref = slug === "office-cleaning"
+    ? `/${languageCode}/install`
+    : getServiceBookingLink(currentId);
 
   // Load the service-detail-specific 'about' translations for the route
   const serviceDetailAboutMap: Record<string, any> = {
@@ -285,7 +288,7 @@ export default async function ServiceDetailPage({
                         price={cleanPrice || undefined}
                         priceText={it?.priceText}
                         bookNow={detail?.serviceType?.bookNow}
-                        href={getServiceBookingLink(currentId)}
+                        href={bookingHref}
                       />
                     </div>
                   );
