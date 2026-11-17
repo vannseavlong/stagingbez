@@ -18,17 +18,17 @@ const HOME_META: Record<string, { title: string; description: string }> = {
   en: {
     title: "Home & Office Cleaning Services in Phnom Penh",
     description:
-      "New: Instant Cleaning from $15/hour in Phnom Penh. Also home, office, deep, AC and sofa cleaning. Vetted cleaners, easy booking in the bEasy app.",
+      "Book home and office cleaning in Phnom Penh with the bEasy app: Instant Cleaning from $15 per hour, Deep Cleaning, office cleaning from $38, AC, washing machine, upholstery and post-renovation cleaning.",
   },
   km: {
     title: "សេវាសម្អាតផ្ទះ និងការិយាល័យ នៅភ្នំពេញ",
     description:
-      "ថ្មី៖ សេវាសម្អាតរហ័ស ចាប់ពី $15/ម៉ោង នៅភ្នំពេញ។ ព្រមទាំងសម្អាតផ្ទះ ការិយាល័យ ស៊ីជម្រៅ និងម៉ាស៊ីនត្រជាក់។ តម្លៃច្បាស់លាស់ កក់ងាយតាម bEasy app។",
+      "កក់សេវាសម្អាតផ្ទះ និងការិយាល័យនៅភ្នំពេញតាម bEasy App៖ សម្អាតរហ័សចាប់ពី $15 ក្នុងមួយម៉ោង សម្អាតស៊ីជម្រៅ សម្អាតការិយាល័យចាប់ពី $38 ម៉ាស៊ីនត្រជាក់ ម៉ាស៊ីនបោកគក់ គ្រឿងសង្ហារឹម និងសម្អាតក្រោយការជួសជុល។",
   },
   zh: {
     title: "金边家居与办公室清洁服务",
     description:
-      "全新推出：金边即时清洁，每小时 $15 起。另有家居、办公室、深度、空调和沙发清洁。经过审核的清洁人员，通过 bEasy 应用程序轻松预订。",
+      "通过 bEasy 应用预订金边家居与办公室清洁：即时清洁每小时 $15 起，另有深度清洁、办公室清洁 $38 起、空调、洗衣机、布艺家具及装修后清洁。",
   },
 };
 

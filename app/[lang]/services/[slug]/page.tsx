@@ -42,6 +42,8 @@ function getServiceDetail(lang: string, slug: string) {
 
 // "<Service> in Phnom Penh", phrased naturally per language, for local search
 function localTitle(lang: string, service: string): string {
+  // Some titles (e.g. Office Cleaning) already name the city; do not add it twice
+  if (/phnom penh|ភ្នំពេញ|金边/i.test(service)) return service;
   if (lang === "km") return `${service} នៅភ្នំពេញ`;
   if (lang === "zh") return `金边${service}`;
   return `${service} in Phnom Penh`;
@@ -137,7 +139,7 @@ export default async function ServiceDetailPage({
     image: detail.banner?.landscape
       ? `${SITE_URL}${detail.banner.landscape}`
       : undefined,
-    areaServed: { "@type": "Country", name: "Cambodia" },
+    areaServed: { "@type": "City", name: "Phnom Penh" },
     provider: { "@id": `${SITE_URL}/#business` },
     offers: (detail.serviceType?.items ?? [])
       .map((it: any) => ({
