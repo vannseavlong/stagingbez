@@ -56,6 +56,10 @@
       {
         "key": "washingMachine",
         "title": "洗衣机清洁"
+      },
+      {
+        "key": "refrigeratorCleaning",
+        "title": "冰箱清洁"
       }
     ]
   },

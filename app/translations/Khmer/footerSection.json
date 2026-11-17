@@ -56,6 +56,10 @@
       {
         "key": "washingMachine",
         "title": "សម្អាតម៉ាស៊ីនបោក"
+      },
+      {
+        "key": "refrigeratorCleaning",
+        "title": "សម្អាតទូទឹកកក"
       }
     ]
   },
