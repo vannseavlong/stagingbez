@@ -261,7 +261,7 @@
     "serviceType": {
       "subtitle": "服务价格",
       "title": "办公室清洁起价",
-      "bookNow": "获取 bEasy 应用",
+      "bookNow": "立即预订",
       "items": [
         {
           "key": "General",
@@ -675,6 +675,64 @@
           "priceText": "起价:",
           "price": "$10",
           "imageSrc": "/images/serviceDetail/AC/AC.webp"
+        }
+      ]
+    }
+  },
+  "10": {
+    "id": 10,
+    "categoryId": 21,
+    "banner": {
+      "title": "冰箱清洁服务",
+      "description": "使用温和、适用于食品接触表面的清洁剂，清洁可触及的冰箱内部及外部表面。通过bEasy应用预约，$5起。",
+      "landscape": "/images/serviceDetail/Fridge/refrigerator-web-hero.webp",
+      "portrait": "/images/serviceDetail/Fridge/refrigerator-mobile-hero.webp",
+      "downloadButton": true
+    },
+    "taskInfo": {
+      "imageSrc": "/images/serviceDetail/Fridge/Fridge-Task.webp",
+      "title": "您的清洁任务包括哪些？",
+      "description": "清洁可触及的冰箱内部及外部表面。",
+      "subtitle": "流程信息"
+    },
+    "taskList": [
+      {
+        "title": "冰箱内部",
+        "items": [
+          "隔板和抽屉",
+          "内部表面及门内置物格",
+          "门封条",
+          "污渍、溢出物和食物残渣"
+        ]
+      },
+      {
+        "title": "冰箱外部",
+        "items": [
+          "外部表面和冰箱门",
+          "把手"
+        ]
+      },
+      {
+        "title": "我们的注意事项",
+        "items": [
+          "仅在征得您同意后移出和放回食品",
+          "未经您批准不会丢弃食品",
+          "使用温和、适用于食品接触表面的清洁剂",
+          "不将液体直接喷在电气部件、通风口或控制装置上"
+        ]
+      }
+    ],
+    "serviceType": {
+      "subtitle": "服务价格",
+      "title": "找到您的完美方案",
+      "bookNow": "立即预订",
+      "items": [
+        {
+          "key": "Fridge",
+          "description": "冰箱清洁",
+          "priceText": "起价:",
+          "price": "$5",
+          "imageSrc": "/images/serviceDetail/Fridge/Fridge.webp"
         }
       ]
     }

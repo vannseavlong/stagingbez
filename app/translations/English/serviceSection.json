@@ -40,7 +40,7 @@
     {
       "id": 7,
       "key": "postRenovation",
-      "title": "Post-Renovation Cleaning",
+      "title": "Post Renovation",
       "description": "Just renovated? Book post-renovation cleaning in Phnom Penh through our app. We clear dust, paint residue, and debris to make your space move-in ready."
     },
     {
@@ -48,6 +48,12 @@
       "key": "acCleaning",
       "title": "AC Cleaning",
       "description": "Keep your AC cool and clean with our AC cleaning service. We remove dust and buildup for better airflow and comfort."
+    },
+    {
+      "id": 10,
+      "key": "refrigeratorCleaning",
+      "title": "Refrigerator Cleaning",
+      "description": "Book refrigerator cleaning from $5. We clean shelves, drawers, seals and the outside with a food-safe solution, and never throw food away without asking."
     }
   ]
 }

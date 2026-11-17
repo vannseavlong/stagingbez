@@ -48,11 +48,15 @@
       },
       {
         "id": 7,
-        "name": "Post-Renovation Cleaning"
+        "name": "Post Renovation"
       },
       {
         "id": 8,
         "name": "AC Cleaning"
+      },
+      {
+        "id": 10,
+        "name": "Refrigerator Cleaning"
       }
     ],
     "media": "Media"

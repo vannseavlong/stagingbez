@@ -17,6 +17,7 @@ export const SERVICE_SLUGS: Record<number, string> = {
   7: "post-renovation-cleaning",
   8: "ac-cleaning",
   9: "instant-cleaning",
+  10: "refrigerator-cleaning",
 };
 
 // App deep links for services with a dedicated booking destination.
@@ -25,11 +26,13 @@ const DEFAULT_BOOKING_LINK = "https://beasy.onelink.me/n7UZ/6tsirqzp";
 const SERVICE_BOOKING_LINKS: Record<number, string> = {
   1: "https://beasy.onelink.me/n7UZ/uf1duqd3",
   2: "https://beasy.onelink.me/n7UZ/j2woz63h",
+  3: "https://beasy.onelink.me/n7UZ/9bc1c99o",
   4: "https://beasy.onelink.me/n7UZ/rr4cxrbr",
   6: "https://beasy.onelink.me/n7UZ/dxq7gxpk",
   7: "https://beasy.onelink.me/n7UZ/jmh0c54e",
   8: "https://beasy.onelink.me/n7UZ/164n3mv6",
   9: "https://beasy.onelink.me/n7UZ/d2d1vbm5",
+  10: "https://beasy.onelink.me/n7UZ/9aia2net",
 };
 
 export function getServiceBookingLink(id: number | string | undefined): string {
@@ -90,6 +93,10 @@ const SERVICE_KEYWORDS: Record<number, Record<"en" | "km", string[]>> = {
   9: {
     en: ["instant cleaning Phnom Penh", "hourly cleaner Cambodia", "cleaner $15 per hour", "1 hour cleaning service", "2 hour cleaning service", "same-day cleaning Phnom Penh", "on-demand cleaning service", "cheap cleaning service Phnom Penh"],
     km: ["សម្អាតរហ័ស ភ្នំពេញ", "សម្អាតតាមម៉ោង", "សម្អាត ១ ម៉ោង $15", "សម្អាតភ្លាមៗ", "សេវាសម្អាតតម្លៃសមរម្យ"],
+  },
+  10: {
+    en: ["refrigerator cleaning Phnom Penh", "fridge cleaning service Cambodia", "fridge deep clean", "fridge smell removal"],
+    km: ["សម្អាតទូទឹកកក ភ្នំពេញ", "សេវាសម្អាតទូទឹកកក", "លាងទូទឹកកក"],
   },
 };
 

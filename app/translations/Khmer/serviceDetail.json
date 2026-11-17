@@ -261,7 +261,7 @@
     "serviceType": {
       "subtitle": "តម្លៃសេវាកម្ម",
       "title": "តម្លៃចាប់ផ្តើមសេវាសម្អាតការិយាល័យ",
-      "bookNow": "ទាញយកកម្មវិធី bEasy",
+      "bookNow": "កក់ឥឡូវ",
       "items": [
         {
           "key": "General",
@@ -675,6 +675,64 @@
           "priceText": "ចាប់ពី:",
           "price": "$10",
           "imageSrc": "/images/serviceDetail/AC/AC.webp"
+        }
+      ]
+    }
+  },
+  "10": {
+    "id": 10,
+    "categoryId": 21,
+    "banner": {
+      "title": "សេវាសម្អាតទូទឹកកក",
+      "description": "សម្អាតផ្ទៃខាងក្នុង និងខាងក្រៅទូទឹកកកដែលអាចចូលដល់បាន ដោយប្រើទឹកសម្អាតកម្រិតស្រាលដែលមានសុវត្ថិភាពសម្រាប់ផ្ទៃប៉ះអាហារ។ កក់តាម App bEasy ចាប់ពី $5។",
+      "landscape": "/images/serviceDetail/Fridge/refrigerator-web-hero.webp",
+      "portrait": "/images/serviceDetail/Fridge/refrigerator-mobile-hero.webp",
+      "downloadButton": true
+    },
+    "taskInfo": {
+      "imageSrc": "/images/serviceDetail/Fridge/Fridge-Task.webp",
+      "title": "តើអ្វីខ្លះត្រូវបានរួមបញ្ចូលក្នុងកិច្ចការសម្អាតរបស់អ្នក?",
+      "description": "សម្អាតផ្ទៃខាងក្នុង និងខាងក្រៅទូទឹកកកដែលអាចចូលដល់បាន។",
+      "subtitle": "ព័ត៌មានអំពីនីតិវិធី"
+    },
+    "taskList": [
+      {
+        "title": "ខាងក្នុងទូទឹកកក",
+        "items": [
+          "ធ្នើ និងថត",
+          "ផ្ទៃខាងក្នុង និងប្រអប់នៅទ្វារ",
+          "កៅស៊ូគែមទ្វារ",
+          "ស្នាមប្រឡាក់ ទឹកកំពប់ និងកាកសំណល់អាហារ"
+        ]
+      },
+      {
+        "title": "ខាងក្រៅទូទឹកកក",
+        "items": [
+          "ផ្ទៃខាងក្រៅ និងទ្វារ",
+          "ដៃទាញទ្វារ"
+        ]
+      },
+      {
+        "title": "របៀបដែលយើងថែរក្សា",
+        "items": [
+          "យកអាហារចេញ និងដាក់ចូលវិញ តែនៅពេលមានការអនុញ្ញាតពីអ្នកប៉ុណ្ណោះ",
+          "មិនបោះចោលអាហារដោយគ្មានការយល់ព្រមពីអ្នកទេ",
+          "ទឹកសម្អាតកម្រិតស្រាលដែលមានសុវត្ថិភាពសម្រាប់ផ្ទៃប៉ះអាហារ",
+          "មិនបាញ់ទឹកដោយផ្ទាល់លើគ្រឿងអគ្គិសនី រន្ធខ្យល់ ឬផ្ទាំងបញ្ជាទេ"
+        ]
+      }
+    ],
+    "serviceType": {
+      "subtitle": "តម្លៃសេវាកម្ម",
+      "title": "ស្វែងរកគម្រោងដ៏ល្អឥតខ្ចោះរបស់អ្នក",
+      "bookNow": "កក់ឥឡូវ",
+      "items": [
+        {
+          "key": "Fridge",
+          "description": "សម្អាតទូទឹកកក",
+          "priceText": "ចាប់ពី:",
+          "price": "$5",
+          "imageSrc": "/images/serviceDetail/Fridge/Fridge.webp"
         }
       ]
     }

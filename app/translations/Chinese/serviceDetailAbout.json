@@ -331,5 +331,42 @@
         "description": "我們使用安全的方法來保護您的空調和家居。"
       }
     ]
+  },
+  "10": {
+    "id": 10,
+    "header": {
+      "subtitle": "为何选择我们",
+      "title": "为什么您会喜欢我们的冰箱清洁",
+      "description": "不到一小时，冰箱焕然一新，食品按您的意愿处理。",
+      "Imagebg": "/images/serviceDetail/Fridge/refrigerator-bg.webp"
+    },
+    "item-icons": [
+      "/images/about/Deep_Clean_hygiene.webp",
+      "/images/about/Professional_Cleaner.webp",
+      "/images/about/Improve_Performance.webp",
+      "/images/about/Sefty.webp"
+    ],
+    "items": [
+      {
+        "key": "foodSafe",
+        "title": "食品级安全清洁",
+        "description": "使用适用于食品接触表面的温和清洁剂。"
+      },
+      {
+        "key": "permission",
+        "title": "食品由您做主",
+        "description": "未经您同意，不移动也不丢弃任何物品。"
+      },
+      {
+        "key": "quick",
+        "title": "上门快捷",
+        "description": "根据尺寸，大多数冰箱只需15–60分钟。"
+      },
+      {
+        "key": "careful",
+        "title": "谨慎对待电器部件",
+        "description": "不向控制面板、通风口或电气部件喷洒液体。"
+      }
+    ]
   }
 }

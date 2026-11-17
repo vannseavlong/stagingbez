@@ -12,7 +12,9 @@
     "deploy:preview": "firebase hosting:channel:deploy stagingLink",
     "deploy:pro": "cp .env.pro .env && firebase deploy --only hosting",
     "deploy:dev": "cp .env.dev .env && firebase hosting:channel:deploy dev --expires 30d",
-    "test:payment-link": "node --test tests/payment-client.test.mjs tests/payment-page.test.mjs tests/payment-routes.test.mjs"
+    "test:payment-link": "node --test tests/payment-client.test.mjs tests/payment-page.test.mjs tests/payment-routes.test.mjs",
+    "sync:services": "node scripts/sync-service-content.mjs",
+    "test:price-cards": "node --test tests/price-cards.test.mts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.0",
