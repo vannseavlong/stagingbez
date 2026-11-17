@@ -28,7 +28,8 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Skip any path with a file extension (sitemap.xml, robots.txt, image-sitemap.xml, ...)
-    "/((?!api|_next/static|_next/image|favicon.ico|icons|images|svg|purchase-coupon|direct-sale-payment|.*\\..*).*)",
+    // Leave the localized homepages outside middleware so Firebase Hosting can
+    // serve their prerendered HTML. File paths and payment URLs also bypass locale redirects.
+    "/((?!(?:en|km|zh)/?$|api|_next/static|_next/image|favicon.ico|icons|images|svg|purchase-coupon|direct-sale-payment|.*\\..*).*)",
   ],
 };
