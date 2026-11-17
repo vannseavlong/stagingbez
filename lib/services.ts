@@ -4,15 +4,14 @@
 // Numeric ids are still used internally to look up translations.
 
 export const SERVICE_SLUGS: Record<number, string> = {
-  // General Cleaning hidden for now: same mechanism as Pest Control below.
+  // General Cleaning hidden for now: removing its slug drops the detail page,
+  // sitemap/JSON-LD entry, and its links in the navbar, footer and home page.
   // Restore the slug to bring the page, nav/footer/home links and sitemap back.
   // 1: "general-cleaning",
   2: "deep-cleaning",
   3: "office-cleaning",
   4: "upholstery-cleaning",
-  // Pest Control hidden for now: removing its slug drops the detail page,
-  // sitemap/JSON-LD entry, and its links in the navbar, footer and home page.
-  // 5: "pest-control",
+  // 5 was Pest Control: discontinued and removed; old URLs redirect in next.config.ts.
   6: "washing-machine-cleaning",
   7: "post-renovation-cleaning",
   8: "ac-cleaning",

@@ -184,43 +184,6 @@
       }
     ]
   },
-  "5": {
-    "id": 1,
-    "header": {
-      "subtitle": "為何選擇我們",
-      "title": "您會愛上我們害蟲防治服務的原因",
-      "description": "我們以專業護理對待每個空間 — 讓清潔結果驅趕害蟲、保護您的家居、持續更久。 (注意：此描述翻譯與害蟲防治更為相關)",
-      "Imagebg": "/images/serviceDetail/Pest/Pest-bg.webp"
-    },
-    "item-icons": [
-      "/images/about/Effective_Long_Lasting.webp",
-      "/images/about/Professional_Cleaner.webp",
-      "/images/about/Sefty.webp",
-      "/images/about/Quick_Booking.webp"
-    ],
-    "items": [
-      {
-        "key": "effective&lasting",
-        "title": "有效且持久",
-        "description": "我們消除害蟲並防止牠們再次出現。"
-      },
-      {
-        "key": "professional",
-        "title": "訓練有素的專業人員",
-        "description": "專家們安全有效地處理防治措施。"
-      },
-      {
-        "key": "family&petsafe",
-        "title": "對家人和寵物安全",
-        "description": "環保解決方案保護您的家居，不會造成傷害。"
-      },
-      {
-        "key": "quick",
-        "title": "快速便捷",
-        "description": "輕鬆預訂、快速服務，並提供可立即使用的結果。"
-      }
-    ]
-  },
   "6": {
     "id": 1,
     "header": {

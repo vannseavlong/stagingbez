@@ -27,7 +27,6 @@ const Service = () => {
     deepCleaning: "/images/services/deep.webp",
     officeCleaning: "/images/services/office.webp",
     upholstery: "/images/services/uphol.webp",
-    // pestControl: "/images/services/pest.webp",
     washingMachine: "/images/services/washing.webp",
     postRenovation: "/images/services/Post_Reno.webp",
     acCleaning: "/images/services/AC_cleaning.webp",
