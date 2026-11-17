@@ -24,7 +24,7 @@
       {
         "id": "4",
         "question": "What if I need more than 1 hour?",
-        "answer": "Book 2 hours for $30 up front. If you booked 1 hour, you can also request one extra paid hour during the cleaning, subject to cleaner availability and the 6 PM finish time."
+        "answer": "You can book more cleaning hours based on how much cleaning you need done."
       },
       {
         "id": "5",
@@ -49,12 +49,12 @@
       {
         "id": "FAQ-158",
         "question": "Can I buy one more hour while cleaning?",
-        "answer": "If you booked one hour, you can request one extra paid hour, as long as the cleaner is available and the extra hour can finish by 6 PM. The price is shown in the app."
+        "answer": "Eligible one-hour Instant bookings may request one additional paid hour if the cleaner is available and the extension can finish by 7 PM."
       },
       {
         "id": "FAQ-030",
         "question": "What if my cleaner starts late?",
-        "answer": "If the delay is caused by bEasy, you still get the full cleaning time you paid for, even if it runs past 6 PM."
+        "answer": "If the delay is caused by bEasy, the cleaner should provide your full purchased cleaning duration. A late-start overrun beyond 7 PM is allowed when caused by bEasy."
       }
     ]
   },
@@ -132,7 +132,7 @@
       {
         "id": "FAQ-208",
         "question": "Does Deep Cleaning include interior windows?",
-        "answer": "Yes, where the windows can be reached safely."
+        "answer": "Yes, within Operations-approved safe-access limits."
       },
       {
         "id": "FAQ-209",
@@ -142,7 +142,7 @@
       {
         "id": "FAQ-217",
         "question": "What if the team leaves an agreed area uncleaned?",
-        "answer": "Report it in Order Details in the bEasy app. We will come back to finish the agreed work at no extra charge, or offer another suitable solution."
+        "answer": "Report it through Order Details. bEasy should complete its outstanding agreed work without an added charge or offer an appropriate remedy."
       }
     ]
   },
@@ -186,7 +186,7 @@
       {
         "id": "FAQ-241",
         "question": "Can we request extra cleaning areas?",
-        "answer": "Yes. We will send you a revised quote first, and the extra work starts only after you approve it."
+        "answer": "A revised quotation and customer approval are required before additional work."
       }
     ]
   },
@@ -397,7 +397,7 @@
       {
         "id": "FAQ-057",
         "question": "Can I book while renovation work is still ongoing?",
-        "answer": "No. Renovation work must be completed before Post-Renovation Cleaning, with no active drilling, sanding, painting or other substantial dust-producing work during the appointment."
+        "answer": "No. Dust-generating renovation work must be finished before Post Renovation."
       },
       {
         "id": "3",
@@ -427,7 +427,7 @@
       {
         "id": "FAQ-221",
         "question": "Does post-renovation cleaning include interior windows?",
-        "answer": "Yes, where the windows can be reached safely."
+        "answer": "Yes, provided they can be cleaned within approved safe-access limits."
       },
       {
         "id": "FAQ-224",
