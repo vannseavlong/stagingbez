@@ -9,18 +9,17 @@ type CoreItem = {
   description: string;
 };
 
+// Rendered once and laid out with responsive classes (mobile: one column, tablet: two
+// columns, desktop: one row with dividers), so each heading appears once in the HTML.
 export default function CoreValue({ items }: { items: CoreItem[] }) {
   return (
     <section className="bg-white">
       <div className="max-w-[1440px] mx-auto">
-        {/* Desktop: single row with dividers */}
-        <div className="hidden lg:flex divide-x divide-gray-200 border-b">
+        <div className="grid grid-cols-1 gap-4 mt-4 md:grid-cols-2 md:gap-0 md:mt-0 lg:flex lg:border-b">
           {items.map((item, i) => (
             <div
               key={i}
-              className={`flex-1 px-6 py-8 text-center ${
-                i === 0 ? "border-l border-gray-200" : ""
-              } ${i === items.length - 1 ? "border-r border-gray-200" : ""}`}
+              className="p-4 text-center md:border lg:flex-1 lg:px-6 lg:py-8 lg:border-y-0 lg:border-gray-200 lg:not-first:border-l-0"
             >
               <div className="flex justify-center mb-4">
                 <Image
@@ -31,56 +30,10 @@ export default function CoreValue({ items }: { items: CoreItem[] }) {
                   className="w-[44px] h-[44px]"
                 />
               </div>
-              <h3 className="text-[18px] font-bold text-[#1A1A1A] mb-4 font-sans">
+              <h3 className="text-base font-semibold text-gray-900 mb-4 md:mb-1 lg:mb-4 lg:text-[18px] lg:font-bold lg:text-[#1A1A1A] lg:font-sans">
                 {item.title}
               </h3>
-              <p className="text-[#3D3D3D] text-sm leading-relaxed mx-auto max-w-[260px]">
-                {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Tablet: two columns */}
-        <div className="hidden md:grid md:grid-cols-2 md:gap-0 lg:hidden">
-          {items.map((item, i) => (
-            <div key={i} className="p-4 text-center border">
-              <div className="flex justify-center mb-4">
-                <Image
-                  src={item.icon}
-                  alt={item.title}
-                  width={44}
-                  height={44}
-                  className="w-[44px] h-[44px]"
-                />
-              </div>
-              <h3 className="text-base font-semibold text-gray-900 mb-1">
-                {item.title}
-              </h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile: stacked single column */}
-        <div className="grid grid-cols-1 gap-4 mt-4 md:hidden">
-          {items.map((item, i) => (
-            <div key={i} className="p-4 text-center">
-              <div className="flex justify-center mb-4">
-                <Image
-                  src={item.icon}
-                  alt={item.title}
-                  width={44}
-                  height={44}
-                  className="w-[44px] h-[44px]"
-                />
-              </div>
-              <h3 className="text-base font-semibold text-gray-900 mb-4">
-                {item.title}
-              </h3>
-              <p className="text-gray-600 mx-auto text-sm text-center leading-relaxed max-w-[220px]">
+              <p className="text-gray-600 text-sm leading-relaxed mx-auto max-w-[220px] md:max-w-none lg:max-w-[260px] lg:text-[#3D3D3D]">
                 {item.description}
               </p>
             </div>
