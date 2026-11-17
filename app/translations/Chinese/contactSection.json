@@ -8,17 +8,17 @@
   "items": [
     {
       "key": "location",
-      "title": "Location",
+      "title": "地址",
       "description": "#72 Street 608, 8 village, Sangkat  beong kork2, khan Toul kork, Phnom Penh."
     },
     {
       "key": "email",
-      "title": "Email",
+      "title": "电子邮箱",
       "description": "support@beasy.info"
     },
     {
       "key": "phone",
-      "title": "Phone Number",
+      "title": "电话号码",
       "description": "+(855) 23 922 220"
     }
   ]
