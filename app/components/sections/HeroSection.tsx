@@ -6,7 +6,10 @@ import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay, Pagination } from "swiper/modules";
 import { useTranslate } from "@/app/hooks/useTranslate";
+import mobileHeroSrcSets from "@/data/mobile-hero-srcsets.json";
 import { serviceHref } from "@/lib/services";
+
+const staticMobileSrcSets: Readonly<Record<string, string | undefined>> = mobileHeroSrcSets;
 
 interface Slide {
   alt?: string;
@@ -51,17 +54,20 @@ export default function HeroSection() {
             loading: idx === 0 ? "eager" : "lazy",
             fetchPriority: idx === 0 ? "high" : "low",
           });
-          const { props: mobile } = getImageProps({
-            src: slide.image_vertical || desktopSrc,
+          const mobileSrc = slide.image_vertical || desktopSrc;
+          // The first mobile slide is served directly from Hosting on a cache miss.
+          const staticMobileSrcSet = idx === 0 ? staticMobileSrcSets[mobileSrc] : undefined;
+          const mobileSrcSet = staticMobileSrcSet ?? getImageProps({
+            src: mobileSrc,
             alt,
             width: 1600,
             height: 2400,
             sizes: "100vw",
-          });
+          }).props.srcSet;
 
           const picture = (
             <picture className="block aspect-[2/3] min-[769px]:aspect-[2/1]">
-              <source media="(max-width: 768px)" srcSet={mobile.srcSet} sizes={mobile.sizes} />
+              <source media="(max-width: 768px)" srcSet={mobileSrcSet} sizes="100vw" />
               <img
                 {...desktop}
                 alt={alt}

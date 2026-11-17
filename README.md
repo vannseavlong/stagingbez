@@ -25,6 +25,13 @@ yarn build
 
 The production build downloads the site's Google Fonts and runs TypeScript
 checks. Deployments use Firebase Hosting and the scripts in `package.json`.
+Use a Firebase CLI installation available under the selected Node version.
+
+The project pins stable Next.js 16 on Vercel's active LTS line. Firebase's
+[framework-aware Hosting integration](https://firebase.google.com/docs/hosting/frameworks/nextjs)
+is still in early preview and the CLI advertises compatibility through Next.js
+16.0. Its warning indicates that this project is outside the adapter's
+advertised range.
 
 Keep TypeScript on the 6.x release line while the payment tests and lint tooling
 use the JavaScript compiler API. Keep ESLint on 9.x while the plugins shipped by
