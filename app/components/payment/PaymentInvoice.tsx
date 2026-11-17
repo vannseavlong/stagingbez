@@ -235,7 +235,7 @@ export default function PaymentInvoice({
               <div className="text-gray-600 text-xs mb-1">
                 VAT No.: K003-902405242
               </div>
-              <div className="text-gray-600 text-xs">010957098</div>
+              <div className="text-gray-600 text-xs">023922220</div>
             </div>
             <div className="w-16 h-16 relative shrink-0">
               <Image

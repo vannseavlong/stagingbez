@@ -123,7 +123,7 @@ export default function ContactUs() {
                 </h4>
               </div>
               <p className="text-lg text-[#1A1A1A] font-medium mb-5">
-                +(855) 10 957 098
+                +(855) 23 922 220
               </p>
             </div>
           </div>

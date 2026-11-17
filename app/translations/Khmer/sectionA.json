@@ -3,6 +3,7 @@
   "slides": [
     {
       "title": "Instant",
+      "booking": { "serviceId": 9, "label": "កក់ឥឡូវនេះ៖ សេវាសម្អាតរហ័ស" },
       "alt": "សេវាសម្អាតរហ័ស bEasy នៅភ្នំពេញ – កក់តាមម៉ោង ចាប់ពី $15 ក្នុងមួយម៉ោង",
       "image_landscape": "/images/hero/Desktop-Instant-Km.webp",
       "image_vertical": "/images/hero/Mobile-Instant-Km.webp"

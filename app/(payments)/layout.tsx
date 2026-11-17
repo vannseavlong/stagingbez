@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   icons: {
     icon: [
-      { url: "/images/bEasy_logo.png", sizes: "64x64", type: "image/png" },
+      { url: "/icons/beasy-64.png", sizes: "64x64", type: "image/png" },
     ],
   },
 };

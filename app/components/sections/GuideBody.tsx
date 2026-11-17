@@ -4,6 +4,7 @@ import type { GuideBlock } from "@/data/guides/types";
 import { isMediaPublished, mediaHref } from "@/lib/media";
 import mediaEn from "@/app/translations/English/media.json";
 import { getServiceBookingLink, serviceHref } from "@/lib/services";
+import { TELEGRAM_SUPPORT_URL } from "@/lib/constants";
 import GuideCta from "@/app/components/common/GuideCta";
 
 const INLINE = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
@@ -137,7 +138,7 @@ export default function GuideBody({
                   <Inline text={b.text} lang={lang} />
                 </p>
                 <GuideCta
-                  href={getServiceBookingLink(b.service)}
+                  href={b.service === 3 ? TELEGRAM_SUPPORT_URL : getServiceBookingLink(b.service)}
                   label={b.label}
                   articleId={articleId}
                   serviceId={b.service}

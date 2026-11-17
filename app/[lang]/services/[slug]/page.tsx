@@ -45,6 +45,8 @@ function getServiceDetail(lang: string, slug: string) {
 
 // "<Service> in Phnom Penh", phrased naturally per language, for local search
 function localTitle(lang: string, service: string): string {
+  // Some titles (e.g. Office Cleaning) already name the city; do not add it twice
+  if (/phnom penh|ភ្នំពេញ|金边/i.test(service)) return service;
   if (lang === "km") return `${service} នៅភ្នំពេញ`;
   if (lang === "zh") return `金边${service}`;
   return `${service} in Phnom Penh`;
@@ -117,6 +119,9 @@ export default async function ServiceDetailPage({
     notFound();
   }
   const currentId = id;
+  const bookingHref = slug === "office-cleaning"
+    ? `/${languageCode}/install`
+    : getServiceBookingLink(currentId);
 
   // Load the service-detail-specific 'about' translations for the route
   const serviceDetailAboutMap: Record<string, any> = {
@@ -149,7 +154,7 @@ export default async function ServiceDetailPage({
     image: detail.banner?.landscape
       ? `${SITE_URL}${detail.banner.landscape}`
       : undefined,
-    areaServed: { "@type": "Country", name: "Cambodia" },
+    areaServed: { "@type": "City", name: "Phnom Penh" },
     provider: { "@id": `${SITE_URL}/#business` },
     offers: priceCards
       .map((it: any) => ({
@@ -282,9 +287,8 @@ export default async function ServiceDetailPage({
                 {/* Cards from translations, filtered to active products (lib/price-cards.ts) */}
                 {priceCards.map((it: any, idx: number) => {
                   const rawPrice = String(it?.price ?? "");
-                  // Numeric prices show as "$n"; text like "Custom" shows as written (was "$0")
+                  // ServiceItem adds the "$"; no number (e.g. "Custom") shows priceText instead of "$0"
                   const cleanPrice = rawPrice.replace(/[^0-9.]/g, "");
-                  const displayPrice = cleanPrice ? `$${cleanPrice}` : rawPrice;
 
                   return (
                     <div
@@ -294,10 +298,10 @@ export default async function ServiceDetailPage({
                       <ServiceItem
                         title={it?.description || it?.key || "Service"}
                         imageSrc={it?.imageSrc}
-                        price={displayPrice}
+                        price={cleanPrice || undefined}
                         priceText={it?.priceText}
                         bookNow={detail?.serviceType?.bookNow}
-                        href={getServiceBookingLink(currentId)}
+                        href={bookingHref}
                       />
                     </div>
                   );

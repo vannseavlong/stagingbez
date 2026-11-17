@@ -2,6 +2,7 @@
 
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { TELEGRAM_SUPPORT_URL } from "@/lib/constants";
 import { useTranslate } from "@/app/hooks/useTranslate";
 
 const TelegramIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -26,7 +27,7 @@ interface TelegramChatButtonProps {
 }
 
 export default function TelegramChatButton({
-  telegramLink = "https://t.me/bEasy_Cs",
+  telegramLink = TELEGRAM_SUPPORT_URL,
 }: TelegramChatButtonProps) {
   const { getSection, t } = useTranslate();
   const _sectionAData = getSection("sectionA");

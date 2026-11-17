@@ -3,6 +3,12 @@
     "site": "beasy-page",
     "source": ".",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "headers": [
+      {
+        "source": "/images/hero/mobile/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      }
+    ],
     "frameworksBackend": {
       "region": "asia-east1",
       "memory": "2GiB",

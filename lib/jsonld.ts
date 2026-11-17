@@ -34,9 +34,9 @@ export const localBusinessJsonLd = {
   "@id": `${SITE_URL}/#business`,
   name: "bEasy Cambodia",
   description:
-    "Book home, office, deep, AC, sofa and post-renovation cleaning in Phnom Penh and across Cambodia with the bEasy app.",
+    "Book home, office, deep, AC, sofa and post-renovation cleaning in Phnom Penh with the bEasy app.",
   url: SITE_URL,
-  telephone: "+85510957098",
+  telephone: "+85523922220",
   email: "support@beasy.info",
   address: {
     "@type": "PostalAddress",
@@ -44,7 +44,7 @@ export const localBusinessJsonLd = {
     addressLocality: "Khan Toul Kork, Phnom Penh",
     addressCountry: "KH",
   },
-  openingHours: "Mo-Su 08:00-20:00",
+  openingHours: "Mo-Su 08:00-18:00",
   image: [
     `${SITE_URL}/images/bEasy_logo.webp`,
     `${SITE_URL}/images/services/general.webp`,

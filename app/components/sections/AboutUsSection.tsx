@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+import { useInView } from "framer-motion";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import CoreValue from "@/app/components/common/core-value";
 
@@ -15,6 +17,8 @@ export default function AboutUsSection({
   suppressBackground,
 }: Props) {
   const { getSection } = useTranslate();
+  const backgroundWindow = useRef<HTMLDivElement>(null);
+  const showBackground = useInView(backgroundWindow, { once: true, margin: "500px 0px" });
 
   const defaultAbout = getSection("about") as {
     header?: {
@@ -97,7 +101,7 @@ export default function AboutUsSection({
   return (
     <section className="text-white font-sans overflow-x-hidden relative">
       {/* Responsive background image inside AboutUsSection (optional) */}
-      {!suppressBackground && (
+      {!suppressBackground && showBackground && (
         <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full lg:max-w-[1440px] h-full -z-10 px-16 pointer-events-none select-none">
           {/* Mobile */}
           <div
@@ -138,7 +142,10 @@ export default function AboutUsSection({
         </div>
       </div>
 
-      <div className="relative bg-transparent w-full h-[250px] md:h-[400px] overflow-hidden flex justify-center"></div>
+      <div
+        ref={suppressBackground ? undefined : backgroundWindow}
+        className="relative bg-transparent w-full h-[250px] md:h-[400px] overflow-hidden flex justify-center"
+      />
 
       <div className="bg-white">
         <div className="lg:max-w-[1440px] lg:mx-auto px-6 sm:px-8 lg:px-16">

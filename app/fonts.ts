@@ -9,4 +9,6 @@ export const inter = Inter({
 export const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  // Keep the monospace font available without competing with the first paint.
+  preload: false,
 });

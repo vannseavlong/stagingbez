@@ -31,7 +31,7 @@ const Service = () => {
     washingMachine: "/images/services/washing.webp",
     postRenovation: "/images/services/Post_Reno.webp",
     acCleaning: "/images/services/AC_cleaning.webp",
-    refrigeratorCleaning: "/images/services/fridge.webp",
+    refrigeratorCleaning: "/images/services/refrigerator.webp",
   };
 
   const mediaItems = (
