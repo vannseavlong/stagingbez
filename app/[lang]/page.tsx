@@ -18,12 +18,12 @@ const HOME_META: Record<string, { title: string; description: string }> = {
   en: {
     title: "Home & Office Cleaning Services in Phnom Penh",
     description:
-      "Book cleaning in Phnom Penh in the bEasy app: Instant from $15/hour, office from $38, deep, AC, washing machine, refrigerator, sofa and post-renovation.",
+      "Book home and office cleaning in Phnom Penh with the bEasy app: Instant Cleaning from $15 per hour, Deep Cleaning, office cleaning from $38, AC, washing machine, refrigerator, upholstery and post-renovation cleaning.",
   },
   km: {
     title: "សេវាសម្អាតផ្ទះ និងការិយាល័យ នៅភ្នំពេញ",
     description:
-      "កក់សេវាសម្អាតនៅភ្នំពេញតាម bEasy App៖ សម្អាតរហ័សពី $15/ម៉ោង ការិយាល័យពី $38 ស៊ីជម្រៅ ម៉ាស៊ីនត្រជាក់ ម៉ាស៊ីនបោកគក់ ទូទឹកកក គ្រឿងសង្ហារឹម និងក្រោយការជួសជុល។",
+      "កក់សេវាសម្អាតផ្ទះ និងការិយាល័យនៅភ្នំពេញតាម bEasy App៖ សម្អាតរហ័សចាប់ពី $15 ក្នុងមួយម៉ោង សម្អាតស៊ីជម្រៅ សម្អាតការិយាល័យចាប់ពី $38 ម៉ាស៊ីនត្រជាក់ ម៉ាស៊ីនបោកគក់ ទូទឹកកក គ្រឿងសង្ហារឹម និងសម្អាតក្រោយការជួសជុល។",
   },
   zh: {
     title: "金边家居与办公室清洁服务",

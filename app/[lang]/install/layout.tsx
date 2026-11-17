@@ -6,7 +6,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
   const { lang } = await params;
   return pageMetadata(lang, "/install", {
     title: "Download the bEasy App",
-    description: "Download the bEasy app to book home, office and appliance cleaning in Phnom Penh.",
+    description: "Download the bEasy app to book cleaning services in Cambodia.",
     noindex: true,
   });
 }
