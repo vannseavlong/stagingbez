@@ -49,6 +49,17 @@ export function parseSortDate(sortDate?: string | null): number {
 }
 
 /**
+ * `sortDate` as a plain "yyyy-mm-dd" date, or undefined when it cannot be parsed.
+ * Built from local date parts so the build machine's timezone can't shift it a day.
+ */
+export function sortDateToIso(sortDate?: string | null): string | undefined {
+  const ms = parseSortDate(sortDate)
+  if (!ms) return undefined
+  const d = new Date(ms)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+}
+
+/**
  * Return a new array sorted by `sortDate` (newest first).
  */
 export function sortByLatest<T extends Record<string, any>>(items: T[], field = "sortDate"): T[] {

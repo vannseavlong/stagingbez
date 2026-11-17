@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { existsSync } from "fs";
 import { join } from "path";
-import { DEFAULT_LOCALE, LOCALES, SITE_URL } from "@/lib/seo";
+import { DEFAULT_LOCALE, LOCALES, PAGES_LAST_MODIFIED, SITE_URL } from "@/lib/seo";
+import { sortDateToIso } from "@/lib/utils";
 import { SERVICE_SLUGS } from "@/lib/services";
 import { getMediaSlug, onlyPublished } from "@/lib/media";
 import serviceDetailEn from "@/app/translations/English/serviceDetail.json";
@@ -19,6 +20,8 @@ type Entry = {
   priority: number;
   // Content exists in one language only; that URL is canonical, so list just it
   only?: string;
+  // yyyy-mm-dd; defaults to PAGES_LAST_MODIFIED
+  lastModified?: string;
   images?: (lang: string) => Array<string | undefined>;
 };
 
@@ -79,6 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...onlyPublished(mediaEn.articles).map((a) => ({
       path: `/media/${getMediaSlug(a.id)}`,
       priority: 0.5,
+      lastModified: sortDateToIso(a.sortDate),
       // Khmer guides can carry their own language-specific banner
       images: (lang: string) => [
         (lang === "km" ? mediaKm.articles : lang === "zh" ? mediaZh.articles : mediaEn.articles).find((x) => x.id === a.id)?.image ?? a.image,
@@ -87,11 +91,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return entries.flatMap(
-    ({ path, priority, only, images }): MetadataRoute.Sitemap => {
+    ({ path, priority, only, images, lastModified = PAGES_LAST_MODIFIED }): MetadataRoute.Sitemap => {
       if (only) {
         return [
           {
             url: `${SITE_URL}/${only}${path}`,
+            lastModified,
             changeFrequency: "yearly",
             priority,
           },
@@ -105,6 +110,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
       return LOCALES.map((lang) => ({
         url: `${SITE_URL}/${lang}${path}`,
+        lastModified,
         changeFrequency: "weekly",
         priority,
         alternates: { languages },

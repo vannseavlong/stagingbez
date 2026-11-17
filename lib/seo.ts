@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://beasy.info";
 export const LOCALES = ["en", "km", "zh"] as const;
 export const DEFAULT_LOCALE = "km";
+// Sitemap lastmod for pages that are not articles (home, services, about, ...).
+// Set it by hand to the deploy date whenever their content really changes;
+// never use the build time, or Google learns to ignore lastmod.
+export const PAGES_LAST_MODIFIED = "2026-11-17";
 
 const OG_LOCALES: Record<string, string> = {
   en: "en_US",
