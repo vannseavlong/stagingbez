@@ -3,6 +3,7 @@
   "slides": [
     {
       "title": "Instant",
+      "booking": { "serviceId": 9, "label": "Book Now: Instant Cleaning" },
       "alt": "bEasy Instant Cleaning in Phnom Penh – book an hourly cleaner from $15 per hour",
       "image_landscape": "/images/hero/Desktop-Instant-En.webp",
       "image_vertical": "/images/hero/Mobile-Instant-En.webp"

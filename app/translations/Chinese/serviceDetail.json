@@ -266,15 +266,13 @@
         {
           "key": "OneTime",
           "description": "一次性办公室清洁",
-          "priceText": "起：",
-          "price": "定制",
+          "priceText": "价格面议",
           "imageSrc": "/images/serviceDetail/Office/general.webp"
         },
         {
           "key": "Recurring",
           "description": "定期 / 月度协议",
-          "priceText": "起：",
-          "price": "定制",
+          "priceText": "价格面议",
           "imageSrc": "/images/serviceDetail/Office/deep.webp"
         }
       ]

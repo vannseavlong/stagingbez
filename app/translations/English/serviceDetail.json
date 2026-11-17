@@ -266,15 +266,13 @@
         {
           "key": "OneTime",
           "description": "One-time office cleaning",
-          "priceText": "From:",
-          "price": "Custom",
+          "priceText": "Price on request",
           "imageSrc": "/images/serviceDetail/Office/general.webp"
         },
         {
           "key": "Recurring",
           "description": "Recurring / Monthly agreement",
-          "priceText": "From:",
-          "price": "Custom",
+          "priceText": "Price on request",
           "imageSrc": "/images/serviceDetail/Office/deep.webp"
         }
       ]

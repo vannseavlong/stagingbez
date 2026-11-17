@@ -1,3 +1,5 @@
+import { TELEGRAM_SUPPORT_URL } from "./constants";
+
 // Single source of truth for service URL slugs.
 // Slugs are language-neutral so /en, /km and /zh share the same path
 // (keeps hreflang alternates aligned and survives language switching).
@@ -19,13 +21,13 @@ export const SERVICE_SLUGS: Record<number, string> = {
   9: "instant-cleaning",
 };
 
-// App deep links (AppsFlyer OneLink) for each service's "Book Now" buttons
+// App deep links for bookings, with Telegram for office cleaning enquiries.
 const DEFAULT_BOOKING_LINK = "https://beasy.onelink.me/n7UZ/6tsirqzp";
 
 const SERVICE_BOOKING_LINKS: Record<number, string> = {
   1: "https://beasy.onelink.me/n7UZ/uf1duqd3",
   2: "https://beasy.onelink.me/n7UZ/j2woz63h",
-  3: "https://beasy.onelink.me/n7UZ/9bc1c99o",
+  3: TELEGRAM_SUPPORT_URL,
   4: "https://beasy.onelink.me/n7UZ/rr4cxrbr",
   6: "https://beasy.onelink.me/n7UZ/dxq7gxpk",
   7: "https://beasy.onelink.me/n7UZ/jmh0c54e",

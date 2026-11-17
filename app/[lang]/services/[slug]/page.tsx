@@ -280,7 +280,7 @@ export default async function ServiceDetailPage({
                       <ServiceItem
                         title={it?.description || it?.key || "Service"}
                         imageSrc={it?.imageSrc}
-                        price={cleanPrice || "0"}
+                        price={cleanPrice || undefined}
                         priceText={it?.priceText}
                         bookNow={detail?.serviceType?.bookNow}
                         href={getServiceBookingLink(currentId)}

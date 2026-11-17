@@ -266,15 +266,13 @@
         {
           "key": "OneTime",
           "description": "ការសម្អាតការិយាល័យម្តង",
-          "priceText": "ចាប់ពី៖",
-          "price": "តាមតម្រូវការ",
+          "priceText": "ស្នើសុំតម្លៃ",
           "imageSrc": "/images/serviceDetail/Office/general.webp"
         },
         {
           "key": "Recurring",
           "description": "ការសម្អាតទៀងទាត់ / កិច្ចព្រមព្រៀងប្រចាំខែ",
-          "priceText": "ចាប់ពី៖",
-          "price": "តាមតម្រូវការ",
+          "priceText": "ស្នើសុំតម្លៃ",
           "imageSrc": "/images/serviceDetail/Office/deep.webp"
         }
       ]
