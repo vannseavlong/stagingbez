@@ -3,6 +3,7 @@
   "slides": [
     {
       "title": "Instant",
+      "booking": { "serviceId": 9, "label": "立即预订即时清洁" },
       "image_landscape": "/images/hero/Desktop-Instant-Cn.webp",
       "image_vertical": "/images/hero/Mobile-Instant-Cn.webp",
       "alt": "金边 bEasy 即时清洁——按小时预订清洁人员，每小时 $15 起"

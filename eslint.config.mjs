@@ -1,28 +1,34 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+export default defineConfig([
+  ...nextVitals,
+  ...nextTypescript,
+  globalIgnores([".firebase/**", "dist/**", ".coverage/**", "coverage/**", "**/*.d.ts"]),
   {
-    ignores: [
-      "node_modules/**",
-      ".next/**",
-      "out/**",
-      "build/**",
-      "next-env.d.ts",
-    ],
     rules: {
-      '@typescript-eslint/no-explicit-any': 'off',
+      "@typescript-eslint/no-explicit-any": "off",
     },
   },
-];
-
-export default eslintConfig;
+  // The Next.js 16 preset enables these checks on existing components.
+  // Keep them visible while avoiding behavior changes in the dependency update.
+  {
+    files: [
+      "app/components/TelegramChatButton.tsx",
+      "app/components/common/TaskInfo.tsx",
+      "app/components/payment/PaymentInvoice.tsx",
+      "app/components/sections/FAQSection.tsx",
+      "app/contexts/LanguageContext.tsx",
+    ],
+    rules: { "react-hooks/set-state-in-effect": "warn" },
+  },
+  {
+    files: ["app/components/common/ServiceItem.tsx"],
+    rules: { "react-hooks/static-components": "warn" },
+  },
+  {
+    files: ["app/components/common/comparer.tsx"],
+    rules: { "react-hooks/refs": "warn" },
+  },
+]);

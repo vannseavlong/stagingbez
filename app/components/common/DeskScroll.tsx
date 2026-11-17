@@ -97,7 +97,6 @@ export function DeskScroll({ items }: DeskScrollProps) {
                 key={index}
                 item={item}
                 isActive={index === activeIndex}
-                isPriority={index === 0}
               />
             ))}
           </div>
@@ -135,11 +134,9 @@ function TextItem({
 function ImageItem({
   item,
   isActive,
-  isPriority,
 }: {
   item: ScrollItem;
   isActive: boolean;
-  isPriority: boolean;
 }) {
   return (
     <motion.div
@@ -153,7 +150,8 @@ function ImageItem({
           alt={item.title}
           fill
           className="object-contain"
-          priority={isPriority}
+          sizes="(min-width: 1440px) 650px, 50vw"
+          loading="lazy"
         />
       </div>
     </motion.div>

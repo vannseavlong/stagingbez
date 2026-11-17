@@ -20,10 +20,10 @@ export const metadata: Metadata = {
     "Book home, office, deep and AC cleaning in Phnom Penh and across Cambodia with the bEasy app.",
   icons: {
     icon: [
-      { url: "/images/bEasy_logo.png", sizes: "64x64", type: "image/png" },
+      { url: "/icons/beasy-64.png", sizes: "64x64", type: "image/png" },
     ],
-    apple: "/images/bEasy_logo.png",
-    shortcut: "/images/bEasy_logo.png",
+    apple: { url: "/icons/beasy-apple-180.png", sizes: "180x180", type: "image/png" },
+    shortcut: "/icons/beasy-64.png",
   },
   metadataBase: new URL("https://beasy.info/"),
   openGraph: {
@@ -60,6 +60,12 @@ export default async function LangLayout({
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
+        {lang === "km" && (
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;500;700&display=swap"
+          />
+        )}
         {/* In-app embed mode (?embed=true); see the component for details */}
         <EmbedFlagScript />
         <script

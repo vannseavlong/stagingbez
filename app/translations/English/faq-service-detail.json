@@ -8,8 +8,8 @@
     "items": [
       {
         "id": "1",
-        "question": "What is Instant Cleaning?",
-        "answer": "Instant Cleaning is bEasy's flexible hourly cleaning service. Instead of choosing a fixed cleaning package, simply book the cleaning time you need and tell the cleaner which areas or tasks to prioritize."
+        "question": "What is Instant Cleaning and how much does it cost?",
+        "answer": "Instant Cleaning is bEasy's hourly cleaning service in Phnom Penh. It costs $15 for 1 hour or $30 for 2 hours. Instead of choosing a fixed package, you book the time you need and tell the cleaner which areas or tasks to prioritize."
       },
       {
         "id": "2",
@@ -24,7 +24,7 @@
       {
         "id": "4",
         "question": "What if I need more than 1 hour?",
-        "answer": "You can book more cleaning hours based on how much cleaning you need done."
+        "answer": "Book 2 hours for $30 up front. If you booked 1 hour, you can also request one extra paid hour during the cleaning, subject to cleaner availability and the 6 PM finish time."
       },
       {
         "id": "5",
@@ -39,12 +39,12 @@
       {
         "id": "FAQ-025",
         "question": "Does Instant Cleaning include a vacuum?",
-        "answer": "No. Vacuum service and vacuum equipment are not offered for Instant Cleaning. bEasy supplies the basic cleaning supplies for this service."
+        "answer": "No. A vacuum is not included, and vacuum equipment is not offered for Instant Cleaning. bEasy supplies the basic cleaning supplies for this service."
       },
       {
         "id": "FAQ-154",
-        "question": "How late can I book Instant Cleaning for the same day?",
-        "answer": "The cleaning must start at least 2 hours after you book and usually finishes by 6 PM, so late-afternoon or evening bookings for the same day are usually not available."
+        "question": "How do I check availability, and how late can I book Instant Cleaning for the same day?",
+        "answer": "For same-day bookings, the cleaning must start at least 2 hours after you book and usually finishes by 6 PM, so late-afternoon or evening bookings for the same day are usually not available. Enter your address in the bEasy app to see the times available for you."
       },
       {
         "id": "FAQ-158",
@@ -95,14 +95,24 @@
     },
     "items": [
       {
+        "id": "cost",
+        "question": "How much does Deep Cleaning cost in Phnom Penh?",
+        "answer": "Deep Cleaning starts at $35 for a condo, $120 for a flat, $130 for a shophouse, and $280 for a villa. These are starting prices: the final price depends on the property type and the cleaning scope. If your home is larger or dirtier than described, we explain any price change and ask for your approval before extra work."
+      },
+      {
+        "id": "how-to-book",
+        "question": "How do I book Deep Cleaning?",
+        "answer": "Select Book Now on this page to open the bEasy app, then book Deep Cleaning for your property."
+      },
+      {
         "id": "1",
         "question": "What is the difference between Deep Cleaning and Instant Cleaning?",
-        "answer": "Deep Cleaning suits customers who want a more thorough clean of hidden grime and dirt to give your home a complete restart. Instant Cleaning is flexible hourly cleaning for lighter needs or short-notice bookings."
+        "answer": "Deep Cleaning suits customers who want a more thorough clean of hidden grime and dirt to give your home a complete restart. Instant Cleaning is flexible hourly cleaning ($15 for 1 hour, $30 for 2 hours) for lighter needs or short-notice bookings. Choose Deep Cleaning for heavy stains, detailed cleaning or move-in/move-out cleaning."
       },
       {
         "id": "2",
         "question": "Can I book Deep Cleaning for post renovation cleaning?",
-        "answer": "Deep Cleaning does not cover post renovation cleanups. Please book our Post Renovation Cleaning Service instead!"
+        "answer": "Deep Cleaning does not cover post renovation cleanups. If you have just renovated, please book our Post Renovation Cleaning service instead."
       },
       {
         "id": "FAQ-052",
@@ -144,6 +154,16 @@
     },
     "items": [
       {
+        "id": "price",
+        "question": "How much does office cleaning cost in Phnom Penh?",
+        "answer": "General office cleaning starts from $38 and deep office cleaning from $75, both for offices up to 100 m². The price rises with office size, for example $60 (general) or $125 (deep) for 101–150 m². Open the bEasy app and select Office Cleaning to see the price for your office."
+      },
+      {
+        "id": "how-to-book",
+        "question": "How do I book office cleaning or arrange regular cleaning?",
+        "answer": "For a one-time booking, open bEasy and select Office Cleaning. If you need to install it, select Get the bEasy app on this page. The price depends on your office size and whether you choose general or deep cleaning. For a regular (recurring) agreement or a custom scope, message bEasy on Telegram (t.me/bEasy_Cs) and describe your office and the areas to clean."
+      },
+      {
         "id": "FAQ-063",
         "question": "Does Office Cleaning operate at night?",
         "answer": "No. Office Cleaning is currently offered in daytime hours only. Available slots are shown when booking."
@@ -156,7 +176,7 @@
       {
         "id": "FAQ-230",
         "question": "Can I book regular office cleaning?",
-        "answer": "bEasy supports one-time bookings and separately administered regular Office Cleaning agreements."
+        "answer": "Yes. bEasy supports one-time bookings and regular Office Cleaning agreements, which are set up and managed separately. For a regular agreement, message bEasy on Telegram (t.me/bEasy_Cs)."
       },
       {
         "id": "FAQ-236",

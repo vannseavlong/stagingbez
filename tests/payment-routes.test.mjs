@@ -110,13 +110,16 @@ test("legacy-link redirects retain encoded query values on the local payment rou
   );
 });
 
-test("both payment routes bypass locale redirects while site routes still match", () => {
+test("payment routes and static homepages bypass locale redirects", () => {
   const { config } = load("middleware.ts");
   for (const pathname of [
     `/purchase-coupon?id=216`,
     `/purchase-coupon/?order=${id}`,
     `/direct-sale-payment?order=${id}`,
     `/direct-sale-payment/?order=${id}`,
+    "/en",
+    "/km/",
+    "/zh?embed=true",
   ]) {
     assert.equal(
       unstable_doesMiddlewareMatch({
@@ -127,7 +130,7 @@ test("both payment routes bypass locale redirects while site routes still match"
       pathname,
     );
   }
-  for (const pathname of ["/", "/contact", "/en/contact", "/zh"]) {
+  for (const pathname of ["/", "/contact", "/en/contact", "/zh/services/instant-cleaning"]) {
     assert.equal(
       unstable_doesMiddlewareMatch({
         config,

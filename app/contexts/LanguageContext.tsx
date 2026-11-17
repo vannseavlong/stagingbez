@@ -70,8 +70,6 @@ export function LanguageProvider({
   }, [pathname]);
 
   const changeLanguage = (code: string) => {
-    setCurrentLanguageCode(code);
-
     // Replace the language segment in the URL
     const segments = pathname.split("/").filter(Boolean);
     const currentLang = segments[0];
@@ -85,6 +83,16 @@ export function LanguageProvider({
     }
 
     const newPath = `/${segments.join("/")}`;
+    if (segments.length === 1) {
+      // Localized homepages are served as static HTML by Firebase Hosting.
+      if (currentLang !== code) {
+        const search = window.__beasyEmbed ? "?embed=true" : "";
+        window.location.assign(newPath + search);
+      }
+      return;
+    }
+
+    setCurrentLanguageCode(code);
     router.push(newPath);
   };
 

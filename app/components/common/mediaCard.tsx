@@ -1,4 +1,6 @@
 "use client";
+
+import Image from "next/image";
 import {
   Card,
   CardContent,
@@ -11,6 +13,7 @@ import { useTranslate } from "@/app/hooks/useTranslate";
 
 interface MediaCardProps {
   image: string;
+  imageSizes?: string;
   date: string;
   title: string;
   body: string;
@@ -18,6 +21,7 @@ interface MediaCardProps {
 
 export default function MediaCard({
   image,
+  imageSizes = "100vw",
   date,
   title,
   body,
@@ -26,13 +30,18 @@ export default function MediaCard({
   return (
     <Card className="text-black bg-transparent shadow-none border-0 overflow-hidden">
       {/* Image */}
-      <CardHeader className="p-0">
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-50 md:h-55 lg:h-54 object-cover"
-        />
-      </CardHeader>
+      {image && (
+        <CardHeader className="relative h-50 md:h-55 lg:h-54 p-0">
+          <Image
+            src={image}
+            alt={title}
+            fill
+            sizes={imageSizes}
+            loading="lazy"
+            className="object-cover"
+          />
+        </CardHeader>
+      )}
 
       {/* Content */}
       <CardContent className="p-0 ">

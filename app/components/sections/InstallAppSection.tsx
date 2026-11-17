@@ -9,8 +9,9 @@ type InstallSectionType = {
   items?: Array<{ key: string; title?: string; subtitle?: string }>;
 };
 
-export default function InstallSection() {
+export default function InstallSection({ eager = false }: { eager?: boolean }) {
   const { getSection, currentLanguage } = useTranslate();
+  const loading = eager ? "eager" : "lazy";
   const install = getSection("install") as InstallSectionType;
 
   const header = install?.header || {};
@@ -57,7 +58,7 @@ export default function InstallSection() {
                     alt={find("appStore").title || "App Store"}
                     width={40}
                     height={40}
-                    priority
+                    loading={loading}
                   />
                   <div className="flex flex-col items-start">
                     <span className="text-xs text-black font-light">
@@ -86,7 +87,7 @@ export default function InstallSection() {
                     alt={find("googlePlay").title || "Google Play"}
                     width={40}
                     height={40}
-                    priority
+                    loading={loading}
                   />
                   <div className="flex flex-col items-start">
                     <span className="text-xs text-black font-light">
@@ -115,7 +116,8 @@ export default function InstallSection() {
                   width={300}
                   height={600}
                   className="w-full h-auto object-contain mx-auto"
-                  priority
+                  sizes="(min-width: 640px) 260px, 220px"
+                  loading={loading}
                 />
               </div>
             </div>
@@ -137,7 +139,8 @@ export default function InstallSection() {
                 width={420}
                 height={840}
                 className="w-full h-auto object-contain lg:ml-auto"
-                priority
+                sizes="420px"
+                loading={loading}
               />
             </div>
           </div>

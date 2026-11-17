@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
               >
                 https://suntel.io/privacy
               </a>{" "}
-              for bEasy's Privacy Policy.
+              for bEasy&apos;s Privacy Policy.
             </p>
           </section>
         </div>

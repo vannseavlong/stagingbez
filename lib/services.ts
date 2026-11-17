@@ -19,13 +19,12 @@ export const SERVICE_SLUGS: Record<number, string> = {
   9: "instant-cleaning",
 };
 
-// App deep links (AppsFlyer OneLink) for each service's "Book Now" buttons
+// App deep links for services with a dedicated booking destination.
 const DEFAULT_BOOKING_LINK = "https://beasy.onelink.me/n7UZ/6tsirqzp";
 
 const SERVICE_BOOKING_LINKS: Record<number, string> = {
   1: "https://beasy.onelink.me/n7UZ/uf1duqd3",
   2: "https://beasy.onelink.me/n7UZ/j2woz63h",
-  3: "https://beasy.onelink.me/n7UZ/9bc1c99o",
   4: "https://beasy.onelink.me/n7UZ/rr4cxrbr",
   6: "https://beasy.onelink.me/n7UZ/dxq7gxpk",
   7: "https://beasy.onelink.me/n7UZ/jmh0c54e",
@@ -107,17 +106,17 @@ export const SERVICE_META_OVERRIDES: Record<number, Record<"en" | "km" | "zh", {
     en: {
       title: "Instant Cleaning from $15/Hour in Phnom Penh | bEasy",
       description:
-        "Book an hourly cleaner in Phnom Penh from $15/hour. Pick the rooms and tasks you want cleaned, no full package needed. Instant Cleaning by bEasy.",
+        "Book an hourly cleaner in Phnom Penh: $15 for 1 hour or $30 for 2 hours. Pick the rooms and tasks you want cleaned, no full package needed. Instant Cleaning by bEasy.",
     },
     km: {
       title: "សេវាសម្អាតរហ័ស ចាប់ពី $15/ម៉ោង នៅភ្នំពេញ | bEasy",
       description:
-        "កក់អ្នកសម្អាតតាមម៉ោង នៅភ្នំពេញ ចាប់ពី $15/ម៉ោង។ ជ្រើសរើសតំបន់ និងកិច្ចការដែលចង់សម្អាត មិនចាំបាច់កក់កញ្ចប់ពេញ។ សេវាសម្អាតរហ័ស bEasy។",
+        "កក់អ្នកសម្អាតតាមម៉ោង នៅភ្នំពេញ៖ $15 សម្រាប់ 1 ម៉ោង ឬ $30 សម្រាប់ 2 ម៉ោង។ ជ្រើសរើសតំបន់ និងកិច្ចការដែលចង់សម្អាត មិនចាំបាច់កក់កញ្ចប់ពេញ។ សេវាសម្អាតរហ័ស bEasy។",
     },
     zh: {
       title: "金边即时清洁，每小时 $15 起 | bEasy",
       description:
-        "在金边按小时预订清洁人员，每小时 $15 起。自选区域和任务，无需预订整套服务。bEasy 即时清洁。",
+        "在金边按小时预订清洁人员：1 小时 $15，2 小时 $30。自选区域和任务，无需预订整套服务。bEasy 即时清洁。",
     },
   },
 };
