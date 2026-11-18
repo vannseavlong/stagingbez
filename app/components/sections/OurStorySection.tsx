@@ -14,7 +14,8 @@ type Props = {
 
 const row = "grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-stretch text-left";
 const imageCol = "lg:h-full";
-const imageBox = "relative w-full aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[420px] overflow-hidden rounded-2xl";
+// Photos are portrait (3:4): 4:5 on phones, 4:3 on tablets, text height on desktop; object position keeps faces in frame.
+const imageBox = "relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[420px] overflow-hidden rounded-2xl";
 
 function Paragraphs({ items, lang }: { items: string[]; lang: string }) {
   return (
@@ -45,11 +46,11 @@ export default function OurStory({ story, missionVision, lang }: Props) {
           <div className={imageCol}>
             <div className={imageBox}>
               <Image
-                src="/images/about/about1.webp"
+                src="/images/about/OUR_STORY.webp"
                 alt={story.imageAlt}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+                className="object-cover object-[center_40%]"
               />
             </div>
           </div>
@@ -59,11 +60,11 @@ export default function OurStory({ story, missionVision, lang }: Props) {
           <div className={`${imageCol} order-2 lg:order-1`}>
             <div className={imageBox}>
               <Image
-                src="/images/about/about2.webp"
+                src="/images/about/OUR_VISION.webp"
                 alt={missionVision.imageAlt}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+                className="object-cover object-[center_30%]"
               />
             </div>
           </div>
