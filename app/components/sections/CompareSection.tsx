@@ -4,9 +4,9 @@ import React from "react";
 import Comparer from "@/app/components/common/comparer";
 import { useTranslate } from "@/app/hooks/useTranslate";
 
-// Static imports ensure caching
-import beforeImgFile from "../../../public/images/compare/_Before_.webp";
-import afterImgFile from "../../../public/images/compare/_After_.webp";
+// Static imports ensure caching. Real bEasy job photos (same sofa, same framing).
+import beforeImgFile from "../../../public/images/compare/before-v2.webp";
+import afterImgFile from "../../../public/images/compare/after-v2.webp";
 import { SECTION_DESC, SECTION_EYEBROW, SECTION_TITLE } from "@/app/components/common/sectionText";
 
 export default function CompareSection() {
@@ -42,6 +42,8 @@ export default function CompareSection() {
               <Comparer
                 beforeImg={beforeImgFile}
                 afterImg={afterImgFile}
+                beforeAlt={compare?.images?.beforeAlt}
+                afterAlt={compare?.images?.afterAlt}
                 className="shadow-lg w-full"
                 initialPosition={0.5}
                 handleSize={32}

@@ -254,7 +254,6 @@ export default async function ServiceDetailPage({
           className="bg-white"
         />
 
-        <div className="hidden lg:block bg-white h-16" />
 
         {/* About section (top of page) */}
         <AboutUsSection serviceId={currentId} suppressBackground={true} />
@@ -276,7 +275,7 @@ export default async function ServiceDetailPage({
 
           {/* Services carousel ("Start from" prices, always above How it works) */}
           <ContainWrapper>
-            <div className="pt-8">
+            <div>
               <ServiceCarouselWithHeader
                 subtitle={detail?.serviceType?.subtitle || "SERVICE PRICES"}
                 title={detail?.serviceType?.title || "Find Your Perfect Plan"}
@@ -325,12 +324,14 @@ export default async function ServiceDetailPage({
           </ContainWrapper>
 
           {/* Article cards: same nested containers as the FAQ above (ContainWrapper
-              without its 160px top padding), so both share one left edge at every width. */}
+              without its 160px top padding), so both share one left edge at every width.
+              Part of the FAQ block (64px below it); the margin sits on RelatedLinks, which renders
+              nothing when there are no published guides, so the next section keeps the standard gap. */}
           <div className="bg-white">
-            <div className="lg:max-w-[1440px] lg:mx-auto px-6 sm:px-8 lg:px-16 -mt-6 md:-mt-10">
+            <div className="lg:max-w-[1440px] lg:mx-auto px-6 sm:px-8 lg:px-16">
               <div className="max-w-360 mx-auto px-4">
                 <div className="max-w-4xl mx-auto">
-                  <RelatedLinks lang={languageCode} guideIds={guidesForService(currentId)} className="" />
+                  <RelatedLinks lang={languageCode} guideIds={guidesForService(currentId)} className="mt-16" />
                 </div>
               </div>
             </div>

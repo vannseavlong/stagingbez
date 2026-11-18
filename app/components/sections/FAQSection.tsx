@@ -180,9 +180,8 @@ const FAQSection: React.FC<{ titleAs?: "h1" | "h2" }> = ({
                       return (
                         <div
                           key={faq?.id || index}
-                          className={`pb-4 ${
-                            isLast ? "" : "border-b border-gray-200"
-                          }`}
+                          // Padding only above a divider: the last item adds no extra section gap.
+                          className={isLast ? "" : "pb-4 border-b border-gray-200"}
                         >
                           <button
                             className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"

@@ -13,7 +13,8 @@ type Props = {
 };
 
 // How It Works scroll layout, one tree for all screen sizes.
-// Desktop: heading + steps pin together under the 86px navbar; text left, screenshot right.
+// Desktop: heading + steps pin together 32px under the 86px navbar (no own top/bottom padding,
+// so the section keeps the standard gap); text left, screenshot right.
 // Mobile: the panel pins with the heading pushed above the screen (sticky top = 80px navbar
 // minus the heading height), so the heading scrolls away and the step + screenshot fill the screen.
 export function StepScroll({ items, header }: Props) {
@@ -50,11 +51,12 @@ export function StepScroll({ items, header }: Props) {
   return (
     <div
       ref={containerRef}
-      className="relative [--frame-h:100vh] lg:[--frame-h:85vh]"
+      // -mb-4: the mobile panel's bottom padding is only for the pinned view, not extra section gap.
+      className="relative -mb-4 lg:mb-0 [--frame-h:100vh] lg:[--frame-h:85vh]"
       style={{ height: `calc(var(--frame-h) * ${frames.length})` }}
     >
       <div
-        className="sticky top-[calc(80px-var(--head-h))] h-[calc(100svh-80px+var(--head-h))] flex flex-col px-4 pb-4 lg:top-[86px] lg:h-auto lg:pt-8 lg:pb-8"
+        className="sticky top-[calc(80px-var(--head-h))] h-[calc(100svh-80px+var(--head-h))] flex flex-col px-4 pb-4 lg:top-[118px] lg:h-auto lg:pb-0"
         style={{ "--head-h": `${headH}px` } as CSSProperties}
       >
         {header && (

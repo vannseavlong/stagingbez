@@ -14,6 +14,9 @@ import { CompareHandle } from "../icons/svgs";
 type ComparerProps = {
   beforeImg: string | StaticImageData;
   afterImg: string | StaticImageData;
+  // Localized, descriptive alt text for each photo.
+  beforeAlt?: string;
+  afterAlt?: string;
   className?: string;
   initialPosition?: number; // 0..1
   handleSize?: number;
@@ -24,6 +27,8 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(Math.max(v, a), b);
 function ComparerComponent({
   beforeImg,
   afterImg,
+  beforeAlt = "Before cleaning",
+  afterAlt = "After cleaning by bEasy",
   className,
   initialPosition = 0.5,
   handleSize = 36,
@@ -153,7 +158,7 @@ function ComparerComponent({
     >
       <Image
         src={afterImg}
-        alt="After cleaning by bEasy"
+        alt={afterAlt}
         onLoad={onImageLoad}
         className="block select-none"
         draggable={false}
@@ -176,7 +181,7 @@ function ComparerComponent({
       >
         <Image
           src={beforeImg}
-          alt="Before cleaning"
+          alt={beforeAlt}
           onLoad={onImageLoad}
           className="block select-none"
           draggable={false}
