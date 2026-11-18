@@ -7,39 +7,70 @@
   "items": [
     {
       "id": "guestMode",
-      "title": "Guest Mode",
-      "imageName": "guestMode",
-      "description": "កក់សេវា ងាយស្រួល និងរហ័ស។"
+      "title": "1. ចាប់ផ្តើមក្នុង Guest Mode",
+      "description": "បើកកម្មវិធី bEasy ហើយមើលសេវាកម្មសម្អាតដែលមានក្នុង Guest Mode។ ចូលគណនី ឬបង្កើតគណនីនៅពេលអ្នករួចរាល់ក្នុងការកក់។",
+      "images": [
+        "/images/how_it_works/guest.webp"
+      ]
     },
     {
-      "id": "allServices",
-      "title": "សេវាកម្មទាំងអស់",
-      "imageName": "allService",
-      "description": "ស្វែងរកសេវាកម្មសម្អាត​ ការសម្អាតម៉ាស៊ីនត្រជាក់ ការសម្អាតសាឡុង និងច្រើនទៀត ទាំងអស់មាននៅក្នុង App bEasy។"
+      "id": "explore",
+      "title": "2. ស្វែងរកសេវាកម្មសម្អាត",
+      "description": "មើលសេវាកម្មសម្អាតដែលមាននៅលើ bEasy រួមមាន ការសម្អាតផ្ទះ ការសម្អាតស៊ីជម្រៅ ការសម្អាតការិយាល័យ និងការសម្អាតជំនាញ។",
+      "images": [
+        "/images/how_it_works/explore.webp"
+      ]
     },
     {
-      "id": "paymentOptions",
-      "title": "របៀបបង់ប្រាក់",
-      "imageName": "payment",
-      "description": "បង់ប្រាក់ដោយកាត ឬ វ៉ុលឡែត ឬក៏បង់ដោយផ្ទាល់។ ការបង់ប្រាក់មានភាពងាយស្រួល និងសុវត្ថិភាព។"
+      "id": "select",
+      "title": "3. ជ្រើសរើសសេវាកម្មរបស់អ្នក",
+      "description": "ជ្រើសរើសសេវាកម្មសម្អាតដែលសមស្របបំផុតនឹងអចលនទ្រព្យ និងតម្រូវការរបស់អ្នក។ សេវាកម្មខ្លះអាចកក់បានដោយផ្ទាល់ ចំណែកសេវាកម្មខ្លះទៀតអាចត្រូវការការស្នើសុំតម្លៃតាមតម្រូវការ។",
+      "images": [
+        "/images/how_it_works/select-service-1.webp",
+        "/images/how_it_works/select-service-2.webp"
+      ]
     },
     {
-      "id": "reschedule",
-      "title": "ប្ដូរពេលវេលា",
-      "imageName": "reschedule",
-      "description": "ប្ដូរពេលវេលាបានយ៉ាងងាយស្រួល។"
+      "id": "details",
+      "title": "4. បញ្ចូលព័ត៌មានការកក់",
+      "description": "បញ្ចូលទីតាំងសេវាកម្ម ព័ត៌មានដែលត្រូវការ និងថ្ងៃ ម៉ោងដែលអ្នកចង់បាន។ ម៉ោងណាត់ដែលអាចកក់បាន អាស្រ័យលើតម្រូវការសេវាកម្ម និងសមត្ថភាពសម្អាត។",
+      "images": [
+        "/images/how_it_works/booking-detail-address.webp",
+        "/images/how_it_works/booking-detail-slot.webp"
+      ]
     },
     {
-      "id": "dateTime",
-      "title": "ជ្រើសរើសថ្ងៃ និងម៉ោង",
-      "imageName": "dateTime",
-      "description": "ជ្រើសរើសម៉ោងដែលសមស្របសម្រាប់អ្នក។"
+      "id": "review",
+      "title": "5. ពិនិត្យការកក់របស់អ្នក",
+      "description": "ពិនិត្យព័ត៌មានលម្អិតសេវាកម្ម តម្លៃ និងលក្ខខណ្ឌពាក់ព័ន្ធ មុនពេលបញ្ជាក់ការកក់របស់អ្នក។",
+      "images": [
+        "/images/how_it_works/review-booking-info.webp"
+      ]
     },
     {
-      "id": "rating",
-      "title": "អ្នកសម្អាតបានទុកចិត្ត",
-      "imageName": "rating",
-      "description": "សេវាកម្មរបស់អ្នកត្រូវបានចាត់តាំងទៅអ្នកសម្អាត ឬអ្នកជំនាញ bEasy ដែលបានបណ្តុះបណ្តាល និងមានគុណវុឌ្ឍិ ស្របតាមតម្រូវការការងារ និងភាពទំនេររបស់ពួកគេ។"
+      "id": "payment",
+      "title": "6. ជ្រើសរើសវិធីបង់ប្រាក់",
+      "description": "បង់ប្រាក់យ៉ាងងាយស្រួល ដោយប្រើវិធីបង់ប្រាក់ណាមួយដែលបង្ហាញនៅពេលទូទាត់។ វិធីបង់ប្រាក់ដែលមាន អាចខុសគ្នាទៅតាមសេវាកម្ម។",
+      "images": [
+        "/images/how_it_works/choose-payment-option.webp"
+      ]
+    },
+    {
+      "id": "receive",
+      "title": "7. ទទួលសេវាកម្មសម្អាត",
+      "description": "bEasy ចាត់តាំងបុគ្គលិកសម្អាតដែលសមស្រប ផ្អែកលើតម្រូវការសេវាកម្មដែលបានបញ្ជាក់ និងកម្លាំងពលកម្មដែលមាន។",
+      "images": [
+        "/images/how_it_works/receive-cleaning-service-1.webp",
+        "/images/how_it_works/receive-cleaning-service-2.webp"
+      ]
+    },
+    {
+      "id": "support",
+      "title": "8. ទាក់ទងសេវាអតិថិជននៅពេលត្រូវការ",
+      "description": "ប្រសិនបើអ្នកមានសំណួរ ត្រូវការជំនួយក្នុងការផ្លាស់ប្តូរការកក់ដែលមានសិទ្ធិ ឬចង់រាយការណ៍បញ្ហាសេវាកម្ម សូមទាក់ទងសេវាអតិថិជន bEasy។",
+      "images": [
+        "/images/how_it_works/contact-support.webp"
+      ]
     }
   ]
 }

@@ -33,6 +33,13 @@ export const localBusinessJsonLd = {
   "@type": "LocalBusiness",
   "@id": `${SITE_URL}/#business`,
   name: "bEasy Cambodia",
+  // Operating company, same legal name as the invoices and the About Us page.
+  legalName: "Suntel Technology (Cambodia) Co., Ltd.",
+  parentOrganization: {
+    "@type": "Organization",
+    name: "Suntel Technology (Cambodia) Co., Ltd.",
+    url: "https://suntel.io",
+  },
   description:
     "Book home, office, deep, AC, washing machine, refrigerator, sofa and post-renovation cleaning in Phnom Penh with the bEasy app.",
   url: SITE_URL,

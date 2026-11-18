@@ -4,17 +4,29 @@ import { useRef } from "react";
 import { useInView } from "framer-motion";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import CoreValue from "@/app/components/common/core-value";
+import { SECTION_DESC, SECTION_EYEBROW, SECTION_TITLE } from "@/app/components/common/sectionText";
 
 // ✅ Main section (AboutUs)
+
+type AboutContent = {
+  header?: { subtitle?: string; title?: string; description?: string };
+  items?: Array<{ key: string; title?: string; description?: string }>;
+};
 
 type Props = {
   serviceId?: string | number;
   suppressBackground?: boolean;
+  // Page-specific copy (e.g. About Us) instead of the shared "about" section.
+  content?: AboutContent;
+  // Icon overrides by item key; keys not listed use the default icons.
+  icons?: Record<string, string>;
 };
 
 export default function AboutUsSection({
   serviceId,
   suppressBackground,
+  content,
+  icons,
 }: Props) {
   const { getSection } = useTranslate();
   const backgroundWindow = useRef<HTMLDivElement>(null);
@@ -32,8 +44,8 @@ export default function AboutUsSection({
 
   // If a serviceId is provided, try to load the service-specific about entry
   // from the translations (registered under `serviceDetailAbout` in useTranslate).
-  let aboutSection: any = defaultAbout;
-  if (typeof serviceId !== "undefined" && serviceId !== null) {
+  let aboutSection: any = content ?? defaultAbout;
+  if (!content && typeof serviceId !== "undefined" && serviceId !== null) {
     const serviceAboutMap = getSection("serviceDetailAbout") as Record<
       string,
       any
@@ -91,9 +103,11 @@ export default function AboutUsSection({
   const features = (
     Array.isArray(aboutSection.items) ? aboutSection.items : []
   ).map((it: any, idx: number) => ({
-    icon: useServiceIcons
-      ? itemIcons![idx] ?? DEFAULT_ICON
-      : imageMap[it?.key] ?? DEFAULT_ICON,
+    icon:
+      icons?.[it?.key] ??
+      (useServiceIcons
+        ? itemIcons![idx] ?? DEFAULT_ICON
+        : imageMap[it?.key] ?? DEFAULT_ICON),
     title: it.title || "",
     description: it.description || "",
   }));
@@ -124,17 +138,17 @@ export default function AboutUsSection({
         <div className="lg:max-w-[1440px] lg:mx-auto px-6 sm:px-8 lg:px-16 pb-16">
           <div className="mb-4 pt-30 lg:pt-40">
             <div className="flex items-center text-black mb-3 lg:mb-0 md:mb-3">
-              <h5 className="text-[16px] font-bold leading-[32px] tracking-[1.5px] text-beasy-gradient mr-3 whitespace-nowrap opacity-80 font-sans">
+              <p className={`${SECTION_EYEBROW} mr-3 whitespace-nowrap`}>
                 {aboutSection.header?.subtitle}
-              </h5>
+              </p>
             </div>
           </div>
           <div className="flex flex-col lg:flex-row justify-between items-start gap-6 lg:gap-8 md:gap-6 text-left">
-            <h2 className="w-full lg:w-[420px] text-black text-[24px] md:text-[32px] lg:text-[32px] font-bold tracking-wide leading-snug font-sans">
+            <h2 className={`${SECTION_TITLE} w-full lg:w-[420px]`}>
               {aboutSection.header?.title}
             </h2>
             <div className="flex justify-start w-full mb-6 lg:mb-0 md:justify-start lg:justify-end lg:w-[60%] lg:py-0">
-              <p className="text-[#3D3D3D] font-medium text-[16px] md:text-[18px] lg:text-[18px] leading-[150%] lg:max-w-[560px] md:max-w-[520px] text-left font-sans">
+              <p className={`${SECTION_DESC} lg:max-w-[560px] md:max-w-[520px] text-left`}>
                 {aboutSection.header?.description}
               </p>
             </div>

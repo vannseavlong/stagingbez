@@ -92,7 +92,7 @@ const FAQServiceDetail: React.FC<FAQServiceDetailProps> = ({ serviceKey }) => {
   }
 
   return (
-    <section className="w-full bg-white py-16 md:py-20">
+    <section className="w-full bg-white">
       <div className="max-w-360 mx-auto px-4">
         <div className="text-center mb-12 md:mb-16">
           <div className="flex items-center justify-center mb-4">
@@ -125,7 +125,8 @@ const FAQServiceDetail: React.FC<FAQServiceDetailProps> = ({ serviceKey }) => {
               return (
                 <div
                   key={faq?.id || index}
-                  className={`pb-6 ${isLast ? "" : "border-b border-gray-200"}`}
+                  // Padding only above a divider: the last item adds no extra section gap.
+                  className={isLast ? "" : "pb-6 border-b border-gray-200"}
                 >
                   <button
                     className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"

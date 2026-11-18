@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { trackFAQInteraction } from "@/lib/analytics";
+import { SECTION_DESC, SECTION_EYEBROW, SECTION_TITLE } from "@/app/components/common/sectionText";
 
 type FAQTranslationItem = {
   id?: string;
@@ -116,21 +117,16 @@ const FAQSection: React.FC<{ titleAs?: "h1" | "h2" }> = ({
         <div className="text-center mb-20 md:mb-24">
           <div className="flex items-center justify-center mb-4">
             <span
-              className="text-[16px] md:text-[16px] font-bold uppercase leading-8 tracking-wide font-sans"
-              style={{
-                background: "linear-gradient(90deg,#1B4CFA,#102C90)",
-                WebkitBackgroundClip: "text",
-                color: "transparent",
-              }}
+              className={SECTION_EYEBROW}
             >
               {displayData.header.subtitle}
             </span>
           </div>
-          <TitleTag className="text-[24px] md:text-[32px] font-bold text-[#1A1A1A] leading-tight font-sans">
+          <TitleTag className={SECTION_TITLE}>
             {displayData.header.title}
           </TitleTag>
           <div className="mx-auto mt-6 max-w-xl px-4">
-            <span className="text-[16px] md:text-[18px] font-medium text-[#3D3D3D] leading-relaxed font-sans">
+            <span className={SECTION_DESC}>
               {displayData.header.description}
             </span>
           </div>
@@ -184,9 +180,8 @@ const FAQSection: React.FC<{ titleAs?: "h1" | "h2" }> = ({
                       return (
                         <div
                           key={faq?.id || index}
-                          className={`pb-4 ${
-                            isLast ? "" : "border-b border-gray-200"
-                          }`}
+                          // Padding only above a divider: the last item adds no extra section gap.
+                          className={isLast ? "" : "pb-4 border-b border-gray-200"}
                         >
                           <button
                             className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"

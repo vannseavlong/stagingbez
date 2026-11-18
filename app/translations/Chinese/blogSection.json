@@ -7,39 +7,70 @@
   "items": [
     {
       "id": "guestMode",
-      "title": "访客模式",
-      "imageName": "guestMode",
-      "description": "仅需几步即可预订，简单快捷。"
+      "title": "1. 以访客模式开始",
+      "description": "打开 bEasy 应用，在访客模式下浏览可用的清洁服务。准备预订时再登录或创建账户。",
+      "images": [
+        "/images/how_it_works/guest.webp"
+      ]
     },
     {
-      "id": "allServices",
-      "title": "一站式服务",
-      "imageName": "allService",
-      "description": "清洁、空调清洗、软装清洁等服务，一应俱全，尽在应用程序。"
+      "id": "explore",
+      "title": "2. 浏览清洁服务",
+      "description": "浏览 bEasy 提供的清洁服务，包括家居清洁、深度清洁、办公室清洁和专项清洁。",
+      "images": [
+        "/images/how_it_works/explore.webp"
+      ]
     },
     {
-      "id": "paymentOptions",
-      "title": "多种支付方式",
-      "imageName": "payment",
-      "description": "支持银行卡、移动钱包或现金支付。"
+      "id": "select",
+      "title": "3. 选择您的服务",
+      "description": "选择最适合您的房屋和需求的清洁服务。部分服务可直接预订，其他服务可能需要定制报价。",
+      "images": [
+        "/images/how_it_works/select-service-1.webp",
+        "/images/how_it_works/select-service-2.webp"
+      ]
     },
     {
-      "id": "reschedule",
-      "title": "轻松改期",
-      "imageName": "reschedule",
-      "description": "随时更改预订，操作简单。"
+      "id": "details",
+      "title": "4. 填写预订信息",
+      "description": "输入服务地址、所需信息以及首选日期和时间。可预约的时段取决于服务需求和清洁人力。",
+      "images": [
+        "/images/how_it_works/booking-detail-address.webp",
+        "/images/how_it_works/booking-detail-slot.webp"
+      ]
     },
     {
-      "id": "dateTime",
-      "title": "选择日期与时间",
-      "imageName": "dateTime",
-      "description": "选择适合您的上午、下午或晚上时段。"
+      "id": "review",
+      "title": "5. 确认您的预订",
+      "description": "在确认预订前，检查服务详情、价格和适用条款。",
+      "images": [
+        "/images/how_it_works/review-booking-info.webp"
+      ]
     },
     {
-      "id": "rating",
-      "title": "信赖的服务人员",
-      "imageName": "rating",
-      "description": "您的服务将根据工作需求和人员安排，指派给经过培训、符合资质的 bEasy 清洁人员或服务专业人员。"
+      "id": "payment",
+      "title": "6. 选择支付方式",
+      "description": "使用结账时显示的支付方式轻松付款。可用的支付方式可能因服务而异。",
+      "images": [
+        "/images/how_it_works/choose-payment-option.webp"
+      ]
+    },
+    {
+      "id": "receive",
+      "title": "7. 享受清洁服务",
+      "description": "bEasy 根据已确认的服务需求和可用人力，指派合适的清洁人员。",
+      "images": [
+        "/images/how_it_works/receive-cleaning-service-1.webp",
+        "/images/how_it_works/receive-cleaning-service-2.webp"
+      ]
+    },
+    {
+      "id": "support",
+      "title": "8. 需要时联系客服",
+      "description": "如有疑问、需要协助办理符合条件的预订变更，或想反馈服务问题，请联系 bEasy 客服。",
+      "images": [
+        "/images/how_it_works/contact-support.webp"
+      ]
     }
   ]
 }

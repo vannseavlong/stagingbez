@@ -67,7 +67,7 @@ export default function ContactSection() {
               <div className="hidden lg:block w-full h-auto max-w-150 lg:-mt-8">
                 <Image
                   className="w-full h-full object-cover "
-                  src="/images/location.webp"
+                  src="/images/bEasy-map.webp"
                   alt="bEasy office location map, Toul Kork, Phnom Penh"
                   width={600}
                   height={400}
@@ -79,7 +79,7 @@ export default function ContactSection() {
               <div className="hidden md:block lg:hidden w-screen -mx-6 sm:-mx-8 lg:-mx-16 h-auto">
                 <Image
                   className="w-full h-full object-cover"
-                  src="/images/location.webp"
+                  src="/images/bEasy-map.webp"
                   alt="bEasy office location map, Toul Kork, Phnom Penh"
                   width={1200}
                   height={500}
@@ -91,7 +91,7 @@ export default function ContactSection() {
               <div className="block md:hidden w-screen -mx-6 sm:-mx-8 lg:-mx-16 h-auto">
                 <Image
                   className="w-full h-full object-cover"
-                  src="/images/location.webp"
+                  src="/images/bEasy-map.webp"
                   alt="bEasy office location map, Toul Kork, Phnom Penh"
                   width={800}
                   height={400}

@@ -4,5 +4,9 @@
     "subtitle": "BEFORE & AFTER",
     "title": "Transformations You'll Love",
     "description": "See the difference our on-demand cleaning service makes. From cluttered living rooms to sparkling spaces, our professional cleaners deliver results that speak for themselves."
+  },
+  "images": {
+    "beforeAlt": "Fabric sofa with heavy stains before cleaning",
+    "afterAlt": "The same fabric sofa after cleaning by bEasy"
   }
 }

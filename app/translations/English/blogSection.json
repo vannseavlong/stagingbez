@@ -7,39 +7,70 @@
   "items": [
     {
       "id": "guestMode",
-      "title": "Guest Mode",
-      "imageName": "guestMode",
-      "description": "Book your cleaning in just a few taps - simple, fast, and hassle-free."
+      "title": "1. Start in Guest Mode",
+      "description": "Open the bEasy app and browse available cleaning services in guest mode. Sign in or create an account when you are ready to book.",
+      "images": [
+        "/images/how_it_works/guest.webp"
+      ]
     },
     {
-      "id": "allServices",
-      "title": "All Services in One Place",
-      "imageName": "allService",
-      "description": "Find cleaning, AC cleaning, upholstery and more — all from the app."
+      "id": "explore",
+      "title": "2. Explore Cleaning Services",
+      "description": "Browse bEasy’s available cleaning services, including home cleaning, deep cleaning, office cleaning and specialised cleaning.",
+      "images": [
+        "/images/how_it_works/explore.webp"
+      ]
     },
     {
-      "id": "paymentOptions",
-      "title": "Choose Way to Pay",
-      "imageName": "payment",
-      "description": "Pay you way - bWallet, ABAKHQR, card, or cash on delivery. Every payment is secure, so you can book with confidence."
+      "id": "select",
+      "title": "3. Select Your Service",
+      "description": "Choose the cleaning service that best suits your property and requirements. Some services can be booked directly, while others may require a customised quotation.",
+      "images": [
+        "/images/how_it_works/select-service-1.webp",
+        "/images/how_it_works/select-service-2.webp"
+      ]
     },
     {
-      "id": "reschedule",
-      "title": "Easy Rescheduling",
-      "imageName": "reschedule",
-      "description": "Change your booking in seconds without hassle."
+      "id": "details",
+      "title": "4. Provide Your Booking Details",
+      "description": "Enter the service location, required information and preferred date and time. Available appointment slots depend on service requirements and cleaning capacity.",
+      "images": [
+        "/images/how_it_works/booking-detail-address.webp",
+        "/images/how_it_works/booking-detail-slot.webp"
+      ]
     },
     {
-      "id": "dateTime",
-      "title": "Pick Date & Time",
-      "imageName": "dateTime",
-      "description": "Choose a slot that works for you — morning, afternoon or evening."
+      "id": "review",
+      "title": "5. Review Your Booking",
+      "description": "Check the service details, price and applicable terms before confirming your booking.",
+      "images": [
+        "/images/how_it_works/review-booking-info.webp"
+      ]
     },
     {
-      "id": "rating",
-      "title": "Trusted Cleaners",
-      "imageName": "rating",
-      "description": "Your service is assigned to trained and qualified bEasy cleaners or service professionals based on job requirements and availability."
+      "id": "payment",
+      "title": "6. Choose a Payment Option",
+      "description": "Pay easily using one of the payment options shown at checkout. Available payment methods may vary by service.",
+      "images": [
+        "/images/how_it_works/choose-payment-option.webp"
+      ]
+    },
+    {
+      "id": "receive",
+      "title": "7. Receive Your Cleaning Service",
+      "description": "bEasy assigns suitable cleaning personnel based on confirmed service requirements and available manpower.",
+      "images": [
+        "/images/how_it_works/receive-cleaning-service-1.webp",
+        "/images/how_it_works/receive-cleaning-service-2.webp"
+      ]
+    },
+    {
+      "id": "support",
+      "title": "8. Contact Support When Needed",
+      "description": "If you have questions, need assistance with an eligible booking change or wish to report a service issue, contact bEasy customer support.",
+      "images": [
+        "/images/how_it_works/contact-support.webp"
+      ]
     }
   ]
 }

@@ -17,7 +17,7 @@ import EmbedFlagScript from "../components/EmbedFlagScript";
 export const metadata: Metadata = {
   title: "bEasy Cambodia: Home & Office Cleaning in Phnom Penh",
   description:
-    "Book home, office, deep, AC and refrigerator cleaning in Phnom Penh and across Cambodia with the bEasy app.",
+    "Book home, office, deep, AC and refrigerator cleaning in Phnom Penh, Cambodia with the bEasy app.",
   icons: {
     icon: [
       { url: "/icons/beasy-64.png", sizes: "64x64", type: "image/png" },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     locale: "km_KH",
     title: "bEasy Cambodia: Home & Office Cleaning in Phnom Penh",
     description:
-      "Book home, office, deep, AC and refrigerator cleaning in Phnom Penh and across Cambodia with the bEasy app.",
+      "Book home, office, deep, AC and refrigerator cleaning in Phnom Penh, Cambodia with the bEasy app.",
   },
   twitter: {
     card: "summary_large_image",
