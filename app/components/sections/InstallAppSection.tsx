@@ -3,18 +3,26 @@
 import Image from "next/image";
 import { Button } from "../ui/button";
 import { useTranslate } from "@/app/hooks/useTranslate";
+import { SECTION_DESC, SECTION_EYEBROW, SECTION_TITLE } from "@/app/components/common/sectionText";
+
+type InstallHeader = { subtitle?: string; title?: string; description?: string };
 
 type InstallSectionType = {
-  header?: { title?: string; description?: string };
+  header?: InstallHeader;
   items?: Array<{ key: string; title?: string; subtitle?: string }>;
 };
 
-export default function InstallSection({ eager = false }: { eager?: boolean }) {
+// `header` replaces the shared install copy (e.g. on About Us); store buttons stay shared.
+// `eager` loads the images immediately (e.g. when the section is above the fold).
+export default function InstallSection({
+  header: headerOverride,
+  eager = false,
+}: { header?: InstallHeader; eager?: boolean } = {}) {
   const { getSection, currentLanguage } = useTranslate();
   const loading = eager ? "eager" : "lazy";
   const install = getSection("install") as InstallSectionType;
 
-  const header = install?.header || {};
+  const header = headerOverride ?? install?.header ?? {};
   const items = install?.items || [];
 
   const find = (key: string): { title?: string; subtitle?: string } =>
@@ -34,10 +42,15 @@ export default function InstallSection({ eager = false }: { eager?: boolean }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           {/* Left: Title / Description / Buttons */}
           <div className="order-2 lg:order-1 text-center lg:text-left">
-            <h2 className="text-[24px] lg:text-[32px] font-bold mb-6">
+            {header.subtitle && (
+              <p className={`${SECTION_EYEBROW} mb-4`}>
+                {header.subtitle}
+              </p>
+            )}
+            <h2 className={`${SECTION_TITLE} mb-6`}>
               {header.title}
             </h2>
-            <p className="text-[16px] md:text-[18px] font-medium text-[#3D3D3D] mb-10 max-w-2xl mx-auto lg:mx-0">
+            <p className={`${SECTION_DESC} mb-10 max-w-2xl mx-auto lg:mx-0`}>
               {header.description}
             </p>
 

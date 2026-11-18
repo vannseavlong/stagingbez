@@ -2,88 +2,58 @@
 
 import { useMemo } from "react";
 import { useTranslate } from "@/app/hooks/useTranslate";
-import { DeskScroll } from "@/app/components/common/DeskScroll";
-import { MobileScroll } from "@/app/components/common/MobileScroll";
+import { StepScroll } from "@/app/components/common/StepScroll";
+import type { StepSlide } from "@/app/hooks/useStepScroll";
+import { SECTION_DESC, SECTION_EYEBROW, SECTION_TITLE } from "@/app/components/common/sectionText";
 
-export default function HowItWorkBlog() {
-  const { getSection, languageFolder } = useTranslate();
-  const section = (getSection("blogSection") as any) || {};
-  const header = section.header || {};
-  const items = useMemo(
-    () => (section.items as Array<any>) || [],
+type BlogItem = {
+  id: string;
+  title: string;
+  description: string;
+  // Framed screenshots (see scripts/frame-screenshots.mjs), shown in order; [] = placeholder.
+  images: string[];
+};
+
+type BlogHeader = { subtitle?: string; title?: string; description?: string };
+
+type BlogSection = {
+  header?: BlogHeader;
+  items?: BlogItem[];
+};
+
+// Steps always come from the shared "blogSection" copy (Home and About Us show the same
+// steps); `header` replaces only the heading block (e.g. About Us SEO heading).
+export default function HowItWorkBlog({ header: headerOverride }: { header?: BlogHeader } = {}) {
+  const { getSection } = useTranslate();
+  const section = (getSection("blogSection") as BlogSection) || {};
+  const header = headerOverride ?? section.header ?? {};
+  const slides: StepSlide[] = useMemo(
+    () =>
+      (section.items || []).map((item) => ({
+        title: item.title,
+        description: item.description,
+        images: item.images ?? [],
+      })),
     [section.items]
   );
 
+  // Desktop: pinned with the steps so it stays visible. Mobile: scrolls away (see StepScroll).
+  const heading = (
+    <header className="text-center">
+      <p className={`${SECTION_EYEBROW} mb-2 lg:mb-3`}>{header.subtitle || "HOW IT WORKS"}</p>
+      <h2 className={`${SECTION_TITLE} mb-2 lg:mb-4`}>
+        {header.title || "Effortless Clean, Every Time"}
+      </h2>
+      <p className={`${SECTION_DESC} max-w-2xl mx-auto`}>
+        {header.description ||
+          "Book using our app in just a few taps, and enjoy a spotless home without lifting a finger."}
+      </p>
+    </header>
+  );
+
   return (
-    <div className="bg-white overflow-visible">
-      {/* Centered container to match other sections */}
-      <div className="max-w-360 overflow-visible">
-        {/* Header */}
-        <header className="pt-0 mb-0 transition-all duration-300 text-center">
-          <div>
-            <div
-              className="font-bold text-[16px] md:text-[16px] leading-8 mb-4 font-sans"
-              style={{
-                background: "linear-gradient(90deg,#1B4CFA,#102C90)",
-                WebkitBackgroundClip: "text",
-                color: "transparent",
-              }}
-            >
-              {header.subtitle || "HOW IT WORKS"}
-            </div>
-
-            <h2 className="text-[24px] md:text-[32px] font-bold text-[#1a1a1a] mb-6 font-sans">
-              {header.title || "Effortless Clean, Every Time"}
-            </h2>
-
-            <p className="text-[16px] md:text-[18px] font-medium text-[#1a1a1a] max-w-2xl mx-auto mb-0 lg:mb-20 font-sans">
-              {header.description ||
-                "Book using our app in just a few taps, and enjoy a spotless home without lifting a finger."}
-            </p>
-          </div>
-        </header>
-
-        {/* Scrollytelling body (desktop and mobile variants) */}
-        <section className="-mt-16 lg:mt-0">
-          {/* Prepare slides data once */}
-          {(() => {
-            const slides = items.map((item: any) => {
-              const id = item.id;
-              const sufMap: Record<string, string> = {
-                English: "EN",
-                Khmer: "KM",
-                Chinese: "CN",
-              };
-              const suf = sufMap[languageFolder] || "EN";
-              const imageUrl =
-                item.image ||
-                (item.imageName
-                  ? `/images/blog/${id}/${item.imageName}-${suf}.webp`
-                  : `/images/blog/${id}/${id}-${suf}.webp`);
-
-              return {
-                title: item.title,
-                description: item.description,
-                imageUrl,
-              };
-            });
-
-            return (
-              <>
-                {/* Desktop: scrollytelling with framer-motion */}
-                <div className="hidden lg:block">
-                  <DeskScroll items={slides} />
-                </div>
-
-                {/* Mobile/Tablet: sticky scrollytelling with framer-motion */}
-                <div className="lg:hidden">
-                  <MobileScroll items={slides} />
-                </div>
-              </>
-            );
-          })()}
-        </section>
-      </div>
+    <div className="bg-white max-w-360">
+      <StepScroll items={slides} header={heading} />
     </div>
   );
 }

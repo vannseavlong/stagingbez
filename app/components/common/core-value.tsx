@@ -11,11 +11,12 @@ type CoreItem = {
 
 // Rendered once and laid out with responsive classes (mobile: one column, tablet: two
 // columns, desktop: one row with dividers), so each heading appears once in the HTML.
+// Desktop row has its own top border so it stays closed even when the photo above is not showing.
 export default function CoreValue({ items }: { items: CoreItem[] }) {
   return (
     <section className="bg-white">
       <div className="max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-1 gap-4 mt-4 md:grid-cols-2 md:gap-0 md:mt-0 lg:flex lg:border-b">
+        <div className="grid grid-cols-1 gap-4 mt-4 md:grid-cols-2 md:gap-0 md:mt-0 lg:flex lg:border-y lg:border-gray-200">
           {items.map((item, i) => (
             <div
               key={i}

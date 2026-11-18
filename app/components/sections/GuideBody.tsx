@@ -3,12 +3,11 @@ import { Fragment, type ReactNode } from "react";
 import type { GuideBlock } from "@/data/guides/types";
 import { isMediaPublished, mediaHref } from "@/lib/media";
 import mediaEn from "@/app/translations/English/media.json";
-import { getServiceBookingLink, serviceHref } from "@/lib/services";
+import { getServiceBookingLink } from "@/lib/services";
+import { InlineText } from "@/app/components/common/InlineText";
 import { TELEGRAM_SUPPORT_URL } from "@/lib/constants";
 import GuideCta from "@/app/components/common/GuideCta";
 
-const INLINE = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
-const linkClass = "text-[#1B4CFA] underline underline-offset-2 hover:text-[#102C90]";
 
 // Guides cross-link to each other, but a not-yet-published article must not be
 // linked (it would 404). Drop its "See: …" pointer; a bare link falls back to plain text.
@@ -23,31 +22,16 @@ function withoutDeadLinks(text: string): string {
     .replace(/\[([^\]]+)\]\(article:(\d+)\)/g, (m, label, id) => (isLive(id) ? m : label));
 }
 
-// Renders **bold**, [label](service:ID), [label](article:ID) and [label](https://…)
-function Inline({ text: rawText, lang }: { text: string; lang: string }) {
-  const text = withoutDeadLinks(rawText);
-  const nodes: ReactNode[] = [];
-  let last = 0;
-  let key = 0;
-  for (const m of text.matchAll(INLINE)) {
-    if (m.index > last) nodes.push(text.slice(last, m.index));
-    if (m[1] !== undefined) {
-      nodes.push(<strong key={key++}><Inline text={m[1]} lang={lang} /></strong>);
-    } else {
-      const [label, target] = [m[2], m[3]];
-      const [kind, id] = target.split(":");
-      if (kind === "service") {
-        nodes.push(<Link key={key++} href={serviceHref(lang, id)} className={linkClass}>{label}</Link>);
-      } else if (kind === "article") {
-        nodes.push(<Link key={key++} href={mediaHref(lang, id)} className={linkClass}>{label}</Link>);
-      } else {
-        nodes.push(<a key={key++} href={target} className={linkClass}>{label}</a>);
-      }
-    }
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) nodes.push(text.slice(last));
-  return <>{nodes}</>;
+// Renders **bold**, [label](service:ID), [label](article:ID) and [label](https://…).
+// Unpublished articles are dropped first; the shared renderer does the rest.
+export function Inline({ text, lang }: { text: string; lang: string }) {
+  return (
+    <InlineText
+      text={withoutDeadLinks(text)}
+      lang={lang}
+      linkFor={(kind, id) => (kind === "article" ? mediaHref(lang, id) : undefined)}
+    />
+  );
 }
 
 const body = "text-[15px] md:text-[18px] leading-[1.7] md:leading-relaxed text-black/80";

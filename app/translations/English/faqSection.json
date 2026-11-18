@@ -14,7 +14,7 @@
         {
           "id": "faq_1",
           "question": "What types of services do you offer?",
-          "answer": "We offer Instant Cleaning (hourly/home cleaning), Deep Cleaning (Residential), Office Cleaning, Upholstery Cleaning (Sofa & Mattress), Washing Machine Cleaning, Aircon Cleaning, and Post-Renovation Cleaning."
+          "answer": "We offer Instant Cleaning (hourly home cleaning), Deep Cleaning (residential), Office Cleaning, Upholstery (sofa & mattress), Washing Machine, AC Cleaning, Post Renovation and Refrigerator Cleaning."
         },
         {
           "id": "faq_2",
@@ -39,12 +39,12 @@
         {
           "id": "faq_5",
           "question": "How do I book a cleaning service through the app?",
-          "answer": "Select the service you wish to book, choose the type of property that best describes the area you're looking to clean, input your address, and your preferred time and day. Booking can be made as quickly as 30 seconds!"
+          "answer": "Select the service you wish to book, choose the type of property that best describes the area you're looking to clean, input your address, and your preferred time and day. Then review your booking and choose one of the payment options shown at checkout."
         },
         {
           "id": "faq_6",
           "question": "Can I reschedule or cancel my booking?",
-          "answer": "Yes you may do so in the app. We discourage rescheduling or cancelling as our cleaners have already booked that slot for you!"
+          "answer": "You can manage eligible bookings in the bEasy app or contact bEasy customer support for help. Rescheduling and cancellation depend on the service type, booking status and applicable booking policy."
         },
         {
           "id": "faq_7",
@@ -74,7 +74,7 @@
         {
           "id": "faq_11",
           "question": "What payment methods do you accept?",
-          "answer": "We accept Visa/Mastercard Payment, ABA Pay, and cash-on-delivery."
+          "answer": "You can pay using one of the payment options shown at checkout in the bEasy app. Available payment methods may vary by service."
         },
         {
           "id": "faq_12",
