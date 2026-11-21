@@ -3,6 +3,7 @@
 import serviceDetailEn from "../app/translations/English/serviceDetail.json";
 import { SITE_URL } from "./seo";
 import { SERVICE_SLUGS } from "./services";
+import { CONTACT_PHONE_E164, OPENING_HOURS_SCHEMA } from "./contact";
 
 type ServiceBanner = {
   banner?: { title?: string; description?: string };
@@ -43,7 +44,7 @@ export const localBusinessJsonLd = {
   description:
     "Book home, office, deep, AC, washing machine, refrigerator, sofa and post-renovation cleaning in Phnom Penh with the bEasy app.",
   url: SITE_URL,
-  telephone: "+85523922220",
+  telephone: CONTACT_PHONE_E164,
   email: "support@beasy.info",
   address: {
     "@type": "PostalAddress",
@@ -51,7 +52,7 @@ export const localBusinessJsonLd = {
     addressLocality: "Khan Toul Kork, Phnom Penh",
     addressCountry: "KH",
   },
-  openingHours: "Mo-Su 08:00-18:00",
+  openingHours: OPENING_HOURS_SCHEMA,
   image: [
     `${SITE_URL}/images/bEasy_logo.webp`,
     `${SITE_URL}/images/services/general.webp`,

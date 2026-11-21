@@ -6,6 +6,7 @@ import { useTranslate } from "@/app/hooks/useTranslate";
 
 type Section = {
   header?: { subtitle?: string; title?: string; description?: string };
+  mapAlt?: string;
   items?: Array<{ key: string; title?: string; description?: string }>;
 };
 
@@ -68,7 +69,7 @@ export default function ContactSection() {
                 <Image
                   className="w-full h-full object-cover "
                   src="/images/bEasy-map.webp"
-                  alt="bEasy office location map, Toul Kork, Phnom Penh"
+                  alt={contact?.mapAlt || "bEasy office location map, Toul Kork, Phnom Penh"}
                   width={600}
                   height={400}
                   priority
@@ -80,7 +81,7 @@ export default function ContactSection() {
                 <Image
                   className="w-full h-full object-cover"
                   src="/images/bEasy-map.webp"
-                  alt="bEasy office location map, Toul Kork, Phnom Penh"
+                  alt={contact?.mapAlt || "bEasy office location map, Toul Kork, Phnom Penh"}
                   width={1200}
                   height={500}
                   priority
@@ -92,7 +93,7 @@ export default function ContactSection() {
                 <Image
                   className="w-full h-full object-cover"
                   src="/images/bEasy-map.webp"
-                  alt="bEasy office location map, Toul Kork, Phnom Penh"
+                  alt={contact?.mapAlt || "bEasy office location map, Toul Kork, Phnom Penh"}
                   width={800}
                   height={400}
                   priority

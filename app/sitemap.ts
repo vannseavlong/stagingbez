@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { existsSync } from "fs";
 import { join } from "path";
-import { DEFAULT_LOCALE, LOCALES, PAGES_LAST_MODIFIED, SITE_URL } from "@/lib/seo";
+import { DEFAULT_LOCALE, LOCALES, PAGES_LAST_MODIFIED, PAGE_LAST_MODIFIED, SITE_URL } from "@/lib/seo";
 import { sortDateToIso } from "@/lib/utils";
 import { SERVICE_SLUGS } from "@/lib/services";
 import { getMediaSlug, onlyPublished } from "@/lib/media";
@@ -20,7 +20,7 @@ type Entry = {
   priority: number;
   // Content exists in one language only; that URL is canonical, so list just it
   only?: string;
-  // yyyy-mm-dd; defaults to PAGES_LAST_MODIFIED
+  // yyyy-mm-dd; defaults to PAGE_LAST_MODIFIED[path], then PAGES_LAST_MODIFIED
   lastModified?: string;
   images?: (lang: string) => Array<string | undefined>;
 };
@@ -91,7 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return entries.flatMap(
-    ({ path, priority, only, images, lastModified = PAGES_LAST_MODIFIED }): MetadataRoute.Sitemap => {
+    ({ path, priority, only, images, lastModified = PAGE_LAST_MODIFIED[path] ?? PAGES_LAST_MODIFIED }): MetadataRoute.Sitemap => {
       if (only) {
         return [
           {

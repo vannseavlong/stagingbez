@@ -5,6 +5,7 @@
     "title": "Download bEasy App Now!",
     "description": "Book home, office and specialised cleaning services in Phnom Penh. Explore the services available through bEasy, review your booking details and arrange your next cleaning appointment through our app."
   },
+  "screenAlt": "bEasy app booking screen on a phone",
   "items": [
     {
       "key": "appStore",
