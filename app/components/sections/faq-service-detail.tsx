@@ -128,28 +128,30 @@ const FAQServiceDetail: React.FC<FAQServiceDetailProps> = ({ serviceKey }) => {
                   // Padding only above a divider: the last item adds no extra section gap.
                   className={isLast ? "" : "pb-6 border-b border-gray-200"}
                 >
-                  <button
-                    className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"
-                    onClick={() => toggleFAQ(index)}
-                    aria-expanded={isOpen}
-                  >
-                    <span className="flex-1 text-[16px] md:text-[18px] font-medium text-[#1A1A1A] text-left font-sans">
-                      {faq?.question || ""}
-                    </span>
-                    <span
-                      className={`ml-3 text-[24px] font-bold transform transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : "rotate-0"
-                      }`}
-                      style={{
-                        background: "linear-gradient(90deg,#1B4CFA,#102C90)",
-                        WebkitBackgroundClip: "text",
-                        color: "transparent",
-                      }}
-                      aria-hidden
+                  <h3 className="m-0 text-base font-normal">
+                    <button
+                      className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"
+                      onClick={() => toggleFAQ(index)}
+                      aria-expanded={isOpen}
                     >
-                      {isOpen ? "\u2212" : "+"}
-                    </span>
-                  </button>
+                      <span className="flex-1 text-[16px] md:text-[18px] font-medium text-[#1A1A1A] text-left font-sans">
+                        {faq?.question || ""}
+                      </span>
+                      <span
+                        className={`ml-3 text-[24px] font-bold transform transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : "rotate-0"
+                        }`}
+                        style={{
+                          background: "linear-gradient(90deg,#1B4CFA,#102C90)",
+                          WebkitBackgroundClip: "text",
+                          color: "transparent",
+                        }}
+                        aria-hidden
+                      >
+                        {isOpen ? "\u2212" : "+"}
+                      </span>
+                    </button>
+                  </h3>
 
                   <div
                     aria-hidden={!isOpen}
