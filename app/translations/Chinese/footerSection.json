@@ -5,6 +5,10 @@
     "title": "",
     "description": "#72 Street 608, 8 village, Sangkat  beong kork2, khan Toul kork, Phnom Penh."
   },
+  "phoneLabel": "电话",
+  "hours": "每天 08:00–18:00",
+  "logoAlt": "bEasy Cambodia 标志",
+  "socialAlt": "bEasy 在 {platform}",
   "links": {
     "company": [
       {

@@ -6,6 +6,7 @@ import { useTranslate } from "@/app/hooks/useTranslate";
 
 type Section = {
   header?: { subtitle?: string; title?: string; description?: string };
+  mapAlt?: string;
   items?: Array<{ key: string; title?: string; description?: string }>;
 };
 
@@ -30,9 +31,9 @@ export default function ContactSection() {
       {/* Header */}
       <div className="mb-5 mt-10">
         <div className="flex items-center text-black mb-5 lg:mb-5 md:mb-5">
-          <h5 className="text-base font-bold leading-8 tracking-[2px] text-beasy-gradient mr-4 whitespace-nowrap opacity-80 font-sans">
+          <p className="text-base font-bold leading-8 tracking-[2px] text-beasy-gradient mr-4 whitespace-nowrap opacity-80 font-sans">
             {header.subtitle}
-          </h5>
+          </p>
         </div>
       </div>
 
@@ -68,7 +69,7 @@ export default function ContactSection() {
                 <Image
                   className="w-full h-full object-cover "
                   src="/images/bEasy-map.webp"
-                  alt="bEasy office location map, Toul Kork, Phnom Penh"
+                  alt={contact?.mapAlt || "bEasy office location map, Toul Kork, Phnom Penh"}
                   width={600}
                   height={400}
                   priority
@@ -80,7 +81,7 @@ export default function ContactSection() {
                 <Image
                   className="w-full h-full object-cover"
                   src="/images/bEasy-map.webp"
-                  alt="bEasy office location map, Toul Kork, Phnom Penh"
+                  alt={contact?.mapAlt || "bEasy office location map, Toul Kork, Phnom Penh"}
                   width={1200}
                   height={500}
                   priority
@@ -92,7 +93,7 @@ export default function ContactSection() {
                 <Image
                   className="w-full h-full object-cover"
                   src="/images/bEasy-map.webp"
-                  alt="bEasy office location map, Toul Kork, Phnom Penh"
+                  alt={contact?.mapAlt || "bEasy office location map, Toul Kork, Phnom Penh"}
                   width={800}
                   height={400}
                   priority

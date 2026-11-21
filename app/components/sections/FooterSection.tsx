@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useLanguage } from "@/app/contexts/LanguageContext";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { trackEvent } from "@/lib/analytics";
+import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
 import { isServiceVisible, serviceHref } from "@/lib/services";
 
 export default function FooterSection() {
@@ -19,6 +20,10 @@ export default function FooterSection() {
       services?: Array<{ key: string; title: string }>;
     };
     social?: string;
+    phoneLabel?: string;
+    logoAlt?: string;
+    socialAlt?: string;
+    hours?: string;
     companyTitle?: string;
     servicesTitle?: string;
   };
@@ -28,6 +33,8 @@ export default function FooterSection() {
   const serviceItems: Array<any> = Array.isArray(serviceSection?.items)
     ? serviceSection.items
     : [];
+  const socialAlt = (platform: string) =>
+    (footer?.socialAlt || "bEasy on {platform}").replace("{platform}", platform);
   const socialLabel = footer?.social || "Find us on";
   const handleSocialClick = (platform: string, href?: string) => {
     try {
@@ -50,7 +57,7 @@ export default function FooterSection() {
               <Image
                 className="w-30 h-12 object-contain"
                 src="/images/new-logo.png"
-                alt="bEasy Cambodia logo"
+                alt={footer?.logoAlt || "bEasy Cambodia logo"}
                 width={96}
                 height={96}
                 priority
@@ -59,6 +66,14 @@ export default function FooterSection() {
 
             <p className="text-[16px] text-[#1A1A1A] opacity-80 font-medium leading-relaxed max-w-md">
               {header.description}
+            </p>
+
+            <p className="text-[16px] text-[#1A1A1A] font-medium leading-relaxed">
+              {footer.phoneLabel || "Phone"}:{" "}
+              <a href={CONTACT_PHONE_HREF} className="hover:underline">
+                {CONTACT_PHONE_DISPLAY}
+              </a>
+              {footer.hours ? <span className="block opacity-80">{footer.hours}</span> : null}
             </p>
 
             <h3 className="text-[16px] font-medium text-bllack mt-4 ">
@@ -76,7 +91,7 @@ export default function FooterSection() {
                 >
                   <Image
                     src="/images/footer_icon/telegram.png"
-                    alt="bEasy on Telegram"
+                    alt={socialAlt("Telegram")}
                     width={40}
                     height={40}
                     className="object-contain"
@@ -95,7 +110,7 @@ export default function FooterSection() {
                 >
                   <Image
                     src="/images/footer_icon/facebook.png"
-                    alt="bEasy on Facebook"
+                    alt={socialAlt("Facebook")}
                     width={40}
                     height={40}
                     className="object-contain"
@@ -115,7 +130,7 @@ export default function FooterSection() {
                 >
                   <Image
                     src="/images/footer_icon/tiktok.png"
-                    alt="bEasy on TikTok"
+                    alt={socialAlt("TikTok")}
                     width={40}
                     height={40}
                     className="object-contain"
@@ -134,7 +149,7 @@ export default function FooterSection() {
                 >
                   <Image
                     src="/images/footer_icon/instagram.png"
-                    alt="bEasy on Instagram"
+                    alt={socialAlt("Instagram")}
                     width={40}
                     height={40}
                     className="object-contain"
@@ -153,7 +168,7 @@ export default function FooterSection() {
                 >
                   <Image
                     src="/images/footer_icon/youtube.svg"
-                    alt="bEasy on YouTube"
+                    alt={socialAlt("YouTube")}
                     width={40}
                     height={40}
                     className="object-contain"
@@ -172,7 +187,7 @@ export default function FooterSection() {
                 >
                   <Image
                     src="/images/footer_icon/xiaohongshu.png"
-                    alt="bEasy on RedNote"
+                    alt={socialAlt("RedNote")}
                     width={40}
                     height={40}
                     className="object-contain"

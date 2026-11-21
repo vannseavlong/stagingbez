@@ -183,23 +183,25 @@ const FAQSection: React.FC<{ titleAs?: "h1" | "h2" }> = ({
                           // Padding only above a divider: the last item adds no extra section gap.
                           className={isLast ? "" : "pb-4 border-b border-gray-200"}
                         >
-                          <button
-                            className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"
-                            onClick={() => toggleFAQ(index)}
-                            aria-expanded={isOpen}
-                          >
-                            <span className="flex-1 text-[16px] md:text-[18px] font-medium text-[#1A1A1A] text-left font-sans">
-                              {faq?.question || ""}
-                            </span>
-                            <span
-                              className={`ml-3 text-[24px] font-bold bg-clip-text text-transparent bg-linear-to-r from-[#1B4CFA] to-[#102C90] transform transition-transform duration-300 ${
-                                isOpen ? "rotate-180" : "rotate-0"
-                              }`}
-                              aria-hidden
+                          <h3 className="m-0 text-base font-normal">
+                            <button
+                              className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"
+                              onClick={() => toggleFAQ(index)}
+                              aria-expanded={isOpen}
                             >
-                              {isOpen ? "\u2212" : "+"}
-                            </span>
-                          </button>
+                              <span className="flex-1 text-[16px] md:text-[18px] font-medium text-[#1A1A1A] text-left font-sans">
+                                {faq?.question || ""}
+                              </span>
+                              <span
+                                className={`ml-3 text-[24px] font-bold bg-clip-text text-transparent bg-linear-to-r from-[#1B4CFA] to-[#102C90] transform transition-transform duration-300 ${
+                                  isOpen ? "rotate-180" : "rotate-0"
+                                }`}
+                                aria-hidden
+                              >
+                                {isOpen ? "\u2212" : "+"}
+                              </span>
+                            </button>
+                          </h3>
 
                           <div
                             className={`overflow-hidden transition-all duration-300 ease-in-out ${

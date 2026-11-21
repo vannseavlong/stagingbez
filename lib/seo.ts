@@ -7,6 +7,11 @@ export const DEFAULT_LOCALE = "km";
 // Set it by hand to the deploy date whenever their content really changes;
 // never use the build time, or Google learns to ignore lastmod.
 export const PAGES_LAST_MODIFIED = "2026-11-17";
+// Per-page override, keyed by the sitemap path ("" = home, "/services/ac-cleaning", "/about-us").
+// When ONE page's content really changes, add or bump its date here (yyyy-mm-dd, the deploy date)
+// and leave the rest alone; pages without an entry use PAGES_LAST_MODIFIED above.
+// Never add a date for a page whose visible content did not change.
+export const PAGE_LAST_MODIFIED: Record<string, string> = {};
 
 const OG_LOCALES: Record<string, string> = {
   en: "en_US",

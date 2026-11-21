@@ -69,9 +69,9 @@ const Service = () => {
         {/* Header */}
         <div className="mb-5 pt-[80px]">
           <div className="flex items-center text-beasy-gradient mb-4 lg:mb-4 md:mb-4">
-            <h5 className="text-base font-bold leading-[32px] tracking-zero text-beasy-gradient mr-4 whitespace-nowrap opacity-80 font-sans">
+            <p className="text-base font-bold leading-[32px] tracking-zero text-beasy-gradient mr-4 whitespace-nowrap opacity-80 font-sans">
               {serviceSection.header?.subtitle}
-            </h5>
+            </p>
           </div>
         </div>
 
