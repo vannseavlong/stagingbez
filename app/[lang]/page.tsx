@@ -16,7 +16,7 @@ import Stats from "../components/sections/Stats";
 // Keyword-led title/description for search; the on-page slogan stays in the hero
 const HOME_META: Record<string, { title: string; description: string }> = {
   en: {
-    title: "Home & Office Cleaning Services in Phnom Penh",
+    title: "Home & Office Cleaning in Phnom Penh",
     description:
       "Book home and office cleaning in Phnom Penh in the bEasy app. Instant from $15 per hour, office from $38, plus deep, AC, washing machine and fridge cleaning.",
   },

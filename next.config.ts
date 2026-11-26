@@ -70,7 +70,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ];
-    return [...services, ...extraServiceRedirects, ...media, ...extraMediaRedirects];
+    const mediaListing = {
+      source: `/:lang(en|km|zh)/media`,
+      destination: `/:lang/media-page`,
+      permanent: true,
+    };
+    return [...services, ...extraServiceRedirects, ...media, ...extraMediaRedirects, mediaListing];
   },
 };
 
