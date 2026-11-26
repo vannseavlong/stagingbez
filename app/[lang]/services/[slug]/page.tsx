@@ -15,7 +15,7 @@ import InstallSection from "@/app/components/sections/InstallAppSection";
 import { ContainWrapper } from "@/app/components/layout";
 import type { Metadata } from "next";
 import { LOCALES, SITE_URL, defaultOgImage, localeAlternates, ogLocale } from "@/lib/seo";
-import { SERVICE_SLUGS, getServiceBookingLink, getServiceIdBySlug, getServiceKeywords, SERVICE_META_OVERRIDES } from "@/lib/services";
+import { SERVICE_SLUGS, getServiceBookingLink, getServiceIdBySlug, getServiceKeywords, SERVICE_META_OVERRIDES, SERVICE_META_DESCRIPTIONS } from "@/lib/services";
 import { siteKeywords } from "@/lib/seo";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
 import RelatedLinks from "@/app/components/common/RelatedLinks";
@@ -70,12 +70,16 @@ export async function generateMetadata({
   const { detail } = getServiceDetail(lang, slug);
   if (!detail) return {};
 
-  const override = SERVICE_META_OVERRIDES[Number(getServiceIdBySlug(slug))]?.[
-    lang === "km" || lang === "zh" ? lang : "en"
-  ];
+  const metaLang = lang === "km" || lang === "zh" ? lang : "en";
+  const serviceId = Number(getServiceIdBySlug(slug));
+  const override = SERVICE_META_OVERRIDES[serviceId]?.[metaLang];
   const title =
     override?.title ?? `${localTitle(lang, detail.banner?.title ?? "")} | bEasy`;
-  const description: string = override?.description ?? detail.banner?.description ?? "";
+  const description: string =
+    override?.description ??
+    SERVICE_META_DESCRIPTIONS[serviceId]?.[metaLang] ??
+    detail.banner?.description ??
+    "";
   const image = detail.banner?.landscape;
   const url = `${SITE_URL}/${lang}/services/${slug}`;
 

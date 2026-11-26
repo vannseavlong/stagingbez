@@ -112,7 +112,7 @@ export const SERVICE_META_OVERRIDES: Record<number, Record<"en" | "km" | "zh", {
     en: {
       title: "Instant Cleaning from $15/Hour in Phnom Penh | bEasy",
       description:
-        "Book an hourly cleaner in Phnom Penh: $15 for 1 hour or $30 for 2 hours. Pick the rooms and tasks you want cleaned, no full package needed. Instant Cleaning by bEasy.",
+        "Book an hourly cleaner in Phnom Penh: $15 for 1 hour or $30 for 2 hours. Pick the rooms and tasks you want cleaned, no full package needed. By bEasy.",
     },
     km: {
       title: "សេវាសម្អាតរហ័ស ចាប់ពី $15/ម៉ោង នៅភ្នំពេញ | bEasy",
@@ -124,5 +124,32 @@ export const SERVICE_META_OVERRIDES: Record<number, Record<"en" | "km" | "zh", {
       description:
         "在金边按小时预订清洁人员：1 小时 $15，2 小时 $30。自选区域和任务，无需预订整套服务。bEasy 即时清洁。",
     },
+  },
+};
+
+// Search snippet only (<head>); the page keeps showing the longer banner description.
+export const SERVICE_META_DESCRIPTIONS: Record<number, Partial<Record<"en" | "km" | "zh", string>>> = {
+  2: {
+    en: "Deep Cleaning in Phnom Penh from $35 for a condo, $120 for a flat, $130 for a shophouse and $280 for a villa. Book in the bEasy app.",
+    km: "សេវាសម្អាតស៊ីជម្រៅនៅភ្នំពេញ ចាប់ពី $35 សម្រាប់ខុនដូ $120 សម្រាប់ផ្ទះល្វែង $130 សម្រាប់ហាងលក់ទំនិញ និង $280 សម្រាប់វីឡា។ កក់តាម bEasy App។",
+  },
+  3: {
+    en: "Office cleaning in Phnom Penh from $38 general or $75 deep cleaning (up to 100 m²). Price rises with office size. Book one-time cleaning in the bEasy app.",
+    km: "សេវាសម្អាតការិយាល័យនៅភ្នំពេញ ចាប់ពី $38 សម្រាប់ការសម្អាតទូទៅ ឬ $75 សម្រាប់ការសម្អាតលំអិត (ដល់ទៅ 100 ម៉ែត្រការ៉េ)។ កក់តាម bEasy App។",
+    zh: "金边办公室清洁：常规清洁 $38 起，深度清洁 $75 起（100m² 以内），价格随面积增加。可在 bEasy 应用中预订。",
+  },
+  4: {
+    km: "ធ្វើឱ្យគ្រឿងសង្ហារឹមរបស់អ្នកថ្មីឡើងវិញជាមួយសេវាសម្អាតរបស់ bEasy។ សម្ភារៈត្រូវបានពិនិត្យមុនពេលសម្អាត ហើយសម្ភារៈដែលមិនសមស្រប ឬខូចខាតអាចត្រូវបានបដិសេធ។",
+  },
+  6: {
+    en: "Non-invasive cleaning of accessible areas and safely removable washer parts. Keep your washer hygienic and odor-free. Book in the bEasy app.",
+    km: "ការសម្អាតម៉ាស៊ីនបោកគក់ដោយមិនបំបែកម៉ាស៊ីន។ រក្សាម៉ាស៊ីនរបស់អ្នកឱ្យមានអនាម័យ គ្មានក្លិន និងប្រើប្រាស់បានយូរ តាមរយៈកម្មវិធីរបស់យើង។",
+  },
+  7: {
+    en: "Just renovated? Book post-renovation cleaning in Phnom Penh. We remove fine dust, paint splatters and residue so your space is ready to move in.",
+    km: "ទើបជួសជុលរួចមែនទេ? កក់សេវាសម្អាតក្រោយការជួសជុលនៅភ្នំពេញ។ យើងសម្អាតធូលីល្អិត ស្នាមថ្នាំលាបជះ និងសំណល់ ដើម្បីឱ្យកន្លែងរបស់អ្នកត្រៀមចូលរស់នៅ។",
+  },
+  8: {
+    km: "សេវាសម្អាតម៉ាស៊ីនត្រជាក់នៅភ្នំពេញ។ ទទួលបានខ្យល់ស្អាតជាង ការត្រជាក់លឿនជាង និងវិក័យប័ត្រទាបជាង—តាមតម្រូវការតាមរយៈកម្មវិធីរបស់យើង។",
   },
 };
