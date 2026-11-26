@@ -19,6 +19,7 @@ export interface Language {
 interface LanguageContextType {
   currentLanguageCode: string;
   changeLanguage: (code: string) => void;
+  getLanguagePath: (code: string) => string;
   languages: Language[];
 }
 
@@ -69,12 +70,10 @@ export function LanguageProvider({
     }
   }, [pathname]);
 
-  const changeLanguage = (code: string) => {
-    // Replace the language segment in the URL
+  const getLanguagePath = (code: string) => {
     const segments = pathname.split("/").filter(Boolean);
-    const currentLang = segments[0];
 
-    if (["en", "km", "zh"].includes(currentLang)) {
+    if (["en", "km", "zh"].includes(segments[0])) {
       // Replace first segment with new language
       segments[0] = code;
     } else {
@@ -82,8 +81,13 @@ export function LanguageProvider({
       segments.unshift(code);
     }
 
-    const newPath = `/${segments.join("/")}`;
-    if (segments.length === 1) {
+    return `/${segments.join("/")}`;
+  };
+
+  const changeLanguage = (code: string) => {
+    const currentLang = pathname.split("/").filter(Boolean)[0];
+    const newPath = getLanguagePath(code);
+    if (newPath.split("/").length === 2) {
       // Localized homepages are served as static HTML by Firebase Hosting.
       if (currentLang !== code) {
         const search = window.__beasyEmbed ? "?embed=true" : "";
@@ -101,6 +105,7 @@ export function LanguageProvider({
       value={{
         currentLanguageCode,
         changeLanguage,
+        getLanguagePath,
         languages: AVAILABLE_LANGUAGES,
       }}
     >

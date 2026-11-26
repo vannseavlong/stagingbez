@@ -13,7 +13,8 @@ export default function LanguageDropdown({
   compact = false,
 }: LanguageDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const { currentLanguageCode, changeLanguage, languages } = useLanguage();
+  const { currentLanguageCode, changeLanguage, getLanguagePath, languages } =
+    useLanguage();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const currentLang = languages.find(
@@ -87,31 +88,36 @@ export default function LanguageDropdown({
         </span>
       </button>
 
-      {isOpen && (
-        <div className="absolute right-0 mt-2 bg-white border rounded-lg shadow-lg py-1 min-w-[160px] z-50">
-          {languages.map((language) => (
-            <button
-              key={language.code}
-              className={`w-full flex items-center gap-3 px-4 py-2 transition-colors ${
-                currentLanguageCode === language.code
-                  ? "bg-blue-50 text-blue-600"
-                  : ""
-              }`}
-              onClick={() => handleLanguageChange(language.code)}
-            >
-              <Image
-                src={language.flag}
-                alt={`${language.name} flag`}
-                width={24}
-                height={18}
-              />
-              <span className="font-medium text-sm">
-                {language.displayName}
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
+      <div
+        className="absolute right-0 mt-2 bg-white border rounded-lg shadow-lg py-1 min-w-[160px] z-50"
+        hidden={!isOpen}
+      >
+        {languages.map((language) => (
+          <a
+            key={language.code}
+            href={getLanguagePath(language.code)}
+            hrefLang={language.code}
+            className={`w-full flex items-center gap-3 px-4 py-2 transition-colors ${
+              currentLanguageCode === language.code
+                ? "bg-blue-50 text-blue-600"
+                : ""
+            }`}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+              event.preventDefault();
+              handleLanguageChange(language.code);
+            }}
+          >
+            <Image
+              src={language.flag}
+              alt={`${language.name} flag`}
+              width={24}
+              height={18}
+            />
+            <span className="font-medium text-sm">{language.displayName}</span>
+          </a>
+        ))}
+      </div>
     </div>
   );
 }

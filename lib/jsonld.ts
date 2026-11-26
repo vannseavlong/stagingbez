@@ -69,6 +69,8 @@ export const localBusinessJsonLd = {
     "https://www.tiktok.com/@beasy_kh",
     "https://www.youtube.com/@bEasy_kh",
     "https://t.me/bEasy_Cs",
+    "https://play.google.com/store/apps/details?id=suntel.beasy.app",
+    "https://apps.apple.com/app/id6745190697",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
