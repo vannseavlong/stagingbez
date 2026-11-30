@@ -6,7 +6,7 @@ const defaultLocale = "km";
 
 // Discontinued Pest Control pages: 410 tells Google they are gone for good,
 // so they drop out of results (a redirect to the homepage counts as a soft-404)
-const GONE = /^\/(en|km|zh)\/(services\/pest-control|service-detail\/5)\/?$/;
+const GONE = /^\/(en|km|zh)\/(services\/pest-control|services\/5|service\/5|service\/pest-control|service-detail\/pest-control|service-detail\/5)\/?$/;
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;

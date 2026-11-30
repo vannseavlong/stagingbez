@@ -27,6 +27,22 @@ const nextConfig: NextConfig = {
       destination: `/:lang/services/${slug}`,
       permanent: true,
     }));
+    // Old numeric URLs under /services/ (/en/services/8) -> slug URLs
+    const numericServiceRedirects = [...Object.entries(SERVICE_SLUGS), ["1", SERVICE_SLUGS[9]]].map(([id, slug]) => ({
+      source: `/:lang(en|km|zh)/services/${id}`,
+      destination: `/:lang/services/${slug}`,
+      permanent: true,
+    }));
+    // Singular/legacy prefixes (/en/service/8, /en/service/ac-cleaning, /en/service-detail/ac-cleaning) -> /services/{slug}
+    const legacyPrefixes = ["service", "service-detail"];
+    const legacyPrefixRedirects = legacyPrefixes.flatMap((prefix) => [
+      ...Object.entries(SERVICE_SLUGS).flatMap(([id, slug]) => [
+        { source: `/:lang(en|km|zh)/${prefix}/${slug}`, destination: `/:lang/services/${slug}`, permanent: true },
+        ...(prefix === "service" ? [{ source: `/:lang(en|km|zh)/${prefix}/${id}`, destination: `/:lang/services/${slug}`, permanent: true }] : []),
+      ]),
+      ...(prefix === "service" ? [{ source: `/:lang(en|km|zh)/${prefix}/1`, destination: `/:lang/services/${SERVICE_SLUGS[9]}`, permanent: true }] : []),
+      { source: `/:lang(en|km|zh)/${prefix}/general-cleaning`, destination: `/:lang/services/${SERVICE_SLUGS[9]}`, permanent: true },
+    ]);
     // Add explicit redirects for discontinued services
     const extraServiceRedirects = [
       {
@@ -75,7 +91,7 @@ const nextConfig: NextConfig = {
       destination: `/:lang/media-page`,
       permanent: true,
     };
-    return [...services, ...extraServiceRedirects, ...media, ...extraMediaRedirects, mediaListing];
+    return [...services, ...numericServiceRedirects, ...legacyPrefixRedirects, ...extraServiceRedirects, ...media, ...extraMediaRedirects, mediaListing];
   },
 };
 
