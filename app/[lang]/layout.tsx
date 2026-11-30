@@ -10,6 +10,7 @@ import { LanguageProvider } from "../contexts/LanguageContext";
 import { SiteFooter, SiteNav } from "../components/layout";
 import { localBusinessJsonLd } from "@/lib/jsonld";
 import EmbedFlagScript from "../components/EmbedFlagScript";
+import StaffToolbar from "../components/StaffToolbar";
 
 // Defaults only — every page overrides title/description/canonical/OG via
 // pageMetadata() or its own generateMetadata. Canonical and hreflang must
@@ -102,6 +103,9 @@ export default async function LangLayout({
             </div>
           </LanguageProvider>
         </ParallaxProviderClient>
+        <Suspense fallback={null}>
+          <StaffToolbar />
+        </Suspense>
       </body>
     </html>
   );
