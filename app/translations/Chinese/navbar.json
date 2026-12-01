@@ -1,5 +1,10 @@
 {
   "id": "navbar",
+  "a11y": {
+    "previous": "上一个",
+    "next": "下一个",
+    "compareSlider": "图片对比滑块"
+  },
   "logo": {
     "id": "navbar_logo",
     "alt": "bEasy 标志"

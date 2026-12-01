@@ -1,5 +1,10 @@
 {
   "id": "navbar",
+  "a11y": {
+    "previous": "មុន",
+    "next": "បន្ទាប់",
+    "compareSlider": "ឧបករណ៍ប្រៀបធៀបរូបភាព"
+  },
   "logo": {
     "id": "navbar_logo",
     "alt": "ឡូហ្គោ bEasy"

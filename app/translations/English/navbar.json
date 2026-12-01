@@ -1,5 +1,10 @@
 {
   "id": "navbar",
+  "a11y": {
+    "previous": "Previous",
+    "next": "Next",
+    "compareSlider": "Image comparison slider"
+  },
   "logo": {
     "id": "navbar_logo",
     "alt": "bEasy Logo"

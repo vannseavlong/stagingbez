@@ -203,9 +203,9 @@ export default function FooterSection() {
               <div className="flex flex-wrap gap-20">
                 {/* Company */}
                 <div>
-                  <h4 className="text-lg text-black font-bold  tracking-wide mb-4">
+                  <h3 className="text-lg text-black font-bold  tracking-wide mb-4">
                     {footer.companyTitle || "Company"}
-                  </h4>
+                  </h3>
                   <ul className="text-base font-medium text-black space-y-4">
                     <li>
                       <Link
@@ -232,9 +232,9 @@ export default function FooterSection() {
 
                 {/* Services */}
                 <div className="gap-10 space-y-4">
-                  <h4 className="text-lg text-black font-bold  tracking-wide mb-4">
+                  <h3 className="text-lg text-black font-bold  tracking-wide mb-4">
                     {footer.servicesTitle || "Services"}
-                  </h4>
+                  </h3>
                   <ul className="text-base font-medium text-black space-y-4 hover:text-beasy-gradient">
                     {(links.services || [])
                       .filter((s: { id?: number | string; key?: string }) =>
