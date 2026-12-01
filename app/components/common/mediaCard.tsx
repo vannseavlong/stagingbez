@@ -66,17 +66,14 @@ export default function MediaCard({
 
       {/* Footer */}
       <CardFooter className="p-0">
-        <button
-          type="button"
-          className="flex items-center text-[14px] gap-2 view-more transition-colors font-medium"
-        >
+        <span className="flex min-h-11 items-center text-[14px] gap-2 view-more transition-colors font-medium">
           {t("media.header.readMore", "Read More")}
           {/* <img 
     src={arrowright} 
     alt="arrow right" 
     className="w-6 h-6 object-contain" 
   /> */}
-        </button>
+        </span>
       </CardFooter>
     </Card>
   );

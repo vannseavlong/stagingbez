@@ -8,7 +8,7 @@ import { isServiceVisible } from "@/lib/services";
 
 const Service = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { getSection } = useTranslate();
+  const { getSection, t } = useTranslate();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const serviceSection = getSection("service") as {
@@ -84,12 +84,14 @@ const Service = () => {
           <div className="hidden md:flex gap-3 items-center justify-center mt-16">
             <button
               onClick={handlePrev}
+            aria-label={t("navbar.a11y.previous", "Previous")}
               className="border rounded-full border-gray-400 p-2 hover:bg-gray-300 transition"
             >
               <ChevronLeft className="text-black" />
             </button>
             <button
               onClick={handleNext}
+            aria-label={t("navbar.a11y.next", "Next")}
               className="border rounded-full border-gray-400 p-2 hover:bg-gray-300 transition"
             >
               <ChevronRight className="text-black" />
