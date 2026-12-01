@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { pageMetadata } from "@/lib/seo";
 import HeroSection from "../components/sections/HeroSection";
 import SeenOnSection from "../components/sections/SeenOnSection";
-import InstallSection from "../components/sections/InstallAppSection";
-import FAQSection from "../components/sections/FAQSection";
+const InstallSection = dynamic(() => import("../components/sections/InstallAppSection"));
+const FAQSection = dynamic(() => import("../components/sections/FAQSection"));
 import ServiceSection from "../components/sections/ServiceSection";
 import AboutUsSection from "../components/sections/AboutUsSection";
-import TestimonialSection from "../components/sections/TestimonialSection";
-import CompareSection from "../components/sections/CompareSection";
-import HowItWorkBlog from "../components/sections/HowItWorkBlog";
-import HomeMedia from "../components/sections/homeMedia";
+const TestimonialSection = dynamic(() => import("../components/sections/TestimonialSection"));
+const CompareSection = dynamic(() => import("../components/sections/CompareSection"));
+const HowItWorkBlog = dynamic(() => import("../components/sections/HowItWorkBlog"));
+const HomeMedia = dynamic(() => import("../components/sections/homeMedia"));
 import Stats from "../components/sections/Stats";
 // import Media from "../components/sections/mediaSection";
 

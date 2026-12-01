@@ -175,6 +175,7 @@ export default function SiteNav() {
             open ? "pointer-events-auto" : "pointer-events-none"
           }`}
           aria-hidden={!open}
+          inert={!open}
         >
           {/* Overlay */}
           <div

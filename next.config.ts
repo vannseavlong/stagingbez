@@ -18,6 +18,14 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24, // 1 day caching for optimized images
   },
   reactStrictMode: true,
+  async headers() {
+    // Unhashed static assets: 30 days so a replaced file still reaches users within a month
+    const staticCache = [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }];
+    return [
+      { source: "/images/:path*", headers: staticCache },
+      { source: "/icons/:path*", headers: staticCache },
+    ];
+  },
   poweredByHeader: false,
   // Old numeric service URLs (/km/service-detail/3) -> slug URLs (/km/services/office-cleaning)
   // Old numeric media URLs (/km/media-detail/3) -> slug URLs (/km/media/instant-cleaning-vs-deep-cleaning for the retired article 3)

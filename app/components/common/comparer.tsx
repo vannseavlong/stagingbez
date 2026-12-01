@@ -10,6 +10,7 @@ import React, {
 } from "react";
 import Image, { StaticImageData } from "next/image";
 import { CompareHandle } from "../icons/svgs";
+import { useTranslate } from "@/app/hooks/useTranslate";
 
 type ComparerProps = {
   beforeImg: string | StaticImageData;
@@ -33,6 +34,7 @@ function ComparerComponent({
   initialPosition = 0.5,
   handleSize = 36,
 }: ComparerProps) {
+  const { t } = useTranslate();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const overlayInnerRef = useRef<HTMLDivElement | null>(null);
   const handleRef = useRef<HTMLDivElement | null>(null);
@@ -154,7 +156,7 @@ function ComparerComponent({
       }}
       tabIndex={0}
       role="group"
-      aria-label="Image comparison slider"
+      aria-label={t("navbar.a11y.compareSlider", "Image comparison slider")}
     >
       <Image
         src={afterImg}
@@ -210,6 +212,7 @@ function ComparerComponent({
       <div
         ref={handleRef}
         role="slider"
+        aria-label={t("navbar.a11y.compareSlider", "Image comparison slider")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(posRef.current * 100)}
