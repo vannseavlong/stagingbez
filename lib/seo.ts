@@ -6,7 +6,7 @@ export const DEFAULT_LOCALE = "km";
 // Sitemap lastmod for pages that are not articles (home, services, about, ...).
 // Set it by hand to the deploy date whenever their content really changes;
 // never use the build time, or Google learns to ignore lastmod.
-export const PAGES_LAST_MODIFIED = "2026-11-17";
+export const PAGES_LAST_MODIFIED = "2026-12-02";
 // Per-page override, keyed by the sitemap path ("" = home, "/services/ac-cleaning", "/about-us").
 // When ONE page's content really changes, add or bump its date here (yyyy-mm-dd, the deploy date)
 // and leave the rest alone; pages without an entry use PAGES_LAST_MODIFIED above.

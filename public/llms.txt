@@ -8,7 +8,7 @@ Prices below are starting prices in USD and can change; the app shows the exact 
 ## Services
 
 - [Instant Cleaning](https://beasy.info/en/services/instant-cleaning): fast home cleaning booked in the app
-- [Deep Cleaning](https://beasy.info/en/services/deep-cleaning): from $120
+- [Deep Cleaning](https://beasy.info/en/services/deep-cleaning): from $35 (condo), $120 (flat or shop house), $280 (villa)
 - [Office Cleaning](https://beasy.info/en/services/office-cleaning): from $38
 - [Upholstery Cleaning](https://beasy.info/en/services/upholstery-cleaning): sofa, rug and mattress cleaning
 - [Washing Machine Cleaning](https://beasy.info/en/services/washing-machine-cleaning): top-load and front-load machines
