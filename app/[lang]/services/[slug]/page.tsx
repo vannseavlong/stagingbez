@@ -15,14 +15,18 @@ import InstallSection from "@/app/components/sections/InstallAppSection";
 import { ContainWrapper } from "@/app/components/layout";
 import type { Metadata } from "next";
 import { LOCALES, SITE_URL, defaultOgImage, localeAlternates, ogLocale } from "@/lib/seo";
-import { SERVICE_SLUGS, getServiceBookingLink, getServiceIdBySlug, getServiceKeywords, SERVICE_META_OVERRIDES } from "@/lib/services";
+import { SERVICE_SLUGS, getServiceBookingLink, getServiceIdBySlug, getServiceKeywords, SERVICE_META_OVERRIDES, SERVICE_META_DESCRIPTIONS } from "@/lib/services";
 import { siteKeywords } from "@/lib/seo";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
+import { serviceImages } from "@/lib/page-images";
 import RelatedLinks from "@/app/components/common/RelatedLinks";
 import { guidesForService } from "@/lib/related";
 import faqServiceEn from "@/app/translations/English/faq-service-detail.json";
 import faqServiceKm from "@/app/translations/Khmer/faq-service-detail.json";
 import faqServiceZh from "@/app/translations/Chinese/faq-service-detail.json";
+import { getServiceExtras } from "@/lib/service-extras";
+import { resolvePriceCards, sortPriceCardsAscending } from "@/lib/price-cards";
+import ServiceSteps from "@/app/components/service-detail/ServiceSteps";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -42,6 +46,8 @@ function getServiceDetail(lang: string, slug: string) {
 
 // "<Service> in Phnom Penh", phrased naturally per language, for local search
 function localTitle(lang: string, service: string): string {
+  // Some titles (e.g. Office Cleaning) already name the city; do not add it twice
+  if (/phnom penh|ភ្នំពេញ|金边/i.test(service)) return service;
   if (lang === "km") return `${service} នៅភ្នំពេញ`;
   if (lang === "zh") return `金边${service}`;
   return `${service} in Phnom Penh`;
@@ -65,12 +71,16 @@ export async function generateMetadata({
   const { detail } = getServiceDetail(lang, slug);
   if (!detail) return {};
 
-  const override = SERVICE_META_OVERRIDES[Number(getServiceIdBySlug(slug))]?.[
-    lang === "km" || lang === "zh" ? lang : "en"
-  ];
+  const metaLang = lang === "km" || lang === "zh" ? lang : "en";
+  const serviceId = Number(getServiceIdBySlug(slug));
+  const override = SERVICE_META_OVERRIDES[serviceId]?.[metaLang];
   const title =
     override?.title ?? `${localTitle(lang, detail.banner?.title ?? "")} | bEasy`;
-  const description: string = override?.description ?? detail.banner?.description ?? "";
+  const description: string =
+    override?.description ??
+    SERVICE_META_DESCRIPTIONS[serviceId]?.[metaLang] ??
+    detail.banner?.description ??
+    "";
   const image = detail.banner?.landscape;
   const url = `${SITE_URL}/${lang}/services/${slug}`;
 
@@ -114,6 +124,7 @@ export default async function ServiceDetailPage({
     notFound();
   }
   const currentId = id;
+  const bookingHref = getServiceBookingLink(currentId);
 
   // Load the service-detail-specific 'about' translations for the route
   const serviceDetailAboutMap: Record<string, any> = {
@@ -127,6 +138,14 @@ export default async function ServiceDetailPage({
     serviceDetailAboutMap[languageCode] || serviceDetailAboutEn;
   const aboutEntry = serviceDetailAbout?.[String(currentId)] ?? null;
 
+  // "Start from" cards: only products/options active in the app, with API prices
+  const { labels: extraLabels, extras } = getServiceExtras(languageCode, currentId);
+  // Active cards with API prices, cheapest first
+  const priceCards: any[] = sortPriceCardsAscending(
+    resolvePriceCards(currentId, detail.serviceType?.items ?? [], extras?.products ?? null),
+  );
+  const serviceName = detail.banner?.title ?? "";
+
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -134,12 +153,10 @@ export default async function ServiceDetailPage({
     description: detail.banner?.description,
     serviceType: detail.banner?.title,
     url: `${SITE_URL}/${languageCode}/services/${slug}`,
-    image: detail.banner?.landscape
-      ? `${SITE_URL}${detail.banner.landscape}`
-      : undefined,
-    areaServed: { "@type": "Country", name: "Cambodia" },
+    image: serviceImages(languageCode, String(currentId)).map((src) => `${SITE_URL}${src}`),
+    areaServed: { "@type": "City", name: "Phnom Penh" },
     provider: { "@id": `${SITE_URL}/#business` },
-    offers: (detail.serviceType?.items ?? [])
+    offers: priceCards
       .map((it: any) => ({
         "@type": "Offer",
         name: [it.description, it.priceText].filter(Boolean).join(" – "),
@@ -240,7 +257,6 @@ export default async function ServiceDetailPage({
           className="bg-white"
         />
 
-        <div className="hidden lg:block bg-white h-16" />
 
         {/* About section (top of page) */}
         <AboutUsSection serviceId={currentId} suppressBackground={true} />
@@ -250,7 +266,7 @@ export default async function ServiceDetailPage({
             <ContainWrapper>
               <TaskInfo
                 title={detail?.taskInfo?.title}
-                imageAlt={localTitle(languageCode, detail?.banner?.title ?? "")}
+                imageAlt={[localTitle(languageCode, detail?.banner?.title ?? ""), detail?.taskInfo?.title].filter(Boolean).join(" – ")}
                 imageSrc={
                   // Prefer a service item image if present, otherwise fall back to banner
                   detail?.taskInfo?.imageSrc || detail?.banner?.landscape
@@ -260,16 +276,17 @@ export default async function ServiceDetailPage({
             </ContainWrapper>
           </div>
 
-          {/* Services carousel */}
+          {/* Services carousel ("Start from" prices, always above How it works) */}
           <ContainWrapper>
-            <div className="pt-8">
+            <div>
               <ServiceCarouselWithHeader
                 subtitle={detail?.serviceType?.subtitle || "SERVICE PRICES"}
                 title={detail?.serviceType?.title || "Find Your Perfect Plan"}
               >
-                {/* Render service items from translations */}
-                {detail?.serviceType?.items?.map((it: any, idx: number) => {
+                {/* Cards from translations, filtered to active products (lib/price-cards.ts) */}
+                {priceCards.map((it: any, idx: number) => {
                   const rawPrice = String(it?.price ?? "");
+                  // ServiceItem adds the "$"; no number (e.g. "Custom") shows priceText instead of "$0"
                   const cleanPrice = rawPrice.replace(/[^0-9.]/g, "");
 
                   return (
@@ -280,10 +297,10 @@ export default async function ServiceDetailPage({
                       <ServiceItem
                         title={it?.description || it?.key || "Service"}
                         imageSrc={it?.imageSrc}
-                        price={cleanPrice || "0"}
+                        price={cleanPrice || undefined}
                         priceText={it?.priceText}
                         bookNow={detail?.serviceType?.bookNow}
-                        href={getServiceBookingLink(currentId)}
+                        href={bookingHref}
                       />
                     </div>
                   );
@@ -291,6 +308,13 @@ export default async function ServiceDetailPage({
               </ServiceCarouselWithHeader>
             </div>
           </ContainWrapper>
+
+          {/* How it works (steps synced from the app), below the prices */}
+          {extras && extras.howItWorks.length > 0 && (
+            <ContainWrapper>
+              <ServiceSteps label={extraLabels.howItWorks} steps={extras.howItWorks} serviceName={serviceName} />
+            </ContainWrapper>
+          )}
 
           {/* How it works */}
           {/* <ContainWrapper>
@@ -303,12 +327,14 @@ export default async function ServiceDetailPage({
           </ContainWrapper>
 
           {/* Article cards: same nested containers as the FAQ above (ContainWrapper
-              without its 160px top padding), so both share one left edge at every width. */}
+              without its 160px top padding), so both share one left edge at every width.
+              Part of the FAQ block (64px below it); the margin sits on RelatedLinks, which renders
+              nothing when there are no published guides, so the next section keeps the standard gap. */}
           <div className="bg-white">
-            <div className="lg:max-w-[1440px] lg:mx-auto px-6 sm:px-8 lg:px-16 -mt-6 md:-mt-10">
+            <div className="lg:max-w-[1440px] lg:mx-auto px-6 sm:px-8 lg:px-16">
               <div className="max-w-360 mx-auto px-4">
                 <div className="max-w-4xl mx-auto">
-                  <RelatedLinks lang={languageCode} guideIds={guidesForService(currentId)} className="" />
+                  <RelatedLinks lang={languageCode} guideIds={guidesForService(currentId)} className="mt-16" />
                 </div>
               </div>
             </div>

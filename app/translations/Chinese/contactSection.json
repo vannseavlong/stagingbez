@@ -5,21 +5,22 @@
     "title": "与我们的团队取得联系",
     "description": "有问题或需要支持吗？请联系我们的团队——我们会尽快给您回复。"
   },
+  "mapAlt": "bEasy 办公室位置地图，金边堆谷区",
   "items": [
     {
       "key": "location",
-      "title": "Location",
+      "title": "地址",
       "description": "#72 Street 608, 8 village, Sangkat  beong kork2, khan Toul kork, Phnom Penh."
     },
     {
       "key": "email",
-      "title": "Email",
+      "title": "电子邮箱",
       "description": "support@beasy.info"
     },
     {
       "key": "phone",
-      "title": "Phone Number",
-      "description": "+(855) 10 957 098"
+      "title": "电话号码",
+      "description": "+855 23 922 220"
     }
   ]
 }

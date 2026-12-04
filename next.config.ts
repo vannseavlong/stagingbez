@@ -18,6 +18,14 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24, // 1 day caching for optimized images
   },
   reactStrictMode: true,
+  async headers() {
+    // Unhashed static assets: 30 days so a replaced file still reaches users within a month
+    const staticCache = [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }];
+    return [
+      { source: "/images/:path*", headers: staticCache },
+      { source: "/icons/:path*", headers: staticCache },
+    ];
+  },
   poweredByHeader: false,
   // Old numeric service URLs (/km/service-detail/3) -> slug URLs (/km/services/office-cleaning)
   // Old numeric media URLs (/km/media-detail/3) -> slug URLs (/km/media/instant-cleaning-vs-deep-cleaning for the retired article 3)
@@ -27,6 +35,22 @@ const nextConfig: NextConfig = {
       destination: `/:lang/services/${slug}`,
       permanent: true,
     }));
+    // Old numeric URLs under /services/ (/en/services/8) -> slug URLs
+    const numericServiceRedirects = [...Object.entries(SERVICE_SLUGS), ["1", SERVICE_SLUGS[9]]].map(([id, slug]) => ({
+      source: `/:lang(en|km|zh)/services/${id}`,
+      destination: `/:lang/services/${slug}`,
+      permanent: true,
+    }));
+    // Singular/legacy prefixes (/en/service/8, /en/service/ac-cleaning, /en/service-detail/ac-cleaning) -> /services/{slug}
+    const legacyPrefixes = ["service", "service-detail"];
+    const legacyPrefixRedirects = legacyPrefixes.flatMap((prefix) => [
+      ...Object.entries(SERVICE_SLUGS).flatMap(([id, slug]) => [
+        { source: `/:lang(en|km|zh)/${prefix}/${slug}`, destination: `/:lang/services/${slug}`, permanent: true },
+        ...(prefix === "service" ? [{ source: `/:lang(en|km|zh)/${prefix}/${id}`, destination: `/:lang/services/${slug}`, permanent: true }] : []),
+      ]),
+      ...(prefix === "service" ? [{ source: `/:lang(en|km|zh)/${prefix}/1`, destination: `/:lang/services/${SERVICE_SLUGS[9]}`, permanent: true }] : []),
+      { source: `/:lang(en|km|zh)/${prefix}/general-cleaning`, destination: `/:lang/services/${SERVICE_SLUGS[9]}`, permanent: true },
+    ]);
     // Add explicit redirects for discontinued services
     const extraServiceRedirects = [
       {
@@ -35,18 +59,15 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: `/:lang(en|km|zh)/service-detail/5`,
-        destination: `/:lang`,
-        permanent: true,
-      },
-      {
         source: `/:lang(en|km|zh)/services/general-cleaning`,
         destination: `/:lang/services/${SERVICE_SLUGS[9]}`,
         permanent: true,
       },
+      // Pest Control (5) is discontinued: its URLs return 410 Gone in middleware.ts
+      // Old privacy URL from the previous site
       {
-        source: `/:lang(en|km|zh)/services/pest-control`,
-        destination: `/:lang`,
+        source: `/en-privacy-and-policy`,
+        destination: `/en/privacy-policy`,
         permanent: true,
       },
     ];
@@ -73,7 +94,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ];
-    return [...services, ...extraServiceRedirects, ...media, ...extraMediaRedirects];
+    const mediaListing = {
+      source: `/:lang(en|km|zh)/media`,
+      destination: `/:lang/media-page`,
+      permanent: true,
+    };
+    return [...services, ...numericServiceRedirects, ...legacyPrefixRedirects, ...extraServiceRedirects, ...media, ...extraMediaRedirects, mediaListing];
   },
 };
 

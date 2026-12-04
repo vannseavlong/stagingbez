@@ -1,5 +1,10 @@
 {
   "id": "navbar",
+  "a11y": {
+    "previous": "Previous",
+    "next": "Next",
+    "compareSlider": "Image comparison slider"
+  },
   "logo": {
     "id": "navbar_logo",
     "alt": "bEasy Logo"
@@ -48,11 +53,15 @@
       },
       {
         "id": 7,
-        "name": "Post-Renovation Cleaning"
+        "name": "Post Renovation"
       },
       {
         "id": 8,
         "name": "AC Cleaning"
+      },
+      {
+        "id": 10,
+        "name": "Refrigerator Cleaning"
       }
     ],
     "media": "Media"

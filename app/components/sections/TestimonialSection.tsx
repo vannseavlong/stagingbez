@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { useState, useEffect } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { SECTION_DESC, SECTION_EYEBROW, SECTION_TITLE } from "@/app/components/common/sectionText";
 
 export default function TestimonialSection() {
   const { t } = useTranslate();
@@ -20,23 +21,18 @@ export default function TestimonialSection() {
       <div className="max-w-360 mx-auto text-center px-6 sm:px-8 lg:px-16 overflow-x-hidden">
         {/* Subtitle */}
         <div
-          className="font-bold text-[16px] md:text-[16px] leading-8 font-sans"
-          style={{
-            background: "linear-gradient(90deg,#1B4CFA,#102C90)",
-            WebkitBackgroundClip: "text",
-            color: "transparent",
-          }}
+          className={SECTION_EYEBROW}
         >
           {subtitle}
         </div>
 
         {/* Title */}
-        <h2 className="text-[24px] md:text-[32px] font-bold text-[#1a1a1a] mb-6 font-sans">
+        <h2 className={`${SECTION_TITLE} mb-6`}>
           {title}
         </h2>
 
         {/* Description */}
-        <p className="text-[16px] md:text-[18px] font-medium text-[#1a1a1a] max-w-2xl mx-auto mb-10 font-sans">
+        <p className={`${SECTION_DESC} max-w-2xl mx-auto mb-10`}>
           {description}
         </p>
 

@@ -98,9 +98,9 @@ export default function Stats() {
             viewport={{ once: true, amount: 0.5 }}
           >
             {statsSection.header.subtitle && (
-              <h5 className="text-sm sm:text-base font-bold leading-[28px] sm:leading-[32px] tracking-[1.5px] text-beasy-gradient mb-2 opacity-80 font-sans">
+              <p className="text-sm sm:text-base font-bold leading-[28px] sm:leading-[32px] tracking-[1.5px] text-beasy-gradient mb-2 opacity-80 font-sans">
                 {statsSection.header.subtitle}
-              </h5>
+              </p>
             )}
             {statsSection.header.title && (
               <h2 className="text-black text-[20px] sm:text-[24px] md:text-[32px] lg:text-[36px] font-bold tracking-wide leading-snug font-sans">

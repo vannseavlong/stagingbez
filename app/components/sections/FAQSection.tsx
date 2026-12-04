@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { trackFAQInteraction } from "@/lib/analytics";
+import { SECTION_DESC, SECTION_EYEBROW, SECTION_TITLE } from "@/app/components/common/sectionText";
 
 type FAQTranslationItem = {
   id?: string;
@@ -58,21 +59,19 @@ const FAQSection: React.FC<{ titleAs?: "h1" | "h2" }> = ({
     }
   }, [categories, activeCategory]);
 
-  const faqsForActiveCategory = (() => {
-    if (faqs.length === 0) return [] as FAQTranslationItem[];
-    if (activeCategory && categories.includes(activeCategory)) {
-      return faqs.find((cat) => cat?.category === activeCategory)?.items || [];
-    }
-    return faqs[0]?.items || [];
-  })();
-
-  const faqsToShow = showAll
-    ? faqsForActiveCategory
-    : faqsForActiveCategory.slice(0, 6);
+  const currentCategory =
+    activeCategory && categories.includes(activeCategory)
+      ? activeCategory
+      : categories[0];
+  const faqsForActiveCategory =
+    faqs.find((cat) => cat?.category === currentCategory)?.items || [];
+  const visibleCount = showAll
+    ? faqsForActiveCategory.length
+    : Math.min(faqsForActiveCategory.length, 6);
 
   const toggleFAQ = (index: number) => {
     const wasOpen = openFAQs.includes(index);
-    const faq = faqsToShow[index];
+    const faq = faqsForActiveCategory[index];
 
     setOpenFAQs((prev) =>
       prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
@@ -116,21 +115,16 @@ const FAQSection: React.FC<{ titleAs?: "h1" | "h2" }> = ({
         <div className="text-center mb-20 md:mb-24">
           <div className="flex items-center justify-center mb-4">
             <span
-              className="text-[16px] md:text-[16px] font-bold uppercase leading-8 tracking-wide font-sans"
-              style={{
-                background: "linear-gradient(90deg,#1B4CFA,#102C90)",
-                WebkitBackgroundClip: "text",
-                color: "transparent",
-              }}
+              className={SECTION_EYEBROW}
             >
               {displayData.header.subtitle}
             </span>
           </div>
-          <TitleTag className="text-[24px] md:text-[32px] font-bold text-[#1A1A1A] leading-tight font-sans">
+          <TitleTag className={SECTION_TITLE}>
             {displayData.header.title}
           </TitleTag>
           <div className="mx-auto mt-6 max-w-xl px-4">
-            <span className="text-[16px] md:text-[18px] font-medium text-[#3D3D3D] leading-relaxed font-sans">
+            <span className={SECTION_DESC}>
               {displayData.header.description}
             </span>
           </div>
@@ -176,56 +170,58 @@ const FAQSection: React.FC<{ titleAs?: "h1" | "h2" }> = ({
               </div>
 
               <div className="flex-1">
-                <div className="space-y-8">
-                  {faqsToShow.length > 0 ? (
-                    faqsToShow.map((faq: FAQTranslationItem, index: number) => {
-                      const isOpen = openFAQs.includes(index);
-                      const isLast = index === faqsToShow.length - 1;
-                      return (
-                        <div
-                          key={faq?.id || index}
-                          className={`pb-4 ${
-                            isLast ? "" : "border-b border-gray-200"
-                          }`}
-                        >
-                          <button
-                            className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"
-                            onClick={() => toggleFAQ(index)}
-                            aria-expanded={isOpen}
-                          >
-                            <span className="flex-1 text-[16px] md:text-[18px] font-medium text-[#1A1A1A] text-left font-sans">
-                              {faq?.question || ""}
-                            </span>
-                            <span
-                              className={`ml-3 text-[24px] font-bold bg-clip-text text-transparent bg-linear-to-r from-[#1B4CFA] to-[#102C90] transform transition-transform duration-300 ${
-                                isOpen ? "rotate-180" : "rotate-0"
-                              }`}
-                              aria-hidden
-                            >
-                              {isOpen ? "\u2212" : "+"}
-                            </span>
-                          </button>
-
+                {/* All categories stay in the HTML so search engines can read every answer. */}
+                {faqs.map((group, groupIndex) => {
+                  const isActivePanel = group?.category === currentCategory;
+                  return (
+                    <div key={groupIndex} className="flex flex-col gap-8" hidden={!isActivePanel}>
+                      {(group?.items || []).map((faq: FAQTranslationItem, index: number) => {
+                        const isOpen = isActivePanel && openFAQs.includes(index);
+                        const isLast = index === visibleCount - 1;
+                        return (
                           <div
-                            className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                              isOpen
-                                ? "max-h-500 opacity-100 py-4"
-                                : "max-h-0 opacity-0 py-0"
-                            }`}
+                            key={faq?.id || index}
+                            hidden={isActivePanel && index >= visibleCount}
+                            // Padding only above a divider: the last item adds no extra section gap.
+                            className={isLast ? "" : "pb-4 border-b border-gray-200"}
                           >
-                            <div className="text-[14px] md:text-[16px] font-medium text-gray-700 leading-[150%] font-sans">
-                              <p>{faq?.answer || ""}</p>
+                            <h3 className="m-0 text-base font-normal">
+                              <button
+                                className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"
+                                onClick={() => toggleFAQ(index)}
+                                aria-expanded={isOpen}
+                              >
+                                <span className="flex-1 text-[16px] md:text-[18px] font-medium text-[#1A1A1A] text-left font-sans">
+                                  {faq?.question || ""}
+                                </span>
+                                <span
+                                  className={`ml-3 text-[24px] font-bold bg-clip-text text-transparent bg-linear-to-r from-[#1B4CFA] to-[#102C90] transform transition-transform duration-300 ${
+                                    isOpen ? "rotate-180" : "rotate-0"
+                                  }`}
+                                  aria-hidden
+                                >
+                                  {isOpen ? "\u2212" : "+"}
+                                </span>
+                              </button>
+                            </h3>
+
+                            <div
+                              className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                                isOpen
+                                  ? "max-h-500 opacity-100 py-4"
+                                  : "max-h-0 opacity-0 py-0"
+                              }`}
+                            >
+                              <div className="text-[14px] md:text-[16px] font-medium text-gray-700 leading-[150%] font-sans">
+                                <p>{faq?.answer || ""}</p>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      );
-                    })
-                  ) : (
-                    <div className="py-8">
-                      <p>No FAQs found.</p>
+                        );
+                      })}
                     </div>
-                  )}
-                </div>
+                  );
+                })}
 
                 {faqsForActiveCategory.length > 6 && (
                   <div className="flex justify-center mt-8">

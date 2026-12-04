@@ -1,25 +1,152 @@
 {
   "id": "about-us",
-  "header": {
-    "title": "About Us",
-    "description": "At bEasy, we believe a clean space leads to a clearer, healthier life. Our journey began with a simple goal — to make everyday living easier and more comfortable for people across Cambodia."
+  "seo": {
+    "title": "About bEasy | Cleaning Services in Phnom Penh, Cambodia",
+    "description": "Learn about bEasy, a cleaning service platform in Phnom Penh, Cambodia. Book home, deep, office, aircon and other professional cleaning services.",
+    "breadcrumb": "About Us"
   },
-  "items": [
-    {
-      "key": "our-story",
-      "title": "OUR STORY",
-      "secondTitle": "It All Started with a Simple Idea",
-      "description": "We understand that keeping your home or workplace spotless can be time-consuming and tiring. That’s why we created a one-stop cleaning service designed to take the hassle out of your hands. From hourly home cleaning and deep cleaning to offices, air conditioners, washing machines, upholstery and post-renovation work, our professional team is here to make your environment shine."
+  "header": {
+    "title": "About bEasy — Professional Cleaning Services in Phnom Penh",
+    "imageAlt": "bEasy professional cleaners at work in Phnom Penh",
+    "paragraphs": [
+      "At bEasy, we believe that a clean home and workplace make everyday life easier. Based in Phnom Penh, Cambodia, we provide convenient cleaning services for homes, apartments, offices and commercial spaces.",
+      "Through the bEasy app and our customer support team, customers can arrange professional cleaning services that suit their needs, from hourly home cleaning to more detailed and specialised cleaning.",
+      "Our goal is simple: to make booking cleaning services in Phnom Penh easier, clearer and more convenient."
+    ]
+  },
+  "story": {
+    "subtitle": "OUR STORY",
+    "title": "Making Professional Cleaning Easier in Phnom Penh",
+    "imageAlt": "A bEasy cleaner wiping a bathroom mirror in a customer's home",
+    "paragraphs": [
+      "bEasy was created with a simple idea: finding and booking a reliable cleaning service should not be complicated.",
+      "We understand that people living and working in Phnom Penh lead busy lives. Whether you are managing an apartment, caring for your family, running a business or preparing a property for new occupants, keeping everything clean takes time and effort.",
+      "That is why we developed bEasy, a cleaning service platform that connects customers with organised cleaning solutions through one convenient booking experience.",
+      "Today, our services include [Instant Cleaning](service:9), [Deep Cleaning](service:2), [Post Renovation](service:7), [Office Cleaning](service:3), [AC Cleaning](service:8), [Washing Machine](service:6), [Upholstery](service:4) and [Refrigerator Cleaning](service:10).",
+      "From everyday home cleaning to specialised cleaning requirements, we aim to make it easier for customers in Phnom Penh to arrange the service they need.",
+      "bEasy is operated by Suntel Technology (Cambodia) Co., Ltd."
+    ]
+  },
+  "missionVision": {
+    "imageAlt": "A smiling bEasy cleaner holding a bucket of cleaning supplies",
+    "items": [
+      {
+        "key": "mission",
+        "subtitle": "OUR MISSION",
+        "title": "Making Everyday Life Easier Through Professional Cleaning",
+        "paragraphs": [
+          "Our mission is to provide accessible, dependable and convenient cleaning services in Phnom Penh, Cambodia.",
+          "We aim to help households and businesses maintain cleaner, more comfortable spaces through clear service options, trained personnel and a straightforward booking experience.",
+          "By making cleaning services easier to arrange, we give our customers more time to focus on their families, work and everyday priorities."
+        ]
+      },
+      {
+        "key": "vision",
+        "subtitle": "OUR VISION",
+        "title": "Building a Trusted Cleaning Service Brand in Cambodia",
+        "paragraphs": [
+          "Our vision is to become a trusted cleaning service brand, beginning with our commitment to customers in Phnom Penh and building towards broader service coverage across Cambodia.",
+          "We aim to continuously improve our service standards, technology and customer experience while making professional cleaning more accessible."
+        ]
+      }
+    ]
+  },
+  "whyChoose": {
+    "header": {
+      "subtitle": "WHY CHOOSE bEasy?",
+      "title": "A Convenient Way to Book Cleaning Services in Phnom Penh",
+      "description": "Whether you need help cleaning your home, preparing a property or maintaining your workplace, bEasy brings multiple cleaning services together in one platform."
     },
-    {
-      "key": "our-mission",
-      "title": "Our Mission",
-      "description": "Is to enhance life for every customer with reliable, affordable, and high-quality cleaning. From homes to offices, we treat your space as our own, giving you more time, peace of mind, and a healthier lifestyle."
-    },
-    {
-      "key": "our-vision",
-      "title": "Our Vision",
-      "description": "To become Cambodia’s most trusted and comprehensive cleaning service provider — creating cleaner, healthier, and happier living and working spaces for everyone."
+    "items": [
+      {
+        "key": "quickBooking",
+        "title": "Convenient Booking",
+        "description": "Explore available cleaning services and arrange your booking through the bEasy app, with customer support available when assistance is needed."
+      },
+      {
+        "key": "flexibleSchedule",
+        "title": "Flexible Service Options",
+        "description": "Choose from hourly home cleaning, detailed property cleaning and specialised services according to your requirements. Booking times and availability depend on the selected service."
+      },
+      {
+        "key": "professionalTeam",
+        "title": "Service-Focused Professionals",
+        "description": "Cleaning personnel are assigned according to service requirements, relevant qualifications and availability."
+      },
+      {
+        "key": "safetyFirst",
+        "title": "Customer Support",
+        "description": "Our support team assists customers with booking enquiries, quotations, service questions and issues that may arise before or after a cleaning appointment."
+      }
+    ]
+  },
+  "howItWorks": {
+    "header": {
+      "subtitle": "HOW IT WORKS",
+      "title": "Booking Cleaning Services in Phnom Penh Made Easier",
+      "description": "From exploring services to getting help after your appointment, here is how booking with bEasy works."
     }
-  ]
+  },
+  "services": {
+    "subtitle": "OUR CLEANING SERVICES",
+    "title": "Home, Office and Specialised Cleaning in Phnom Penh",
+    "learnMore": "View service",
+    "items": [
+      {
+        "serviceId": 9,
+        "title": "Instant Cleaning",
+        "description": "Flexible hourly home cleaning for customers who need assistance with selected household cleaning tasks."
+      },
+      {
+        "serviceId": 2,
+        "title": "Deep Cleaning",
+        "description": "Detailed cleaning for homes, condos and other eligible residential properties that require more extensive attention."
+      },
+      {
+        "serviceId": 7,
+        "title": "Post Renovation",
+        "description": "Cleaning services for properties following renovation or construction work, subject to the agreed cleaning scope and site condition."
+      },
+      {
+        "serviceId": 3,
+        "title": "Office Cleaning",
+        "description": "One-time and recurring cleaning arrangements for offices, with quotations based on property size, cleaning scope and service frequency."
+      },
+      {
+        "serviceId": 8,
+        "title": "AC Cleaning",
+        "description": "Cleaning services for eligible air-conditioning units, subject to unit type, condition and safe access."
+      },
+      {
+        "serviceId": 6,
+        "title": "Washing Machine",
+        "description": "Non-invasive cleaning of eligible washing-machine components and accessible areas."
+      },
+      {
+        "serviceId": 4,
+        "title": "Upholstery",
+        "description": "Professional cleaning for eligible sofas, mattresses and carpets, with service suitability depending on material and condition."
+      },
+      {
+        "serviceId": 10,
+        "title": "Refrigerator Cleaning",
+        "description": "Cleaning for accessible refrigerator interiors and exterior surfaces, using a mild, food-safe solution."
+      }
+    ]
+  },
+  "commitment": {
+    "subtitle": "OUR COMMITMENT",
+    "title": "A Better Cleaning Experience for Phnom Penh Customers",
+    "paragraphs": [
+      "We aim to make cleaning services more convenient through clear service information, practical booking options, qualified personnel and responsive customer support.",
+      "We continuously review our operations and customer feedback to improve the experience for homes and businesses using bEasy."
+    ]
+  },
+  "install": {
+    "header": {
+      "subtitle": "DOWNLOAD THE bEasy APP",
+      "title": "Book Cleaning Services in Phnom Penh with bEasy",
+      "description": "Looking for home cleaning, deep cleaning, aircon cleaning or another professional cleaning service in Phnom Penh? Explore the services available through bEasy, review your booking details and arrange your next cleaning appointment through our app. Download bEasy on the App Store or Google Play."
+    }
+  }
 }

@@ -3,8 +3,9 @@
   "header": {
     "subtitle": "",
     "title": "立即下载 bEasy 应用！",
-    "description": "bEasy 是改善您的居家或工作条件的一站式解决方案。30 秒内即可预订— 可靠、安全、值得信赖，让您无忧做决定。立即下载，持续改善生活品质！"
+    "description": "预订金边住宅、办公室及专项清洁服务。浏览 bEasy 提供的服务，确认预订详情，并通过我们的应用安排下一次清洁预约。"
   },
+  "screenAlt": "手机上的 bEasy 应用预订界面",
   "items": [
     {
       "key": "appStore",

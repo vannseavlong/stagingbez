@@ -17,13 +17,13 @@ import EmbedFlagScript from "../components/EmbedFlagScript";
 export const metadata: Metadata = {
   title: "bEasy Cambodia: Home & Office Cleaning in Phnom Penh",
   description:
-    "Book home, office, deep and AC cleaning in Phnom Penh and across Cambodia with the bEasy app.",
+    "Book home, office, deep, AC and refrigerator cleaning in Phnom Penh, Cambodia with the bEasy app.",
   icons: {
     icon: [
-      { url: "/images/bEasy_logo.png", sizes: "64x64", type: "image/png" },
+      { url: "/icons/beasy-64.png", sizes: "64x64", type: "image/png" },
     ],
-    apple: "/images/bEasy_logo.png",
-    shortcut: "/images/bEasy_logo.png",
+    apple: { url: "/icons/beasy-apple-180.png", sizes: "180x180", type: "image/png" },
+    shortcut: "/icons/beasy-64.png",
   },
   metadataBase: new URL("https://beasy.info/"),
   openGraph: {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     locale: "km_KH",
     title: "bEasy Cambodia: Home & Office Cleaning in Phnom Penh",
     description:
-      "Book home, office, deep and AC cleaning in Phnom Penh and across Cambodia with the bEasy app.",
+      "Book home, office, deep, AC and refrigerator cleaning in Phnom Penh, Cambodia with the bEasy app.",
   },
   twitter: {
     card: "summary_large_image",
@@ -41,6 +41,9 @@ export const metadata: Metadata = {
     google: "whBgyxWvVSMwCxgg3JkxZ6JKtp0Fbfzu3ccJuVX9A08",
   },
 };
+
+// Only en/km/zh exist: any other first segment (e.g. /sitemaps.xml) is a real 404, not the homepage
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return [{ lang: "en" }, { lang: "km" }, { lang: "zh" }];
@@ -60,6 +63,12 @@ export default async function LangLayout({
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
+        {lang === "km" && (
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;500;700&display=swap"
+          />
+        )}
         {/* In-app embed mode (?embed=true); see the component for details */}
         <EmbedFlagScript />
         <script

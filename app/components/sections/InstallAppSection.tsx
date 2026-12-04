@@ -3,17 +3,27 @@
 import Image from "next/image";
 import { Button } from "../ui/button";
 import { useTranslate } from "@/app/hooks/useTranslate";
+import { SECTION_DESC, SECTION_EYEBROW, SECTION_TITLE } from "@/app/components/common/sectionText";
+
+type InstallHeader = { subtitle?: string; title?: string; description?: string };
 
 type InstallSectionType = {
-  header?: { title?: string; description?: string };
+  header?: InstallHeader;
+  screenAlt?: string;
   items?: Array<{ key: string; title?: string; subtitle?: string }>;
 };
 
-export default function InstallSection() {
+// `header` replaces the shared install copy (e.g. on About Us); store buttons stay shared.
+// `eager` loads the images immediately (e.g. when the section is above the fold).
+export default function InstallSection({
+  header: headerOverride,
+  eager = false,
+}: { header?: InstallHeader; eager?: boolean } = {}) {
   const { getSection, currentLanguage } = useTranslate();
+  const loading = eager ? "eager" : "lazy";
   const install = getSection("install") as InstallSectionType;
 
-  const header = install?.header || {};
+  const header = headerOverride ?? install?.header ?? {};
   const items = install?.items || [];
 
   const find = (key: string): { title?: string; subtitle?: string } =>
@@ -33,10 +43,15 @@ export default function InstallSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           {/* Left: Title / Description / Buttons */}
           <div className="order-2 lg:order-1 text-center lg:text-left">
-            <h2 className="text-[24px] lg:text-[32px] font-bold mb-6">
+            {header.subtitle && (
+              <p className={`${SECTION_EYEBROW} mb-4`}>
+                {header.subtitle}
+              </p>
+            )}
+            <h2 className={`${SECTION_TITLE} mb-6`}>
               {header.title}
             </h2>
-            <p className="text-[16px] md:text-[18px] font-medium text-[#3D3D3D] mb-10 max-w-2xl mx-auto lg:mx-0">
+            <p className={`${SECTION_DESC} mb-10 max-w-2xl mx-auto lg:mx-0`}>
               {header.description}
             </p>
 
@@ -57,7 +72,7 @@ export default function InstallSection() {
                     alt={find("appStore").title || "App Store"}
                     width={40}
                     height={40}
-                    priority
+                    loading={loading}
                   />
                   <div className="flex flex-col items-start">
                     <span className="text-xs text-black font-light">
@@ -86,7 +101,7 @@ export default function InstallSection() {
                     alt={find("googlePlay").title || "Google Play"}
                     width={40}
                     height={40}
-                    priority
+                    loading={loading}
                   />
                   <div className="flex flex-col items-start">
                     <span className="text-xs text-black font-light">
@@ -111,11 +126,12 @@ export default function InstallSection() {
                       ? "/images/mock-screen_CN.webp"
                       : "/images/mock-screen_EN.webp"
                   }
-                  alt="bEasy app booking screen on a phone"
+                  alt={install?.screenAlt || "bEasy app booking screen on a phone"}
                   width={300}
                   height={600}
                   className="w-full h-auto object-contain mx-auto"
-                  priority
+                  sizes="(min-width: 640px) 260px, 220px"
+                  loading={loading}
                 />
               </div>
             </div>
@@ -133,11 +149,12 @@ export default function InstallSection() {
                     ? "/images/mock-screen_CN.webp"
                     : "/images/mock-screen_EN.webp"
                 }
-                alt="bEasy app booking screen on a phone"
+                alt={install?.screenAlt || "bEasy app booking screen on a phone"}
                 width={420}
                 height={840}
                 className="w-full h-auto object-contain lg:ml-auto"
-                priority
+                sizes="420px"
+                loading={loading}
               />
             </div>
           </div>

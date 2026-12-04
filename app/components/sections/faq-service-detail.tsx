@@ -3,6 +3,30 @@
 import React, { useState } from "react";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { trackFAQInteraction } from "@/lib/analytics";
+import { TELEGRAM_SUPPORT_URL } from "@/lib/constants";
+
+const telegramLabel = TELEGRAM_SUPPORT_URL.replace("https://", "");
+
+function withSupportLink(answer: string, isOpen: boolean) {
+  const start = answer.indexOf(telegramLabel);
+  if (start === -1) return answer;
+
+  return (
+    <>
+      {answer.slice(0, start)}
+      <a
+        href={TELEGRAM_SUPPORT_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={isOpen ? undefined : -1}
+        className="underline"
+      >
+        {telegramLabel}
+      </a>
+      {answer.slice(start + telegramLabel.length)}
+    </>
+  );
+}
 
 type FAQItem = {
   id?: string;
@@ -68,7 +92,7 @@ const FAQServiceDetail: React.FC<FAQServiceDetailProps> = ({ serviceKey }) => {
   }
 
   return (
-    <section className="w-full bg-white py-16 md:py-20">
+    <section className="w-full bg-white">
       <div className="max-w-360 mx-auto px-4">
         <div className="text-center mb-12 md:mb-16">
           <div className="flex items-center justify-center mb-4">
@@ -101,32 +125,36 @@ const FAQServiceDetail: React.FC<FAQServiceDetailProps> = ({ serviceKey }) => {
               return (
                 <div
                   key={faq?.id || index}
-                  className={`pb-6 ${isLast ? "" : "border-b border-gray-200"}`}
+                  // Padding only above a divider: the last item adds no extra section gap.
+                  className={isLast ? "" : "pb-6 border-b border-gray-200"}
                 >
-                  <button
-                    className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"
-                    onClick={() => toggleFAQ(index)}
-                    aria-expanded={isOpen}
-                  >
-                    <span className="flex-1 text-[16px] md:text-[18px] font-medium text-[#1A1A1A] text-left font-sans">
-                      {faq?.question || ""}
-                    </span>
-                    <span
-                      className={`ml-3 text-[24px] font-bold transform transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : "rotate-0"
-                      }`}
-                      style={{
-                        background: "linear-gradient(90deg,#1B4CFA,#102C90)",
-                        WebkitBackgroundClip: "text",
-                        color: "transparent",
-                      }}
-                      aria-hidden
+                  <h3 className="m-0 text-base font-normal">
+                    <button
+                      className="w-full flex items-center justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"
+                      onClick={() => toggleFAQ(index)}
+                      aria-expanded={isOpen}
                     >
-                      {isOpen ? "\u2212" : "+"}
-                    </span>
-                  </button>
+                      <span className="flex-1 text-[16px] md:text-[18px] font-medium text-[#1A1A1A] text-left font-sans">
+                        {faq?.question || ""}
+                      </span>
+                      <span
+                        className={`ml-3 text-[24px] font-bold transform transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : "rotate-0"
+                        }`}
+                        style={{
+                          background: "linear-gradient(90deg,#1B4CFA,#102C90)",
+                          WebkitBackgroundClip: "text",
+                          color: "transparent",
+                        }}
+                        aria-hidden
+                      >
+                        {isOpen ? "\u2212" : "+"}
+                      </span>
+                    </button>
+                  </h3>
 
                   <div
+                    aria-hidden={!isOpen}
                     className={`overflow-hidden transition-all duration-300 ease-in-out ${
                       isOpen
                         ? "max-h-500 opacity-100 py-4"
@@ -134,7 +162,7 @@ const FAQServiceDetail: React.FC<FAQServiceDetailProps> = ({ serviceKey }) => {
                     }`}
                   >
                     <div className="text-[14px] md:text-[16px] font-medium text-gray-700 leading-[150%] font-sans">
-                      <p>{faq?.answer || ""}</p>
+                      <p>{withSupportLink(faq?.answer || "", isOpen)}</p>
                     </div>
                   </div>
                 </div>

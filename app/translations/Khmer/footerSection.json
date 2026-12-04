@@ -5,6 +5,10 @@
     "title": "",
     "description": "ផ្ទះលេខ ៧២ ផ្លូវលេខ ៦០៨ ភូមិ ៨ សង្កាត់បឹងកក់ ២ ខណ្ឌទួលគោក រាជធានីភ្នំពេញ"
   },
+  "phoneLabel": "ទូរស័ព្ទ",
+  "hours": "រាល់ថ្ងៃ ម៉ោង 08:00–18:00",
+  "logoAlt": "និមិត្តសញ្ញា bEasy Cambodia",
+  "socialAlt": "bEasy នៅលើ {platform}",
   "links": {
     "company": [
       {
@@ -56,6 +60,10 @@
       {
         "key": "washingMachine",
         "title": "សម្អាតម៉ាស៊ីនបោក"
+      },
+      {
+        "key": "refrigeratorCleaning",
+        "title": "សម្អាតទូទឹកកក"
       }
     ]
   },

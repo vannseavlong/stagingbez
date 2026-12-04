@@ -3,6 +3,7 @@
 import serviceDetailEn from "../app/translations/English/serviceDetail.json";
 import { SITE_URL } from "./seo";
 import { SERVICE_SLUGS } from "./services";
+import { CONTACT_PHONE_E164, OPENING_HOURS_SCHEMA } from "./contact";
 
 type ServiceBanner = {
   banner?: { title?: string; description?: string };
@@ -33,10 +34,17 @@ export const localBusinessJsonLd = {
   "@type": "LocalBusiness",
   "@id": `${SITE_URL}/#business`,
   name: "bEasy Cambodia",
+  // Operating company, same legal name as the invoices and the About Us page.
+  legalName: "Suntel Technology (Cambodia) Co., Ltd.",
+  parentOrganization: {
+    "@type": "Organization",
+    name: "Suntel Technology (Cambodia) Co., Ltd.",
+    url: "https://suntel.io",
+  },
   description:
-    "Book home, office, deep, AC, sofa and post-renovation cleaning in Phnom Penh and across Cambodia with the bEasy app.",
+    "Book home, office, deep, AC, washing machine, refrigerator, sofa and post-renovation cleaning in Phnom Penh with the bEasy app.",
   url: SITE_URL,
-  telephone: "+85510957098",
+  telephone: CONTACT_PHONE_E164,
   email: "support@beasy.info",
   address: {
     "@type": "PostalAddress",
@@ -44,11 +52,10 @@ export const localBusinessJsonLd = {
     addressLocality: "Khan Toul Kork, Phnom Penh",
     addressCountry: "KH",
   },
-  openingHours: "Mo-Su 08:00-20:00",
+  openingHours: OPENING_HOURS_SCHEMA,
   image: [
     `${SITE_URL}/images/bEasy_logo.webp`,
     `${SITE_URL}/images/services/general.webp`,
-    // `${SITE_URL}/images/services/pest.webp`,
   ],
   logo: `${SITE_URL}/images/bEasy_logo.png`,
   priceRange: "$$",
@@ -62,6 +69,8 @@ export const localBusinessJsonLd = {
     "https://www.tiktok.com/@beasy_kh",
     "https://www.youtube.com/@bEasy_kh",
     "https://t.me/bEasy_Cs",
+    "https://play.google.com/store/apps/details?id=suntel.beasy.app",
+    "https://apps.apple.com/app/id6745190697",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",

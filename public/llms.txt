@@ -1,0 +1,31 @@
+# bEasy Cambodia
+
+> bEasy is a home and office cleaning service in Phnom Penh, Cambodia. Customers book trained cleaners in the bEasy mobile app (iOS and Android) and pay in the app. Operated by Suntel Technology (Cambodia) Co., Ltd.
+
+Languages: Khmer (default), English, Simplified Chinese. Service area: Phnom Penh. Hours: every day, 08:00-18:00.
+Prices below are starting prices in USD and can change; the app shows the exact price before you pay.
+
+## Services
+
+- [Instant Cleaning](https://beasy.info/en/services/instant-cleaning): fast home cleaning booked in the app
+- [Deep Cleaning](https://beasy.info/en/services/deep-cleaning): from $35 (condo), $120 (flat or shop house), $280 (villa)
+- [Office Cleaning](https://beasy.info/en/services/office-cleaning): from $38
+- [Upholstery Cleaning](https://beasy.info/en/services/upholstery-cleaning): sofa, rug and mattress cleaning
+- [Washing Machine Cleaning](https://beasy.info/en/services/washing-machine-cleaning): top-load and front-load machines
+- [Post-Renovation Cleaning](https://beasy.info/en/services/post-renovation-cleaning): from $60
+- [AC Cleaning](https://beasy.info/en/services/ac-cleaning): from $10
+- [Refrigerator Cleaning](https://beasy.info/en/services/refrigerator-cleaning): from $5
+
+## Book and contact
+
+- Book in the app: [App Store](https://apps.apple.com/sg/app/beasy/id6745190697), [Google Play](https://play.google.com/store/apps/details?id=suntel.beasy.app&hl=en)
+- Phone: +855 23 922 220
+- Email: support@beasy.info
+- Telegram support: https://t.me/bEasy_Cs
+- Address: #72 Street 608, Village 8, Sangkat Boeung Kak 2, Khan Toul Kork, Phnom Penh
+- [Contact page](https://beasy.info/en/contact), [FAQ](https://beasy.info/en/faq), [About us](https://beasy.info/en/about-us)
+
+## Other
+
+- Khmer site: https://beasy.info/km · Chinese site: https://beasy.info/zh
+- [Sitemap](https://beasy.info/sitemap.xml)

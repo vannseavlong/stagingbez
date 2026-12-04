@@ -2,7 +2,7 @@
   "id": "service",
   "header": {
     "subtitle": "我们的服务",
-    "title": "您需要的所有家居护理服务，一站式解决",
+    "title": "金边家居与办公室清洁服务",
     "description": "",
     "viewMore": "查看更多"
   },
@@ -48,6 +48,12 @@
       "key": "acCleaning",
       "title": "空调清洗",
       "description": "让您的空调保持凉爽清洁。我们清除灰尘和积垢，让空气流通更顺畅、使用更舒适。"
+    },
+    {
+      "id": 10,
+      "key": "refrigeratorCleaning",
+      "title": "冰箱清洁",
+      "description": "冰箱清洁$5起。我们使用食品级安全清洁剂清洁隔板、抽屉、门封条和外部，未经询问绝不丢弃食品。"
     }
   ]
 }

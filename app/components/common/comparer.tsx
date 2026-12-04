@@ -10,10 +10,14 @@ import React, {
 } from "react";
 import Image, { StaticImageData } from "next/image";
 import { CompareHandle } from "../icons/svgs";
+import { useTranslate } from "@/app/hooks/useTranslate";
 
 type ComparerProps = {
   beforeImg: string | StaticImageData;
   afterImg: string | StaticImageData;
+  // Localized, descriptive alt text for each photo.
+  beforeAlt?: string;
+  afterAlt?: string;
   className?: string;
   initialPosition?: number; // 0..1
   handleSize?: number;
@@ -24,10 +28,13 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(Math.max(v, a), b);
 function ComparerComponent({
   beforeImg,
   afterImg,
+  beforeAlt = "Before cleaning",
+  afterAlt = "After cleaning by bEasy",
   className,
   initialPosition = 0.5,
   handleSize = 36,
 }: ComparerProps) {
+  const { t } = useTranslate();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const overlayInnerRef = useRef<HTMLDivElement | null>(null);
   const handleRef = useRef<HTMLDivElement | null>(null);
@@ -149,11 +156,11 @@ function ComparerComponent({
       }}
       tabIndex={0}
       role="group"
-      aria-label="Image comparison slider"
+      aria-label={t("navbar.a11y.compareSlider", "Image comparison slider")}
     >
       <Image
         src={afterImg}
-        alt="After cleaning by bEasy"
+        alt={afterAlt}
         onLoad={onImageLoad}
         className="block select-none"
         draggable={false}
@@ -176,7 +183,7 @@ function ComparerComponent({
       >
         <Image
           src={beforeImg}
-          alt="Before cleaning"
+          alt={beforeAlt}
           onLoad={onImageLoad}
           className="block select-none"
           draggable={false}
@@ -205,6 +212,7 @@ function ComparerComponent({
       <div
         ref={handleRef}
         role="slider"
+        aria-label={t("navbar.a11y.compareSlider", "Image comparison slider")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(posRef.current * 100)}

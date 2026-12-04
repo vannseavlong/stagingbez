@@ -8,7 +8,7 @@ import { isServiceVisible } from "@/lib/services";
 
 const Service = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { getSection } = useTranslate();
+  const { getSection, t } = useTranslate();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const serviceSection = getSection("service") as {
@@ -27,10 +27,10 @@ const Service = () => {
     deepCleaning: "/images/services/deep.webp",
     officeCleaning: "/images/services/office.webp",
     upholstery: "/images/services/uphol.webp",
-    // pestControl: "/images/services/pest.webp",
     washingMachine: "/images/services/washing.webp",
     postRenovation: "/images/services/Post_Reno.webp",
     acCleaning: "/images/services/AC_cleaning.webp",
+    refrigeratorCleaning: "/images/services/refrigerator.webp",
   };
 
   const mediaItems = (
@@ -69,9 +69,9 @@ const Service = () => {
         {/* Header */}
         <div className="mb-5 pt-[80px]">
           <div className="flex items-center text-beasy-gradient mb-4 lg:mb-4 md:mb-4">
-            <h5 className="text-base font-bold leading-[32px] tracking-zero text-beasy-gradient mr-4 whitespace-nowrap opacity-80 font-sans">
+            <p className="text-base font-bold leading-[32px] tracking-zero text-beasy-gradient mr-4 whitespace-nowrap opacity-80 font-sans">
               {serviceSection.header?.subtitle}
-            </h5>
+            </p>
           </div>
         </div>
 
@@ -84,12 +84,14 @@ const Service = () => {
           <div className="hidden md:flex gap-3 items-center justify-center mt-16">
             <button
               onClick={handlePrev}
+            aria-label={t("navbar.a11y.previous", "Previous")}
               className="border rounded-full border-gray-400 p-2 hover:bg-gray-300 transition"
             >
               <ChevronLeft className="text-black" />
             </button>
             <button
               onClick={handleNext}
+            aria-label={t("navbar.a11y.next", "Next")}
               className="border rounded-full border-gray-400 p-2 hover:bg-gray-300 transition"
             >
               <ChevronRight className="text-black" />

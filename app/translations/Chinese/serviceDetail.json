@@ -4,7 +4,7 @@
     "categoryId": 1,
     "banner": {
       "title": "即时清洁服务",
-      "description": "灵活的按小时清洁——按小时预订，自行选择需要清洁的内容。额外清洁时间视服务规则、人员安排及当前预订而定。如需更彻底的清洁，可对比深度清洁。",
+      "description": "金边即时清洁：1 小时 $15，2 小时 $30。先选择需要优先处理的清洁任务，再在 bEasy 应用中查看您的地址和可预约时段。当天预约需至少提前 2 小时，且须有空闲时段。如需逐个房间的彻底清洁，请选择深度清洁。",
       "landscape": "/images/serviceDetail/Instant/Instant-Hero.webp",
       "portrait": "/images/serviceDetail/Instant/Instant-Hero-Mobile1.webp",
       "downloadButton": true
@@ -12,7 +12,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Instant/Instant-Task.webp",
       "title": "清洁服务包括哪些任务？",
-      "description": "由您决定优先事项，我们会在您预订的时间内尽可能多地完成清洁。实际完成的工作量取决于区域状况、您要求的任务以及人员安排。如需逐个房间的深度清洁，请考虑深度清洁服务。",
+      "description": "由您决定优先事项，清洁人员会在您预订的时间内尽可能多地完成清洁。完成的工作量取决于区域的大小和状况以及您要求的任务。bEasy 提供基本清洁用品，但不包含吸尘器。如有严重污渍或需要搬入/搬出清洁，请选择深度清洁。",
       "subtitle": "在您预订的时间内，可以选择希望清洁人员优先处理的任务："
     },
     "taskList": [
@@ -34,7 +34,7 @@
     ],
     "serviceType": {
       "subtitle": "服务价格",
-      "title": "简单、灵活的按小时清洁（视人员安排而定）",
+      "title": "简单的按小时价格：1 小时 $15，2 小时 $30（视可预约时段而定）",
       "bookNow": "立即预订",
       "items": [
         {
@@ -126,14 +126,14 @@
       "items": [
         {
           "key": "Flat",
-          "description": "公寓及店屋",
+          "description": "联栋屋／店屋",
           "priceText": "起价:",
           "price": "$58",
           "imageSrc": "/images/serviceDetail/General/flat.webp"
         },
         {
           "key": "Condo",
-          "description": "公寓",
+          "description": "公寓／住宅单位",
           "priceText": "起价:",
           "price": "$15",
           "imageSrc": "/images/serviceDetail/General/condo.webp"
@@ -146,7 +146,7 @@
     "categoryId": 2,
     "banner": {
       "title": "深度清洁服务",
-      "description": "用 bEasy 的深度清洁开始全新生活——我们处理隐藏的污垢和污垢，让您的空间恢复最佳状态。",
+      "description": "金边深度清洁起价：公寓／住宅单位 $35，联栋屋 $120，店屋 $130，别墅 $280。最终价格取决于房屋类型和清洁范围。请在 bEasy 应用中预订。",
       "landscape": "/images/serviceDetail/Deep/DeepCLN-Hero.webp",
       "portrait": "/images/serviceDetail/Deep/DeepCLN-Hero-Mobile.webp",
       "downloadButton": true
@@ -154,7 +154,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/Deep/DeepCLN-Task.webp",
       "title": "您的深度清洁包含哪些内容？",
-      "description": "对卧室、浴室、厨房、公共区域进行彻底的深度清洁，细致清除污垢和灰尘，并清洁适用的玻璃。适用时可添加增值项目。",
+      "description": "深度清洁涵盖卧室、浴室、厨房和公共区域，细致清除污垢和灰尘，并清洁可安全触及的室内玻璃。如您提前清空柜子和抽屉，我们也会清洁其内部。适用时可添加增值项目。",
       "subtitle": "流程信息"
     },
     "taskList": [
@@ -202,26 +202,26 @@
     ],
     "serviceType": {
       "subtitle": "服务价格",
-      "title": "找到您的完美方案",
+      "title": "按房屋类型的起价",
       "bookNow": "立即预订",
       "items": [
         {
           "key": "Villa",
           "description": "别墅",
           "priceText": "起价:",
-          "price": "$320",
+          "price": "$280",
           "imageSrc": "/images/serviceDetail/General/villa.webp"
         },
         {
           "key": "Flat",
-          "description": "公寓及店屋",
+          "description": "联栋屋／店屋",
           "priceText": "起价:",
-          "price": "$115",
+          "price": "$120",
           "imageSrc": "/images/serviceDetail/General/flat.webp"
         },
         {
           "key": "Condo",
-          "description": "公寓",
+          "description": "公寓／住宅单位",
           "priceText": "起价:",
           "price": "$35",
           "imageSrc": "/images/serviceDetail/General/condo.webp"
@@ -234,7 +234,7 @@
     "categoryId": 7,
     "banner": {
       "title": "金边专业办公室清洁",
-      "description": "通过 bEasy 办公室清洁让您的工作场所一尘不染——清洁工位、会议室、茶水间、洗手间、公共区域、地板、垃圾桶、可触及的玻璃及高频接触表面。",
+      "description": "金边办公室清洁：常规清洁 $38 起，深度清洁 $75 起（100m² 以内的办公室），价格随办公室面积增加。一次性办公室清洁可在 bEasy 应用中预订；如需定期协议或定制范围，请通过 Telegram 联系 bEasy。清洁范围包括工位、会议室、茶水间、洗手间和公共区域。",
       "landscape": "/images/serviceDetail/Office/Office_Hero.webp",
       "portrait": "/images/serviceDetail/Office/Office_Hero_Mobile.webp",
       "downloadButton": true
@@ -242,7 +242,7 @@
     "taskInfo": {
       "imageSrc": "/images/serviceDetail/General/GenCLN-Task.webp",
       "title": "您的办公室清洁包含哪些内容？",
-      "description": "根据您的空间量身定制的专业办公室清洁，注重卫生和高频接触区域。",
+      "description": "根据您的空间量身定制清洁，注重卫生和高频接触区域。办公室清洁目前仅在白天提供，bEasy 提供标准清洁用品。不包括柜子内部和室内窗户清洁。",
       "subtitle": "流程信息"
     },
     "taskList": [
@@ -260,21 +260,21 @@
     ],
     "serviceType": {
       "subtitle": "服务价格",
-      "title": "定制报价",
-      "bookNow": "获取报价",
+      "title": "办公室清洁起价",
+      "bookNow": "立即预订",
       "items": [
         {
-          "key": "OneTime",
-          "description": "一次性办公室清洁",
-          "priceText": "起：",
-          "price": "定制",
+          "key": "General",
+          "description": "清洁服务",
+          "priceText": "起价:",
+          "price": "$38",
           "imageSrc": "/images/serviceDetail/Office/general.webp"
         },
         {
-          "key": "Recurring",
-          "description": "定期 / 月度协议",
-          "priceText": "起：",
-          "price": "定制",
+          "key": "Deep",
+          "description": "深层清洁服务",
+          "priceText": "起价:",
+          "price": "$75",
           "imageSrc": "/images/serviceDetail/Office/deep.webp"
         }
       ]
@@ -334,82 +334,6 @@
           "priceText": "起价:",
           "price": "$25",
           "imageSrc": "/images/serviceDetail/Uphol/mattress.webp"
-        }
-      ]
-    }
-  },
-  "5": {
-    "id": 5,
-    "categoryId": 13,
-    "banner": {
-      "title": "害虫控制服务",
-      "description": "用我们安全、强力的喷洒和烟雾告别蚊子——保护您和您所爱的人免受登革热和其他病毒的侵害。",
-      "landscape": "/images/serviceDetail/Pest/Pest-Hero.webp",
-      "portrait": "/images/serviceDetail/Pest/Pest-Hero-Mobile.webp",
-      "downloadButton": true
-    },
-    "taskInfo": {
-      "imageSrc": "/images/serviceDetail/Pest/Pest-Task.webp",
-      "title": "您的清洁任务包括哪些？",
-      "description": "用我们安全、强力的喷洒和烟雾告别蚊子——保护您和您所爱的人免受登革热和其他病毒的侵害。",
-      "subtitle": "流程信息"
-    },
-    "taskList": [
-      {
-        "title": "服务前准备",
-        "items": [
-          "通知客户在服务期间和之后 1-2 小时内撤离该区域。",
-          "覆盖或移除食物和暴露的表面。",
-          "确定关键的虫害点和进入区域。"
-        ]
-      },
-      {
-        "title": "杀虫剂喷洒",
-        "items": [
-          "在地板、墙壁、家具后面、角落、裂缝、排水管和高风险区域应用残留喷雾处理。",
-          "针对爬行昆虫，如蟑螂、蚂蚁、臭虫。"
-        ]
-      },
-      {
-        "title": "冷雾化 (ULV Fogging)",
-        "items": [
-          "使用超低容量 (ULV) 雾化器分散杀虫剂的细雾。",
-          "重点关注开放空间、天花板、黑暗角落、存储区域。",
-          "有效对抗飞行昆虫，如蚊子和苍蝇。"
-        ]
-      },
-      {
-        "title": "处理后",
-        "items": [
-          "允许 1-2 小时让处理剂沉降，然后才能重新进入。"
-        ]
-      }
-    ],
-    "serviceType": {
-      "subtitle": "服务价格",
-      "title": "找到您的完美方案",
-      "bookNow": "立即预订",
-      "items": [
-        {
-          "key": "Spray",
-          "description": "害虫喷洒和烟雾",
-          "priceText": "起价:",
-          "price": "$40",
-          "imageSrc": "/images/serviceDetail/Pest/spray.webp"
-        },
-        {
-          "key": "Termite",
-          "description": "白蚁灭除",
-          "priceText": "起价:",
-          "price": "$60",
-          "imageSrc": "/images/serviceDetail/Pest/termite.webp"
-        },
-        {
-          "key": "rat",
-          "description": "老鼠",
-          "priceText": "起价:",
-          "price": "$60",
-          "imageSrc": "/images/serviceDetail/Pest/rat.webp"
         }
       ]
     }
@@ -575,14 +499,14 @@
         },
         {
           "key": "Flat",
-          "description": "公寓及店屋",
+          "description": "联栋屋／店屋",
           "priceText": "起价:",
           "price": "$200",
           "imageSrc": "/images/serviceDetail/General/flat.webp"
         },
         {
           "key": "Condo",
-          "description": "公寓",
+          "description": "公寓／住宅单位",
           "priceText": "起价:",
           "price": "$60",
           "imageSrc": "/images/serviceDetail/General/condo.webp"
@@ -673,8 +597,66 @@
           "key": "AC",
           "description": "空调清洁",
           "priceText": "起价:",
-          "price": "$15",
+          "price": "$10",
           "imageSrc": "/images/serviceDetail/AC/AC.webp"
+        }
+      ]
+    }
+  },
+  "10": {
+    "id": 10,
+    "categoryId": 21,
+    "banner": {
+      "title": "冰箱清洁服务",
+      "description": "使用温和、适用于食品接触表面的清洁剂，清洁可触及的冰箱内部及外部表面。通过bEasy应用预约，$5起。",
+      "landscape": "/images/serviceDetail/Fridge/refrigerator-web-hero.webp",
+      "portrait": "/images/serviceDetail/Fridge/refrigerator-mobile-hero.webp",
+      "downloadButton": true
+    },
+    "taskInfo": {
+      "imageSrc": "/images/serviceDetail/Fridge/Fridge-Task.webp",
+      "title": "您的清洁任务包括哪些？",
+      "description": "清洁可触及的冰箱内部及外部表面。",
+      "subtitle": "流程信息"
+    },
+    "taskList": [
+      {
+        "title": "冰箱内部",
+        "items": [
+          "隔板和抽屉",
+          "内部表面及门内置物格",
+          "门封条",
+          "污渍、溢出物和食物残渣"
+        ]
+      },
+      {
+        "title": "冰箱外部",
+        "items": [
+          "外部表面和冰箱门",
+          "把手"
+        ]
+      },
+      {
+        "title": "我们的注意事项",
+        "items": [
+          "仅在征得您同意后移出和放回食品",
+          "未经您批准不会丢弃食品",
+          "使用温和、适用于食品接触表面的清洁剂",
+          "不将液体直接喷在电气部件、通风口或控制装置上"
+        ]
+      }
+    ],
+    "serviceType": {
+      "subtitle": "服务价格",
+      "title": "找到您的完美方案",
+      "bookNow": "立即预订",
+      "items": [
+        {
+          "key": "Fridge",
+          "description": "冰箱清洁",
+          "priceText": "起价:",
+          "price": "$5",
+          "imageSrc": "/images/serviceDetail/Fridge/Fridge.webp"
         }
       ]
     }

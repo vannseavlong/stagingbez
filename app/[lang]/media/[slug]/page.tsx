@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import SimilarMedia from "@/app/components/sections/similarMedia";
 import InstallSection from "@/app/components/sections/InstallAppSection";
 import { ReactNode } from "react";
-import { parseSortDate } from "@/lib/utils";
+import { sortDateToIso } from "@/lib/utils";
 import { LOCALES, SITE_URL, defaultOgImage, localeAlternates, ogLocale } from "@/lib/seo";
 import { getAllMediaSlugs, getMediaIdBySlug, isMediaPublished } from "@/lib/media";
 import { getGuide } from "@/data/guides";
@@ -120,13 +120,7 @@ export default async function MediaDetail({ params }: { params: Params }) {
 
   const guide = getGuide(article.id, lang);
 
-  // parseSortDate returns local midnight; format as a plain date so the
-  // build machine's timezone can't shift it to the previous day
-  const publishedMs = parseSortDate(article.sortDate);
-  const publishedDate = publishedMs ? new Date(publishedMs) : null;
-  const published = publishedDate
-    ? `${publishedDate.getFullYear()}-${String(publishedDate.getMonth() + 1).padStart(2, "0")}-${String(publishedDate.getDate()).padStart(2, "0")}`
-    : undefined;
+  const published = sortDateToIso(article.sortDate);
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",

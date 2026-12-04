@@ -51,7 +51,8 @@ export default function SiteNav() {
             {/* Logo */}
             <div className="flex items-center gap-8 lg:gap-12">
               <div className="logo">
-                <Link href={`/${currentLanguageCode}`}>
+                {/* Firebase serves the homepage as an HTML document. */}
+                <a href={`/${currentLanguageCode}`}>
                   <Image
                     src="/images/new-logo.png"
                     alt="bEasy Logo"
@@ -60,7 +61,7 @@ export default function SiteNav() {
                     priority
                     className="h-8 lg:h-10 w-auto"
                   />
-                </Link>
+                </a>
               </div>
 
               {/* Desktop links - only show on large screens */}
@@ -174,6 +175,7 @@ export default function SiteNav() {
             open ? "pointer-events-auto" : "pointer-events-none"
           }`}
           aria-hidden={!open}
+          inert={!open}
         >
           {/* Overlay */}
           <div
@@ -207,7 +209,7 @@ export default function SiteNav() {
                   {/* Row 1: Logo + Close */}
                   <div className="flex items-center justify-between mb-6">
                     <div className="logo">
-                      <Link
+                      <a
                         href={`/${currentLanguageCode}`}
                         onClick={() => setOpen(false)}
                       >
@@ -218,7 +220,7 @@ export default function SiteNav() {
                           height={33}
                           className="h-8 w-auto"
                         />
-                      </Link>
+                      </a>
                     </div>
                     <HamburgerXButton
                       open={open}

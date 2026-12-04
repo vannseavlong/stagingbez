@@ -4,9 +4,10 @@ import React from "react";
 import Comparer from "@/app/components/common/comparer";
 import { useTranslate } from "@/app/hooks/useTranslate";
 
-// Static imports ensure caching
-import beforeImgFile from "../../../public/images/compare/_Before_.webp";
-import afterImgFile from "../../../public/images/compare/_After_.webp";
+// Static imports ensure caching. Real bEasy job photos (same sofa, same framing).
+import beforeImgFile from "../../../public/images/compare/before-v2.webp";
+import afterImgFile from "../../../public/images/compare/after-v2.webp";
+import { SECTION_DESC, SECTION_EYEBROW, SECTION_TITLE } from "@/app/components/common/sectionText";
 
 export default function CompareSection() {
   const { getSection } = useTranslate();
@@ -20,22 +21,17 @@ export default function CompareSection() {
           <div className="order-1 lg:order-1 text-center lg:text-left flex flex-col items-center lg:items-start justify-center">
             <div className="mb-4">
               <span
-                className="text-[16px] md:text-[16px] font-bold uppercase tracking-wide font-sans"
-                style={{
-                  background: "linear-gradient(90deg,#1B4CFA,#102C90)",
-                  WebkitBackgroundClip: "text",
-                  color: "transparent",
-                }}
+                className={SECTION_EYEBROW}
               >
                 {header.subtitle || "BEFORE & AFTER"}
               </span>
             </div>
 
-            <h3 className="text-[24px] md:text-[32px] lg:text-[32px] font-bold text-[#111827] leading-[32px] mb-6 font-sans">
+            <h2 className={`${SECTION_TITLE} mb-6`}>
               {header.title || "Transformations You’ll Love"}
-            </h3>
+            </h2>
 
-            <p className="text-[16px] md:text-[18px] text-[#374151] max-w-xl font-medium">
+            <p className={`${SECTION_DESC} max-w-xl`}>
               {header.description ||
                 "See the difference our on-demand cleaning service makes. From cluttered living rooms to sparkling spaces, our professional cleaners deliver results that speak for themselves."}
             </p>
@@ -46,6 +42,8 @@ export default function CompareSection() {
               <Comparer
                 beforeImg={beforeImgFile}
                 afterImg={afterImgFile}
+                beforeAlt={compare?.images?.beforeAlt}
+                afterAlt={compare?.images?.afterAlt}
                 className="shadow-lg w-full"
                 initialPosition={0.5}
                 handleSize={32}

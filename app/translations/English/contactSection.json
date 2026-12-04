@@ -5,6 +5,7 @@
     "title": "Get in Touch with Our Team",
     "description": "Have questions or need support? Reach out to our team - we’ll get back to you as soon as possible."
   },
+  "mapAlt": "bEasy office location map, Toul Kork, Phnom Penh",
   "items": [
     {
       "key": "location",
@@ -19,7 +20,7 @@
     {
       "key": "phone",
       "title": "Phone Number",
-      "description": "+(855) 10 957 098"
+      "description": "+855 23 922 220"
     }
   ]
 }

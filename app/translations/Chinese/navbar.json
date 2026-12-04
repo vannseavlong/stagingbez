@@ -1,5 +1,10 @@
 {
   "id": "navbar",
+  "a11y": {
+    "previous": "上一个",
+    "next": "下一个",
+    "compareSlider": "图片对比滑块"
+  },
   "logo": {
     "id": "navbar_logo",
     "alt": "bEasy 标志"
@@ -53,6 +58,10 @@
       {
         "id": 8,
         "name": "空调清洁"
+      },
+      {
+        "id": 10,
+        "name": "冰箱清洁"
       }
     ],
     "media": "媒体"

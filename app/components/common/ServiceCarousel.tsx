@@ -10,6 +10,8 @@ import React, {
 
 type Props = {
   children: ReactNode;
+  // called with whether the list can scroll back / forward (for disabling nav buttons)
+  onEdgesChange?: (edges: { atStart: boolean; atEnd: boolean }) => void;
 };
 
 export type ServiceCarouselHandle = {
@@ -21,7 +23,7 @@ export type ServiceCarouselHandle = {
 };
 
 const ServiceCarousel = forwardRef<ServiceCarouselHandle, Props>(
-  ({ children }, ref) => {
+  ({ children, onEdgesChange }, ref) => {
     const containerRef = useRef<HTMLDivElement | null>(null);
     // useId is SSR-safe and will generate stable ids across server and client.
     const reactId = useId();
@@ -38,6 +40,23 @@ const ServiceCarousel = forwardRef<ServiceCarouselHandle, Props>(
         document.head.removeChild(style);
       };
     }, [safeId]);
+
+    useEffect(() => {
+      const el = containerRef.current;
+      if (!el || !onEdgesChange) return;
+      const report = () =>
+        onEdgesChange({
+          atStart: el.scrollLeft <= 1,
+          atEnd: el.scrollLeft + el.clientWidth >= el.scrollWidth - 1,
+        });
+      report();
+      el.addEventListener("scroll", report, { passive: true });
+      window.addEventListener("resize", report);
+      return () => {
+        el.removeEventListener("scroll", report);
+        window.removeEventListener("resize", report);
+      };
+    }, [onEdgesChange]);
 
     const scrollBy = (amount: number) => {
       const el = containerRef.current;

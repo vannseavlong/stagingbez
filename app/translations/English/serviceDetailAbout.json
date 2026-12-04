@@ -184,43 +184,6 @@
       }
     ]
   },
-  "5": {
-    "id": 1,
-    "header": {
-      "subtitle": "WHY CHOOSE US",
-      "title": "Why You’ll Love Our AC Cleaning",
-      "description": "We treat every space with expert care - for results that keep pests away, protect your home, and last longer.",
-      "Imagebg": "/images/serviceDetail/Pest/Pest-bg.webp"
-    },
-    "item-icons": [
-      "/images/about/Effective_Long_Lasting.webp",
-      "/images/about/Professional_Cleaner.webp",
-      "/images/about/Sefty.webp",
-      "/images/about/Quick_Booking.webp"
-    ],
-    "items": [
-      {
-        "key": "effective&lasting",
-        "title": "Effective & Long-Lasting",
-        "description": "We eliminate pests and prevent them from returning."
-      },
-      {
-        "key": "professional",
-        "title": "Trained Professionals",
-        "description": "Experts handle treatments safely and efficiently."
-      },
-      {
-        "key": "family&petsafe",
-        "title": "Safe for Family & Pets",
-        "description": "Eco-friendly solutions protect your home without harm."
-      },
-      {
-        "key": "quick",
-        "title": "Quick & Convenient",
-        "description": "Easy booking, fast service and ready-to-use result."
-      }
-    ]
-  },
   "6": {
     "id": 1,
     "header": {
@@ -329,6 +292,43 @@
         "key": "safe",
         "title": "Safe & Reliable",
         "description": "We use safe methods to protect your AC and home."
+      }
+    ]
+  },
+  "10": {
+    "id": 10,
+    "header": {
+      "subtitle": "WHY CHOOSE US",
+      "title": "Why You’ll Love Our Refrigerator Cleaning",
+      "description": "A cleaner, fresher fridge in under an hour, with your food handled the way you want.",
+      "Imagebg": "/images/serviceDetail/Fridge/refrigerator-bg.webp"
+    },
+    "item-icons": [
+      "/images/about/Deep_Clean_hygiene.webp",
+      "/images/about/Professional_Cleaner.webp",
+      "/images/about/Improve_Performance.webp",
+      "/images/about/Sefty.webp"
+    ],
+    "items": [
+      {
+        "key": "foodSafe",
+        "title": "Food-Safe Cleaning",
+        "description": "A mild solution made for surfaces that touch food."
+      },
+      {
+        "key": "permission",
+        "title": "Your Food, Your Call",
+        "description": "Nothing is moved or thrown away without your permission."
+      },
+      {
+        "key": "quick",
+        "title": "Quick Visit",
+        "description": "Most fridges take 15–60 minutes, depending on size."
+      },
+      {
+        "key": "careful",
+        "title": "Careful With Electrics",
+        "description": "No spraying onto controls, vents or electrical parts."
       }
     ]
   }
