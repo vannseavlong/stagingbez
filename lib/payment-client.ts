@@ -1,4 +1,11 @@
+export type PaymentReceipt = {
+  attemptId: number;
+  amountCents: number;
+  reference?: string;
+  paidAt?: string;
+};
 export type Invoice = {
+  receipt?: PaymentReceipt;
   kind: "direct" | "legacy";
   id: string;
   orderId: string;
@@ -131,6 +138,7 @@ export async function loadInvoice(
   id: string,
   kind: Invoice["kind"],
   signal?: AbortSignal,
+  receiptAttemptId?: number,
 ): Promise<Invoice> {
   if (
     !id ||
@@ -142,7 +150,8 @@ export async function loadInvoice(
   }
   if (kind === "direct") {
     const data = await paymentRequest(
-      `guest/direct-sale-payment/${encodeURIComponent(id)}/detail`,
+      `guest/direct-sale-payment/${encodeURIComponent(id)}/detail` +
+        (receiptAttemptId === undefined ? "" : `?attemptId=${receiptAttemptId}`),
       undefined,
       signal,
     );
@@ -160,6 +169,10 @@ export async function loadInvoice(
       kind,
       id,
       orderId: data.invoiceNumber || `DS-${data.bulkOrderId}`,
+      receipt: receiptAttemptId !== undefined && data.receipt?.attemptId === receiptAttemptId
+        ? { attemptId: receiptAttemptId, amountCents: validCents(data.receipt.amountCents),
+            reference: data.receipt.reference || undefined, paidAt: data.receipt.paidAt || undefined }
+        : undefined,
       version: data.quoteVersion,
       attemptId: data.payment?.id,
       checkoutStarted: data.payment?.started,

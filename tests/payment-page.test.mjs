@@ -220,6 +220,51 @@ test("Pay Now replaces the invoice with the QR screen and returns to the invoice
   assert.ok(!settled.includes(image));
   assert.doesNotMatch(settled, /Open ABA Mobile|Pay Now/);
 });
+test("the displayed deposit gets its own success screen and Done returns to the partially paid invoice", async t => {
+  const start = Date.parse("2026-11-07T06:00:00Z");
+  t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });
+  const lookups = [];
+  const page = pageHarness({
+    loadInvoice: async (_id, _kind, _signal, attemptId) => {
+      lookups.push(attemptId);
+      return invoice(attemptId === 41 ? { canPay: false, paidCents: 3300, balanceCents: 7700,
+        receipt: { attemptId, amountCents: 3300, reference: "QR-41", paidAt: "2026-11-07T06:00:00Z" } }
+        : { attemptId: 41 });
+    },
+    createCheckoutOperation: () => ({ attemptId: 41, quoteVersion: 1 }),
+    prepareCheckout: async () => ({ checkout: { id: 41 } }),
+    checkoutUrls: () => ({ app: "abamobilebank://ababank.com", qr: { image: "qr", expiresAt: start + 60000 } }),
+  });
+  t.after(() => page.unmount());
+  page.render(); page.mount(); await flush();
+  await buttons(page.render())[0].props.onClick();
+  page.render(); page.mount();
+  t.mock.timers.tick(15000); await flush();
+  const html = renderToStaticMarkup(page.render());
+  assert.deepEqual(lookups, [undefined, 41]);
+  for (const text of ["Successful Payment", "$33.00", "ABA KHQR", "QR-41", "13:00", "Done"]) assert.ok(html.includes(text), text);
+  assert.doesNotMatch(html, /QR expires|Open ABA Mobile|ITEM DETAIL/);
+  buttons(page.render())[0].props.onClick();
+  assert.match(renderToStaticMarkup(page.render()), /ITEM DETAIL/);
+});
+test("replacing a viewed QR closes it without confirming payment", async t => {
+  let replaced = false;
+  const page = pageHarness({
+    loadInvoice: async () => invoice({ version: replaced ? 2 : 1, attemptId: replaced ? 42 : 41 }),
+    createCheckoutOperation: () => ({ attemptId: 41, quoteVersion: 1 }),
+    prepareCheckout: async () => ({ checkout: { id: 41 } }),
+    checkoutUrls: () => ({ app: "abamobilebank://ababank.com", qr: { image: "qr", expiresAt: Date.now() + 60000 } }),
+  });
+  t.after(() => page.unmount());
+  page.render(); page.mount(); await flush();
+  await buttons(page.render())[0].props.onClick();
+  assert.match(renderToStaticMarkup(page.render()), /QR expires in/);
+  replaced = true;
+  page.documentEvents.visibilitychange(); await flush();
+  const html = renderToStaticMarkup(page.render());
+  assert.match(html, /ITEM DETAIL/);
+  assert.doesNotMatch(html, /Successful Payment|QR expires in/);
+});
 test("switching between the invoice and QR screen preserves the same payment attempt", async () => {
   const image = "data:image/png;base64,iVBORw0KGgo=";
   const app = "abamobilebank://ababank.com?qrcode=test";

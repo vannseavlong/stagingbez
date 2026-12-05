@@ -9,6 +9,7 @@ import {
   money,
   prepareCheckout,
   type Invoice,
+  type PaymentReceipt,
   type CheckoutOperation,
 } from "@/lib/payment-client";
 
@@ -28,6 +29,8 @@ export default function PaymentInvoice({
   const [qr, setQr] = useState<{
     image: string; expiresAt: number; compact?: boolean; app: string; attemptId: number; version: number | undefined;
   } | null>(null);
+  const viewedAttempt = useRef<number | undefined>(undefined);
+  const [receipt, setReceipt] = useState<PaymentReceipt | null>(null);
   const busy = useRef(false);
   const request = useRef<AbortController | null>(null);
   const fallbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -54,16 +57,25 @@ export default function PaymentInvoice({
     setLoading(true);
     setError("");
     try {
-      const next = await loadInvoice(id, kind, controller.signal);
+      const attemptId = viewedAttempt.current;
+      const next = await loadInvoice(id, kind, controller.signal, attemptId);
       if (!controller.signal.aborted) {
         setInvoice(next);
+        if (next.receipt && next.receipt.attemptId === attemptId) {
+          setReceipt(next.receipt);
+          viewedAttempt.current = undefined;
+          setQr(null);
+          return;
+        }
         setQr(current => current && next.canPay && current.attemptId === next.attemptId &&
           current.version === next.version ? current : null);
       }
     } catch (error) {
       if (!controller.signal.aborted) {
-        setInvoice(null);
-        setQr(null);
+        if (viewedAttempt.current === undefined) {
+          setInvoice(null);
+          setQr(null);
+        }
         setError(
           error instanceof Error
             ? error.message
@@ -71,7 +83,10 @@ export default function PaymentInvoice({
         );
       }
     } finally {
-      if (!controller.signal.aborted) setLoading(false);
+      if (!controller.signal.aborted) {
+        request.current = null;
+        setLoading(false);
+      }
     }
   }, [id, kind, cancelFallback]);
 
@@ -80,6 +95,8 @@ export default function PaymentInvoice({
     setQr(null);
     setShowInvoice(false);
     operation.current = null;
+    viewedAttempt.current = undefined;
+    setReceipt(null);
     if (kind === "direct") {
       try {
         const saved = JSON.parse(
@@ -125,7 +142,7 @@ export default function PaymentInvoice({
     }, Math.max(0, qr.expiresAt - Date.now()));
     // A desktop showing the QR stays open while the customer pays on a phone.
     const status = setInterval(() => {
-      if (document.visibilityState === "visible" && !busy.current) void refresh();
+      if (document.visibilityState === "visible" && !busy.current && !request.current) void refresh();
     }, 15000);
     // Use elapsed wall time so a background tab cannot extend the countdown.
     const countdown = setInterval(() => setQrNow(Date.now()), 1000);
@@ -192,6 +209,7 @@ export default function PaymentInvoice({
           canPay: true,
         });
         if (targets.qr && app) {
+          viewedAttempt.current = result.checkout.id || invoice.attemptId;
           setQrNow(Date.now());
           setQr({ ...targets.qr, app, attemptId: result.checkout.id || invoice.attemptId, version: invoice.version });
           setShowInvoice(false);
@@ -218,11 +236,36 @@ export default function PaymentInvoice({
     } finally {
       if (!controller.signal.aborted) {
         busy.current = false;
+        request.current = null;
         setIsLoading(false);
       }
     }
   };
 
+  if (receipt) {
+    const paidAt = receipt.paidAt && Number.isFinite(Date.parse(receipt.paidAt))
+      ? new Intl.DateTimeFormat("en-GB", {
+          dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Phnom_Penh",
+        }).format(new Date(receipt.paidAt))
+      : null;
+    return (
+      <main className="min-h-screen bg-gray-900 px-2 py-4 flex items-center justify-center">
+        <section className="w-full max-w-md rounded-3xl bg-white px-8 py-8">
+          <h1 className="text-2xl font-bold" role="status">Successful Payment</h1>
+          <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+            <dt>Payment amount</dt><dd className="text-right font-semibold">{money(receipt.amountCents)}</dd>
+            <dt>Payment method</dt><dd className="text-right">ABA KHQR</dd>
+            {receipt.reference && <><dt>Transaction reference</dt><dd className="break-all text-right">{receipt.reference}</dd></>}
+            {paidAt && <><dt>Confirmed at (Cambodia time)</dt><dd className="text-right">{paidAt}</dd></>}
+          </dl>
+          <button className="mt-8 w-full rounded-full bg-blue-700 px-8 py-3 font-semibold text-white"
+            onClick={() => { setReceipt(null); setShowInvoice(true); }}>
+            Done
+          </button>
+        </section>
+      </main>
+    );
+  }
   if (!invoice)
     return (
       <div className="text-center mt-25 space-y-4">

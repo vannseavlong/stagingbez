@@ -432,3 +432,14 @@ test("invalid link identifiers make no requests and unsafe redirects are rejecte
     "https://example.test/qr",
   );
 });
+
+test("receipt lookups match the viewed attempt and ignore another attempt or an older API response", async () => {
+  const receipt = { attemptId: 41, amountCents: 3300, reference: "qr-41", paidAt: null };
+  const api = client([quote({ receipt }), quote({ receipt }), quote()]);
+  const confirmed = await api.loadInvoice(id, "direct", undefined, 41);
+  assert.match(api.requests[0].url, /detail\?attemptId=41$/);
+  assert.equal(confirmed.receipt.amountCents, 3300);
+  assert.equal(confirmed.receipt.paidAt, undefined);
+  assert.equal((await api.loadInvoice(id, "direct", undefined, 42)).receipt, undefined);
+  assert.equal((await api.loadInvoice(id, "direct", undefined, 41)).receipt, undefined);
+});
