@@ -373,7 +373,9 @@ export default function PaymentInvoice({
             </div>
             <div>
               <div className="text-gray-600 text-xs mb-2">Payment Method</div>
-              <div className="font-semibold text-sm">ABA Pay</div>
+              <div className="font-semibold text-sm">
+                {invoice.kind === "direct" ? "ABA KHQR" : "ABA Pay"}
+              </div>
             </div>
           </div>
 

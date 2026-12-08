@@ -331,6 +331,7 @@ test("invoice layout shows full total and deposit, loads without checkout, and g
   let view = page.render();
   const html = renderToStaticMarkup(view);
   assert.match(html, /Invoice/);
+  assert.match(html, /Payment Method<\/div><div[^>]*>ABA KHQR</);
   assert.match(html, /\$110.00/);
   assert.match(html, /Deposit due now/);
   assert.match(html, /\$33.00/);
@@ -521,8 +522,10 @@ test("legacy invoices keep the original single Pay Now button without direct-sal
   page.mount();
   await flush();
   const view = page.render();
+  const html = renderToStaticMarkup(view);
+  assert.match(html, /Payment Method<\/div><div[^>]*>ABA Pay</);
   assert.doesNotMatch(
-    renderToStaticMarkup(view),
+    html,
     /Deposit due now|Balance due now|Refresh payment status/,
   );
   assert.equal(buttons(view).length, 1);
