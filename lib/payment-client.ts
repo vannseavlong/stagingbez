@@ -315,7 +315,7 @@ export async function prepareCheckout(
           signal,
         );
         if (result.updated)
-          return { updated: await loadInvoice(invoice.id, invoice.kind, signal) };
+          return { updated: await loadInvoice(invoice.id, invoice.kind, signal, operation.attemptId) };
         if (result.pending) return { pending: true };
         return { checkout: result.checkout };
       }

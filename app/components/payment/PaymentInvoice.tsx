@@ -186,9 +186,15 @@ export default function PaymentInvoice({
         return;
       }
       if ("updated" in result) {
+        const attemptedPayment = operation.current?.retry ? operation.current.attemptId : undefined;
         saveOperation(null);
         setQr(null);
         setInvoice(result.updated);
+        if (result.updated.receipt && result.updated.receipt.attemptId === attemptedPayment) {
+          viewedAttempt.current = undefined;
+          setReceipt(result.updated.receipt);
+          return;
+        }
         setError(
           result.message || (result.updated.canPay
             ? "Payment details changed. Review the updated amount, then select Pay Now again."

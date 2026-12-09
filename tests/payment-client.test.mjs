@@ -144,11 +144,14 @@ test("a confirmed QR rejection refreshes the same invoice and allows a deliberat
 });
 test("a payment discovered during retry refreshes the invoice without starting a balance payment", async () => {
   const api = client([quote({ payment: { ...quote().payment, id: 41, started: true } }),
-    { updated: true }, quote({ paidCents: 3300, balanceCents: 7700, payment: null })]);
+    { updated: true }, quote({ paidCents: 3300, balanceCents: 7700, payment: null,
+      receipt: { attemptId: 41, amountCents: 3300, reference: "QR-41" } })]);
   const invoice = await api.loadInvoice(id, "direct");
   const result = await api.prepareCheckout(invoice, undefined, api.createCheckoutOperation(invoice));
   assert.equal(result.updated.canPay, false);
   assert.equal(result.updated.paidCents, 3300);
+  assert.equal(result.updated.receipt?.reference, "QR-41");
+  assert.ok(api.requests.at(-1).url.endsWith("/detail?attemptId=41"));
   assert.equal(api.requests.filter(request => request.method === "POST").length, 1);
 });
 test("retry transport failure does not turn into a different request or fall back to a cached URL", async () => {

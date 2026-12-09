@@ -452,6 +452,30 @@ test("an unfinished retry remains actionable while ordinary checkout is blocked"
   assert.match(renderToStaticMarkup(page.render()), /Payment received/);
   assert.equal(page.redirects.length, 0);
 });
+for (const [receiptAttemptId, showsReceipt] of [[42, true], [41, false]]) {
+  test(`balance retry ${showsReceipt ? "shows the balance receipt" : "ignores the deposit receipt"}`, async t => {
+    const page = pageHarness({
+      loadInvoice: async () => invoice({ attemptId: 42, checkoutStarted: true, paidCents: 3300, dueCents: 7700 }),
+      createCheckoutOperation: () => ({ requestId: "balance-retry", attemptId: 42, quoteVersion: 1, retry: true }),
+      prepareCheckout: async () => ({ updated: invoice({ canPay: false, paidCents: 11000, balanceCents: 0,
+        receipt: { attemptId: receiptAttemptId, amountCents: receiptAttemptId === 42 ? 7700 : 3300,
+          reference: `QR-${receiptAttemptId}` } }) }),
+    });
+    t.after(() => page.unmount());
+    page.render(); page.mount(); await flush();
+    await buttons(page.render())[0].props.onClick();
+    const html = renderToStaticMarkup(page.render());
+    assert.equal(html.includes("Successful Payment"), showsReceipt);
+    assert.equal(html.includes("QR-42"), showsReceipt);
+    assert.doesNotMatch(html, /QR-41/);
+    assert.deepEqual(page.redirects, []);
+    if (showsReceipt) {
+      assert.match(html, /\$77\.00/);
+      buttons(page.render())[0].props.onClick();
+      assert.match(renderToStaticMarkup(page.render()), /ITEM DETAIL/);
+    }
+  });
+}
 test("100% checkout uses full-payment wording without changing the invoice layout", async () => {
   const page = pageHarness({
     loadInvoice: async () => invoice({ depositPercent: 100, dueCents: 11000 }),
