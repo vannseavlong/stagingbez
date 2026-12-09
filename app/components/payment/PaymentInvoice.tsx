@@ -284,8 +284,10 @@ export default function PaymentInvoice({
     );
   if (qr && invoice.canPay && !showInvoice) {
     const seconds = Math.max(0, Math.ceil((qr.expiresAt - qrNow) / 1000));
-    const countdown = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+    const days = Math.floor(seconds / 86400);
+    const timeLeft = [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60]
       .map(value => String(value).padStart(2, "0")).join(":");
+    const countdown = days ? `${days} ${days === 1 ? "day" : "days"} ${timeLeft}` : timeLeft;
     return (
       <div className="min-h-screen bg-gray-900 px-2 py-4 flex items-center justify-center">
         <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden px-8 py-6">

@@ -187,6 +187,34 @@ test("QR countdown uses the saved expiry, catches up after suspension, and stops
   await flush();
   assert.equal(reads, readsAfterExpiry);
 });
+test("a seven-day QR shows days and time remaining from its saved expiry", async t => {
+  const start = Date.parse("2026-11-07T06:00:00Z");
+  t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });
+  const image = "data:image/png;base64,iVBORw0KGgo=";
+  const day = 24 * 60 * 60 * 1000;
+  const page = pageHarness({
+    loadInvoice: async () => invoice({ version: 1, attemptId: 41 }),
+    createCheckoutOperation: () => ({ requestId: "test", attemptId: 41, quoteVersion: 1, retry: false }),
+    prepareCheckout: async () => ({ checkout: { id: 41 } }),
+    checkoutUrls: () => ({ app: "abamobilebank://ababank.com?qrcode=test",
+      qr: { image, expiresAt: start + 7 * day } }),
+  });
+  t.after(() => page.unmount());
+  page.render();
+  page.mount();
+  await flush();
+  await buttons(page.render())[0].props.onClick();
+  const countdown = () => renderToStaticMarkup(page.render());
+  assert.match(countdown(), /QR expires in.*7 days 00:00:00/);
+  page.mount();
+  t.mock.timers.tick(1000);
+  assert.match(countdown(), /QR expires in.*6 days 23:59:59/);
+  t.mock.timers.setTime(start + 6 * day - 1000);
+  t.mock.timers.tick(1000);
+  assert.match(countdown(), /QR expires in.*1 day 00:00:00/);
+  t.mock.timers.tick(1000);
+  assert.match(countdown(), /QR expires in.*>23:59:59</);
+});
 test("Pay Now replaces the invoice with the QR screen and returns to the invoice after payment", async () => {
   const image = "data:image/png;base64,iVBORw0KGgo=";
   const app = "abamobilebank://ababank.com?qrcode=test";
