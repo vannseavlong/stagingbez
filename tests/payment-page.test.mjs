@@ -32,6 +32,7 @@ function pageHarness(client, props = { id: "test", kind: "direct" }, storage = n
   const effects = [];
   const redirects = [];
   const documentEvents = {};
+  const windowEvents = {};
   const state = (init) => {
     const slot = index++;
     if (!(slot in slots))
@@ -103,8 +104,12 @@ function pageHarness(client, props = { id: "test", kind: "direct" }, storage = n
         removeItem: (key) => storage.delete(key),
       },
       location: { assign: (value) => redirects.push(value) },
-      addEventListener() {},
-      removeEventListener() {},
+      addEventListener: (name, handler) => {
+        windowEvents[name] = handler;
+      },
+      removeEventListener: (name) => {
+        delete windowEvents[name];
+      },
     },
     require: (name) => {
       if (name === "react") return hooks;
@@ -125,6 +130,7 @@ function pageHarness(client, props = { id: "test", kind: "direct" }, storage = n
     redirects,
     storage,
     documentEvents,
+    windowEvents,
     render: () => {
       index = 0;
       return exports.default(props);
@@ -271,6 +277,181 @@ test("Pay Now replaces the invoice with the QR screen and returns to the invoice
   assert.ok(!settled.includes(image));
   assert.doesNotMatch(settled, /Open ABA Mobile|Pay Now/);
 });
+test("web QR follows an early retry hint and stops checking after payment", async t => {
+  const start = Date.parse("2026-11-07T06:00:00Z");
+  t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });
+  const pending = invoice({ attemptId: 41, webCheckout: "AVAILABLE", qrChannel: "WEB" });
+  const checks = [];
+  const page = pageHarness({
+    loadInvoice: async (_id, _kind, _signal, attemptId, checkWebQr) => {
+      if (!checkWebQr) return pending;
+      assert.equal(attemptId, 41);
+      checks.push(Date.now() - start);
+      if (checks.length === 1) return { ...pending, nextCheckInMs: 20 };
+      return { ...pending, canPay: false, receipt: { attemptId, amountCents: 3300 } };
+    },
+    createCheckoutOperation: () => ({ attemptId: 41, quoteVersion: 1 }),
+    prepareCheckout: async () => ({ checkout: { id: 41 } }),
+    checkoutUrls: () => ({ app: "abamobilebank://ababank.com", qr: { image: "qr", expiresAt: start + 60000 } }),
+  });
+  t.after(() => page.unmount());
+  page.render(); page.mount(); await flush();
+  await buttons(page.render())[0].props.onClick();
+  page.render(); page.mount();
+  t.mock.timers.tick(5000); await flush();
+  t.mock.timers.tick(19); await flush();
+  assert.deepEqual(checks, [5000]);
+  t.mock.timers.tick(1); await flush();
+  assert.match(renderToStaticMarkup(page.render()), /Successful Payment/);
+  page.mount();
+  t.mock.timers.tick(10000); await flush();
+  assert.deepEqual(checks, [5000, 5020]);
+});
+
+test("web QR waits for a slow request, retries after failure, and stops at expiry", async t => {
+  const start = Date.parse("2026-11-07T06:00:00Z");
+  t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });
+  const pending = invoice({ attemptId: 41, webCheckout: "AVAILABLE", qrChannel: "WEB" });
+  const checks = [];
+  let completeCheck;
+  const page = pageHarness({
+    loadInvoice: async (_id, _kind, _signal, _attemptId, checkWebQr) => {
+      if (!checkWebQr) return pending;
+      checks.push(Date.now() - start);
+      if (checks.length === 1) return new Promise(resolve => { completeCheck = resolve; });
+      if (checks.length === 2) throw new Error("Status temporarily unavailable");
+      return pending;
+    },
+    createCheckoutOperation: () => ({ attemptId: 41, quoteVersion: 1 }),
+    prepareCheckout: async () => ({ checkout: { id: 41 } }),
+    checkoutUrls: () => ({ app: "abamobilebank://ababank.com", qr: { image: "qr", expiresAt: start + 20000 } }),
+  });
+  t.after(() => page.unmount());
+  page.render(); page.mount(); await flush();
+  await buttons(page.render())[0].props.onClick();
+  page.render(); page.mount();
+  t.mock.timers.tick(5000); await flush();
+  t.mock.timers.tick(6000); await flush();
+  assert.deepEqual(checks, [5000]);
+  completeCheck({ ...pending, nextCheckInMs: 0 }); await flush();
+  t.mock.timers.tick(10); await flush();
+  t.mock.timers.tick(5000); await flush();
+  assert.match(renderToStaticMarkup(page.render()), /QR expires in/);
+  t.mock.timers.tick(3980); await flush();
+  assert.match(renderToStaticMarkup(page.render()), /QR expires in/);
+  t.mock.timers.tick(10); await flush();
+  assert.doesNotMatch(renderToStaticMarkup(page.render()), /QR expires in/);
+  assert.deepEqual(checks, [5000, 11010, 16010]);
+});
+
+test("returning to a web QR waits for a single invoice refresh and runs the overdue check", async t => {
+  const start = Date.parse("2026-11-07T06:00:00Z");
+  t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });
+  const pending = invoice({ attemptId: 41, webCheckout: "AVAILABLE", qrChannel: "WEB" });
+  const checks = [];
+  const foregroundReads = [];
+  let finishRead;
+  const page = pageHarness({
+    loadInvoice: async (_id, _kind, signal, attemptId, checkWebQr) => {
+      if (checkWebQr) {
+        checks.push(Date.now() - start);
+        return { ...pending, nextCheckInMs: 5000 };
+      }
+      if (attemptId === undefined) return pending;
+      foregroundReads.push(signal);
+      return new Promise(resolve => { finishRead = resolve; });
+    },
+    createCheckoutOperation: () => ({ attemptId: 41, quoteVersion: 1 }),
+    prepareCheckout: async () => ({ checkout: { id: 41 } }),
+    checkoutUrls: () => ({ app: "abamobilebank://ababank.com", qr: { image: "qr", expiresAt: start + 60000 } }),
+  });
+  t.after(() => page.unmount());
+  page.render(); page.mount(); await flush();
+  await buttons(page.render())[0].props.onClick();
+  page.render(); page.mount();
+  t.mock.timers.tick(5000); await flush();
+  t.mock.timers.tick(4990);
+  page.documentEvents.visibilitychange();
+  page.windowEvents.pageshow();
+  assert.equal(foregroundReads.length, 1);
+  t.mock.timers.tick(40); await flush();
+  assert.deepEqual(checks, [5000]);
+  assert.equal(foregroundReads[0].aborted, false);
+  finishRead(pending); await flush();
+  assert.deepEqual(checks, [5000, 10030]);
+});
+
+for (const result of ["approved", "pending", "failed", "replaced", "unmounted"]) {
+  test(`web QR expiry handles an in-flight check that is ${result}`, async t => {
+    const start = Date.parse("2026-11-07T06:00:00Z");
+    t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });
+    const pending = invoice({ attemptId: 41, webCheckout: "AVAILABLE", qrChannel: "WEB" });
+    const expired = { ...pending, webCheckout: "EXPIRED" };
+    let verification;
+    let statusReads = 0;
+    const page = pageHarness({
+      loadInvoice: async (_id, _kind, signal, attemptId, checkWebQr) => {
+        if (attemptId === undefined) return pending;
+        assert.equal(attemptId, 41);
+        if (checkWebQr) {
+          return new Promise((resolve, reject) => { verification = { signal, resolve, reject }; });
+        }
+        statusReads++;
+        if (result === "failed" && statusReads === 1) throw new Error("Status unavailable");
+        return result === "replaced" ? { ...pending, attemptId: 42, webCheckout: "READY" } : expired;
+      },
+      createCheckoutOperation: () => ({ attemptId: 41, quoteVersion: 1 }),
+      prepareCheckout: async () => ({ checkout: { id: 41 } }),
+      checkoutUrls: () => ({ app: "abamobilebank://ababank.com", qr: { image: "qr", expiresAt: start + 7000 } }),
+    });
+    t.after(() => page.unmount());
+    page.render(); page.mount(); await flush();
+    await buttons(page.render())[0].props.onClick();
+    page.render(); page.mount();
+    t.mock.timers.tick(5000); await flush();
+    page.documentEvents.visibilitychange();
+    page.windowEvents.pageshow();
+    t.mock.timers.tick(2000); await flush();
+    assert.equal(verification.signal.aborted, false);
+    assert.equal(statusReads, 0);
+    const waiting = renderToStaticMarkup(page.render());
+    page.mount();
+    assert.match(waiting, /Checking payment status/);
+    assert.doesNotMatch(waiting, /QR expires in|Open ABA Mobile|Get a new QR|Pay Now/);
+    if (result === "unmounted") page.unmount();
+    if (result === "failed") verification.reject(new Error("Verification unavailable"));
+    else if (result === "approved") {
+      verification.resolve({ ...expired, canPay: false, receipt: { attemptId: 41, amountCents: 3300 } });
+    } else verification.resolve(pending);
+    await flush();
+    if (result === "unmounted") {
+      assert.equal(verification.signal.aborted, true);
+      assert.equal(statusReads, 0);
+      return;
+    }
+    const final = renderToStaticMarkup(page.render());
+    if (result === "approved") {
+      assert.match(final, /Successful Payment/);
+      assert.equal(statusReads, 0);
+    } else {
+      assert.equal(statusReads, 1);
+      assert.doesNotMatch(final, /Successful Payment|Checking payment status/);
+      if (result === "failed") {
+        assert.match(final, /Retry status/);
+        assert.doesNotMatch(final, /Get a new QR|Pay Now/);
+        const retry = buttons(page.render()).find(button => button.props.children === "Retry status");
+        retry.props.onClick();
+        await flush();
+        assert.equal(statusReads, 2);
+        assert.match(renderToStaticMarkup(page.render()), /Get a new QR/);
+      } else if (result === "replaced") {
+        assert.match(final, /Pay Now/);
+        assert.doesNotMatch(final, /Get a new QR/);
+      } else assert.match(final, /Get a new QR/);
+    }
+  });
+}
+
 test("the displayed deposit gets its own success screen and Done returns to the partially paid invoice", async t => {
   const start = Date.parse("2026-11-07T06:00:00Z");
   t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });

@@ -11,6 +11,7 @@ export type Invoice = {
   orderId: string;
   version?: number;
   attemptId?: number;
+  nextCheckInMs?: number;
   checkoutStarted?: boolean;
   retryRequestId?: string;
   webCheckout?: "READY" | "AVAILABLE" | "PROCESSING" | "PRINT_ONLY" | "EXPIRED" | "ADMIN_REQUIRED";
@@ -183,6 +184,8 @@ export async function loadInvoice(
         : undefined,
       version: data.quoteVersion,
       attemptId: data.payment?.id,
+      nextCheckInMs: checkWebQr && Number.isSafeInteger(data.nextCheckInMs) && data.nextCheckInMs >= 0
+        ? data.nextCheckInMs : undefined,
       checkoutStarted: data.payment?.started,
       retryRequestId: data.payment?.retryRequestId,
       webCheckout,

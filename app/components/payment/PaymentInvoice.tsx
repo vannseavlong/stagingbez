@@ -13,6 +13,17 @@ import {
   type CheckoutOperation,
 } from "@/lib/payment-client";
 
+const WEB_CHECK_INTERVAL_MS = 5000;
+
+type DisplayedQr = {
+  image: string; expiresAt: number; compact?: boolean; app: string;
+  attemptId: number; version: number | undefined; web: boolean;
+};
+
+const canKeepQr = (qr: DisplayedQr, invoice: Invoice) =>
+  invoice.canPay && invoice.webCheckout !== "EXPIRED" &&
+  qr.attemptId === invoice.attemptId && qr.version === invoice.version;
+
 export default function PaymentInvoice({
   id,
   kind,
@@ -26,13 +37,12 @@ export default function PaymentInvoice({
   const [error, setError] = useState("");
   const [showInvoice, setShowInvoice] = useState(false);
   const [qrNow, setQrNow] = useState(0);
-  const [qr, setQr] = useState<{
-    image: string; expiresAt: number; compact?: boolean; app: string; attemptId: number; version: number | undefined; web: boolean;
-  } | null>(null);
+  const [qr, setQr] = useState<DisplayedQr | null>(null);
+  const [expiredWebStatus, setExpiredWebStatus] = useState<"checking" | "retry" | null>(null);
   const viewedAttempt = useRef<number | undefined>(undefined);
   const [receipt, setReceipt] = useState<PaymentReceipt | null>(null);
   const busy = useRef(false);
-  const request = useRef<AbortController | null>(null);
+  const request = useRef<{ controller: AbortController; invoice?: Promise<Invoice | undefined> } | null>(null);
   const fallbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const operation = useRef<CheckoutOperation | null>(null);
   const storageKey = `direct-sale-checkout:${id}`;
@@ -49,29 +59,29 @@ export default function PaymentInvoice({
     if (fallbackTimer.current) clearTimeout(fallbackTimer.current);
     fallbackTimer.current = null;
   }, []);
-  const refresh = useCallback(async (checkWebQr = false) => {
+  const refresh = useCallback((checkWebQr = false) => {
     cancelFallback();
-    request.current?.abort();
+    request.current?.controller.abort();
     const controller = new AbortController();
-    request.current = controller;
+    const attemptId = viewedAttempt.current;
     if (!checkWebQr) setLoading(true);
     setError("");
-    try {
-      const attemptId = viewedAttempt.current;
-      const next = await loadInvoice(id, kind, controller.signal, attemptId, checkWebQr);
-      if (!controller.signal.aborted) {
+    const invoice = loadInvoice(id, kind, controller.signal, attemptId, checkWebQr)
+      .then(next => {
+        if (controller.signal.aborted) return undefined;
         setInvoice(next);
         if (next.receipt && next.receipt.attemptId === attemptId) {
           setReceipt(next.receipt);
           viewedAttempt.current = undefined;
           setQr(null);
-          return;
+          setExpiredWebStatus(null);
+        } else {
+          setQr(current => current && canKeepQr(current, next) ? current : null);
         }
-        setQr(current => current && next.canPay && next.webCheckout !== "EXPIRED" && current.attemptId === next.attemptId &&
-          current.version === next.version ? current : null);
-      }
-    } catch (error) {
-      if (!controller.signal.aborted) {
+        return next;
+      })
+      .catch(error => {
+        if (controller.signal.aborted) return undefined;
         if (viewedAttempt.current === undefined) {
           setInvoice(null);
           setQr(null);
@@ -81,18 +91,37 @@ export default function PaymentInvoice({
             ? error.message
             : "Unable to load payment. Please retry.",
         );
-      }
-    } finally {
-      if (!controller.signal.aborted) {
-        request.current = null;
-        setLoading(false);
-      }
-    }
+        return undefined;
+      })
+      .finally(() => {
+        if (request.current?.controller === controller) {
+          request.current = null;
+          setLoading(false);
+        }
+      });
+    request.current = { controller, invoice };
+    return invoice;
   }, [id, kind, cancelFallback]);
+
+  const finishExpiredWebQr = useCallback(async () => {
+    const attemptId = viewedAttempt.current;
+    if (attemptId === undefined) return;
+    setExpiredWebStatus("checking");
+    const pending = request.current;
+    if (pending?.invoice) {
+      await pending.invoice;
+      if (pending.controller.signal.aborted || viewedAttempt.current !== attemptId) return;
+    }
+    const next = await refresh();
+    if (viewedAttempt.current === attemptId) {
+      setExpiredWebStatus(!next || (next.attemptId === attemptId && next.webCheckout === "AVAILABLE") ? "retry" : null);
+    }
+  }, [refresh]);
 
   useEffect(() => {
     setInvoice(null);
     setQr(null);
+    setExpiredWebStatus(null);
     setShowInvoice(false);
     operation.current = null;
     viewedAttempt.current = undefined;
@@ -122,12 +151,14 @@ export default function PaymentInvoice({
         return;
       }
       // Returning from ABA refreshes status without starting another checkout.
-      if (!busy.current) void refresh();
+      if (!busy.current && !request.current) void refresh();
     };
     document.addEventListener("visibilitychange", returned);
     window.addEventListener("pageshow", returned);
     return () => {
-      request.current?.abort();
+      viewedAttempt.current = undefined;
+      request.current?.controller.abort();
+      request.current = null;
       cancelFallback();
       document.removeEventListener("visibilitychange", returned);
       window.removeEventListener("pageshow", returned);
@@ -138,31 +169,54 @@ export default function PaymentInvoice({
     if (!qr) return;
     const expiry = setTimeout(() => {
       setQr(null);
-      void refresh();
+      if (qr.web) void finishExpiredWebQr();
+      else void refresh();
     }, Math.max(0, qr.expiresAt - Date.now()));
-    // A desktop showing the QR stays open while the customer pays on a phone.
-    const status = setInterval(() => {
+    let webStatus: ReturnType<typeof setTimeout> | undefined;
+    let disposed = false;
+    const scheduleWebCheck = (wait = WEB_CHECK_INTERVAL_MS) => {
+      const delay = Math.max(10, Math.min(wait, WEB_CHECK_INTERVAL_MS));
+      if (disposed || viewedAttempt.current !== qr.attemptId || Date.now() + delay >= qr.expiresAt) return;
+      webStatus = setTimeout(async () => {
+        // If an invoice refresh is in progress, run the overdue check when it finishes.
+        const current = request.current?.invoice;
+        const latest = current ? await current : undefined;
+        if (latest && !canKeepQr(qr, latest)) return;
+        const next = !disposed && document.visibilityState === "visible" && Date.now() < qr.expiresAt &&
+          viewedAttempt.current === qr.attemptId && !busy.current && !request.current
+          ? await refresh(true) : undefined;
+        scheduleWebCheck(next?.nextCheckInMs);
+      }, delay);
+    };
+    if (qr.web && !showInvoice) scheduleWebCheck();
+    const legacyStatus = qr.web ? undefined : setInterval(() => {
       if (!showInvoice && document.visibilityState === "visible" && Date.now() < qr.expiresAt &&
-          !busy.current && !request.current) void refresh(qr.web);
-    }, qr.web ? 5000 : 15000);
+          !busy.current && !request.current) void refresh();
+    }, 15000);
     // Use elapsed wall time so a background tab cannot extend the countdown.
     const countdown = setInterval(() => setQrNow(Date.now()), 1000);
-    return () => { clearTimeout(expiry); clearInterval(status); clearInterval(countdown); };
-  }, [qr, refresh, showInvoice]);
+    return () => {
+      disposed = true;
+      clearTimeout(expiry);
+      clearTimeout(webStatus);
+      clearInterval(legacyStatus);
+      clearInterval(countdown);
+    };
+  }, [qr, refresh, showInvoice, finishExpiredWebQr]);
 
   const handlePayNow = async () => {
     if (
       !invoice ||
       (!invoice.canPay && !invoice.retryRequestId) ||
-      busy.current
+      busy.current || expiredWebStatus
     ) return;
     busy.current = true;
     setIsLoading(true);
     setError("");
     cancelFallback();
-    request.current?.abort();
+    request.current?.controller.abort();
     const controller = new AbortController();
-    request.current = controller;
+    request.current = { controller };
     try {
       if (invoice.kind === "direct" && invoice.attemptId) {
         if (operation.current?.quoteVersion !== invoice.version ||
@@ -538,7 +592,14 @@ export default function PaymentInvoice({
               Back to payment
             </button>
           )}
-          {!qr && (invoice.canPay || invoice.retryRequestId) && (
+          {expiredWebStatus === "checking" && <p role="status" className="text-sm text-center">Checking payment status…</p>}
+          {expiredWebStatus === "retry" && (
+            <button type="button" onClick={() => void finishExpiredWebQr()}
+              className="h-12 w-full bg-blue-700 text-white text-lg font-semibold rounded-full hover:bg-blue-800">
+              Retry status
+            </button>
+          )}
+          {!qr && !expiredWebStatus && (invoice.canPay || invoice.retryRequestId) && (
             <button
               disabled={isLoading || loading}
               className="h-12 w-full bg-blue-700 text-white text-lg font-semibold rounded-full hover:bg-blue-800 disabled:bg-gray-500 transition-colors"

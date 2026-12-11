@@ -87,6 +87,15 @@ test("opening an unpaid order fetches only details, with deposit separate from f
   assert.match(api.requests[0].url, /guest\/direct-sale-payment\//);
   assert.equal(api.timers.size, 0);
 });
+test("only web status responses supply a valid delay for the next check", async () => {
+  const payment = { ...quote().payment, id: 41, qrChannel: "WEB", webCheckout: "AVAILABLE" };
+  const api = client([20, 0, -1, "20", 20].map(nextCheckInMs => quote({ payment, nextCheckInMs })));
+  for (const expected of [20, 0, undefined, undefined]) {
+    const invoice = await api.loadInvoice(id, "direct", undefined, 41, true);
+    assert.equal(invoice.nextCheckInMs, expected);
+  }
+  assert.equal((await api.loadInvoice(id, "direct")).nextCheckInMs, undefined);
+});
 test("direct checkout uses the displayed attempt and a stable request ID", async () => {
   const api = client([quote({ payment: { ...quote().payment, id: 41, started: false } }),
     { checkout_qr_url: "https://checkout.example/qr", id: 41 }]);
