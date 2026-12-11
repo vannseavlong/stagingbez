@@ -187,6 +187,29 @@ test("QR countdown uses the saved expiry, catches up after suspension, and stops
   await flush();
   assert.equal(reads, readsAfterExpiry);
 });
+test("an expired web QR offers renewal and never starts checkout by itself", async () => {
+  let requests = 0;
+  const operation = { requestId: "renew", attemptId: 41, quoteVersion: 1, retry: true };
+  const page = pageHarness({
+    loadInvoice: async () => invoice({ attemptId: 41, webCheckout: "EXPIRED", qrChannel: "WEB", checkoutStarted: true }),
+    createCheckoutOperation: () => operation,
+    prepareCheckout: async (_invoice, _signal, sent) => {
+      requests++;
+      assert.equal(sent, operation);
+      return { updated: invoice({ canPay: false, receipt: { attemptId: 41, amountCents: 3300 } }) };
+    },
+  });
+  page.render();
+  page.mount();
+  await flush();
+  assert.equal(requests, 0);
+  const renew = buttons(page.render())[0];
+  assert.equal(renew.props.children, "Get a new QR");
+  await renew.props.onClick();
+  assert.equal(requests, 1);
+  assert.match(renderToStaticMarkup(page.render()), /Successful Payment/);
+});
+
 test("a seven-day QR shows days and time remaining from its saved expiry", async t => {
   const start = Date.parse("2026-11-07T06:00:00Z");
   t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });

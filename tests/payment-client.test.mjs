@@ -97,6 +97,35 @@ test("direct checkout uses the displayed attempt and a stable request ID", async
   await api.prepareCheckout(invoice, undefined, operation);
   assert.deepEqual(JSON.parse(api.requests[1].body), JSON.parse(JSON.stringify(operation)));
 });
+test("only an expired web QR uses renewal while an active web QR reopens", async () => {
+  const payment = { ...quote().payment, id: 41, started: true, state: "OPEN" };
+  const api = client([
+    quote({ payment: { ...payment, qrChannel: "WEB", webCheckout: "AVAILABLE" } }),
+    quote({ payment: { ...payment, qrChannel: "WEB", webCheckout: "EXPIRED" } }),
+    quote({ payment: { ...payment, qrChannel: "PRINT", webCheckout: "PRINT_ONLY" } }),
+    quote({ payment: { ...payment, qrChannel: "PRINT", webCheckout: "ADMIN_REQUIRED" } }),
+  ]);
+  const activeWeb = await api.loadInvoice(id, "direct");
+  assert.equal(api.createCheckoutOperation(activeWeb).retry, false);
+  const expiredWeb = await api.loadInvoice(id, "direct");
+  assert.equal(expiredWeb.canPay, true);
+  assert.equal(api.createCheckoutOperation(expiredWeb).retry, true);
+  for (const message of [/printed invoice/, /sales representative/]) {
+    const print = await api.loadInvoice(id, "direct");
+    assert.equal(print.canPay, false);
+    assert.match(print.message, message);
+  }
+  assert.equal(api.requests.every(request => request.method === "GET"), true);
+});
+test("web QR status requests scope verification and the receipt to the displayed attempt", async () => {
+  const api = client([quote({ payment: null, paidCents: 3300, balanceCents: 7700,
+    receipt: { attemptId: 41, amountCents: 3300 } })]);
+  const result = await api.loadInvoice(id, "direct", undefined, 41, true);
+  assert.equal(result.receipt.attemptId, 41);
+  assert.equal(result.canPay, false);
+  assert.match(api.requests[0].url, /checkout\/direct-sale\/.*\/status$/);
+  assert.deepEqual(JSON.parse(api.requests[0].body), { attemptId: 41 });
+});
 test("an initiated checkout uses the retry endpoint and resumes each step with the same operation", async () => {
   const api = client([quote({ payment: { ...quote().payment, id: 41, started: true } }),
     { pending: true }, { pending: true }, { checkout: { id: 42, checkout_qr_url: "https://checkout.example/new" } }]);

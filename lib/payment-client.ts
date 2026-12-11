@@ -13,6 +13,8 @@ export type Invoice = {
   attemptId?: number;
   checkoutStarted?: boolean;
   retryRequestId?: string;
+  webCheckout?: "READY" | "AVAILABLE" | "PROCESSING" | "PRINT_ONLY" | "EXPIRED" | "ADMIN_REQUIRED";
+  qrChannel?: "WEB" | "PRINT" | "SHARED" | null;
   customer: string;
   customerAddress?: string;
   customerVatNo?: string;
@@ -61,7 +63,8 @@ export function createCheckoutOperation(invoice: Invoice): CheckoutOperation {
     requestId: invoice.retryRequestId || requestId,
     attemptId: invoice.attemptId!,
     quoteVersion: invoice.version!,
-    retry: !!invoice.checkoutStarted,
+    retry: !!invoice.retryRequestId || invoice.webCheckout === "EXPIRED" ||
+      (!invoice.webCheckout && !!invoice.checkoutStarted),
   };
 }
 export class PaymentError extends Error {
@@ -139,6 +142,7 @@ export async function loadInvoice(
   kind: Invoice["kind"],
   signal?: AbortSignal,
   receiptAttemptId?: number,
+  checkWebQr = false,
 ): Promise<Invoice> {
   if (
     !id ||
@@ -149,21 +153,25 @@ export async function loadInvoice(
     throw new PaymentError("Payment link not found.");
   }
   if (kind === "direct") {
-    const data = await paymentRequest(
-      `guest/direct-sale-payment/${encodeURIComponent(id)}/detail` +
-        (receiptAttemptId === undefined ? "" : `?attemptId=${receiptAttemptId}`),
-      undefined,
-      signal,
-    );
+    const publicId = encodeURIComponent(id);
+    const data = checkWebQr && receiptAttemptId !== undefined
+      ? await paymentRequest(`payment/aba/checkout/direct-sale/${publicId}/status`,
+          { attemptId: receiptAttemptId }, signal)
+      : await paymentRequest(`guest/direct-sale-payment/${publicId}/detail` +
+          (receiptAttemptId === undefined ? "" : `?attemptId=${receiptAttemptId}`), undefined, signal);
     const cancelled = ["CANCELLED", "REJECTED"].includes(data.orderStatus);
     const paidCents = validCents(data.paidCents);
     const totalCents = validCents(data.totalCents);
     const dueCents = data.payment ? validCents(data.payment.amountCents) : 0;
+    const webCheckout: Invoice["webCheckout"] = data.payment?.webCheckout;
+    const qrChannel: Invoice["qrChannel"] = data.payment?.qrChannel;
     const canPay =
       !cancelled &&
       !data.checkoutBlocked &&
       paidCents < totalCents &&
       dueCents > 0 &&
+      qrChannel !== "PRINT" &&
+      (!webCheckout || ["READY", "AVAILABLE", "EXPIRED"].includes(webCheckout)) &&
       !["CLOSING", "CLOSED", "PAID"].includes(data.payment.state);
     return {
       kind,
@@ -177,6 +185,8 @@ export async function loadInvoice(
       attemptId: data.payment?.id,
       checkoutStarted: data.payment?.started,
       retryRequestId: data.payment?.retryRequestId,
+      webCheckout,
+      qrChannel,
       customer: data.customer?.name || "Customer",
       customerAddress: data.customer?.address || undefined,
       customerVatNo: data.customer?.vatNo || undefined,
@@ -232,7 +242,13 @@ export async function loadInvoice(
             ? "Payment received. Thank you."
             : !data.payment
               ? "Payment received. Your balance payment link is not available yet."
-              : "",
+              : webCheckout === "PRINT_ONLY"
+                ? "Use the QR on your printed invoice."
+                : webCheckout === "ADMIN_REQUIRED"
+                  ? "Contact your sales representative for an updated payment QR."
+                  : webCheckout === "PROCESSING"
+                    ? "Payment is being checked. Please try again."
+                    : "",
     };
   }
   const data = await paymentRequest(
@@ -340,6 +356,9 @@ export async function prepareCheckout(
           "DIRECT_SALE_CHECKOUT_BLOCKED",
           "DIRECT_SALE_CANCELLED",
           "DIRECT_SALE_RETRY_REQUIRED",
+          "DIRECT_SALE_PRINT_QR_ONLY",
+          "DIRECT_SALE_QR_ADMIN_REQUIRED",
+          "DIRECT_SALE_QR_PROCESSING",
         ].includes(error.code)
       ) {
         return { updated: await loadInvoice(invoice.id, invoice.kind, signal) };
