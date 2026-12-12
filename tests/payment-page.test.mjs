@@ -33,6 +33,7 @@ function pageHarness(client, props = { id: "test", kind: "direct" }, storage = n
   const redirects = [];
   const documentEvents = {};
   const windowEvents = {};
+  let visibilityState = "visible";
   const state = (init) => {
     const slot = index++;
     if (!(slot in slots))
@@ -89,7 +90,7 @@ function pageHarness(client, props = { id: "test", kind: "direct" }, storage = n
     setInterval,
     clearInterval,
     document: {
-      visibilityState: "visible",
+      get visibilityState() { return visibilityState; },
       addEventListener: (name, handler) => {
         documentEvents[name] = handler;
       },
@@ -131,6 +132,10 @@ function pageHarness(client, props = { id: "test", kind: "direct" }, storage = n
     storage,
     documentEvents,
     windowEvents,
+    setVisibility: value => {
+      visibilityState = value;
+      documentEvents.visibilitychange?.();
+    },
     render: () => {
       index = 0;
       return exports.default(props);
@@ -344,7 +349,12 @@ test("web QR waits for a slow request, retries after failure, and stops at expir
   assert.deepEqual(checks, [5000, 11010, 16010]);
 });
 
-test("returning to a web QR waits for a single invoice refresh and runs the overdue check", async t => {
+for (const { hideAt = 5000, returnAt, checkAt, description } of [
+  { returnAt: 8000, checkAt: 10000, description: "before a check is due" },
+  { returnAt: 9990, checkAt: 10030, description: "while a check becomes due during the invoice read" },
+  { hideAt: 9990, returnAt: 10010, checkAt: 10050, description: "just after a missed deadline" },
+  { returnAt: 25500, checkAt: 25540, description: "after several missed intervals" },
+]) test(`returning to a web QR resumes one check ${description}`, async t => {
   const start = Date.parse("2026-11-07T06:00:00Z");
   t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });
   const pending = invoice({ attemptId: 41, webCheckout: "AVAILABLE", qrChannel: "WEB" });
@@ -370,18 +380,26 @@ test("returning to a web QR waits for a single invoice refresh and runs the over
   await buttons(page.render())[0].props.onClick();
   page.render(); page.mount();
   t.mock.timers.tick(5000); await flush();
-  t.mock.timers.tick(4990);
-  page.documentEvents.visibilitychange();
+  t.mock.timers.tick(hideAt - 5000); await flush();
+  page.setVisibility("hidden");
+  t.mock.timers.tick(returnAt - hideAt); await flush();
+  assert.deepEqual(checks, [5000]);
+  page.setVisibility("visible");
   page.windowEvents.pageshow();
   assert.equal(foregroundReads.length, 1);
+  t.mock.timers.tick(0); await flush();
   t.mock.timers.tick(40); await flush();
   assert.deepEqual(checks, [5000]);
   assert.equal(foregroundReads[0].aborted, false);
   finishRead(pending); await flush();
-  assert.deepEqual(checks, [5000, 10030]);
+  if (checkAt > returnAt + 40) {
+    assert.deepEqual(checks, [5000]);
+    t.mock.timers.tick(checkAt - (returnAt + 40)); await flush();
+  }
+  assert.deepEqual(checks, [5000, checkAt]);
 });
 
-for (const result of ["approved", "pending", "failed", "replaced", "unmounted"]) {
+for (const result of ["approved", "pending", "failed", "recovered on return", "replaced", "unmounted"]) {
   test(`web QR expiry handles an in-flight check that is ${result}`, async t => {
     const start = Date.parse("2026-11-07T06:00:00Z");
     t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });
@@ -389,6 +407,7 @@ for (const result of ["approved", "pending", "failed", "replaced", "unmounted"])
     const expired = { ...pending, webCheckout: "EXPIRED" };
     let verification;
     let statusReads = 0;
+    let checkouts = 0;
     const page = pageHarness({
       loadInvoice: async (_id, _kind, signal, attemptId, checkWebQr) => {
         if (attemptId === undefined) return pending;
@@ -397,11 +416,12 @@ for (const result of ["approved", "pending", "failed", "replaced", "unmounted"])
           return new Promise((resolve, reject) => { verification = { signal, resolve, reject }; });
         }
         statusReads++;
-        if (result === "failed" && statusReads === 1) throw new Error("Status unavailable");
+        if (["failed", "recovered on return"].includes(result) && statusReads === 1) throw new Error("Status unavailable");
+        if (result === "recovered on return" && statusReads === 2) return pending;
         return result === "replaced" ? { ...pending, attemptId: 42, webCheckout: "READY" } : expired;
       },
       createCheckoutOperation: () => ({ attemptId: 41, quoteVersion: 1 }),
-      prepareCheckout: async () => ({ checkout: { id: 41 } }),
+      prepareCheckout: async () => { checkouts++; return { checkout: { id: 41 } }; },
       checkoutUrls: () => ({ app: "abamobilebank://ababank.com", qr: { image: "qr", expiresAt: start + 7000 } }),
     });
     t.after(() => page.unmount());
@@ -436,14 +456,26 @@ for (const result of ["approved", "pending", "failed", "replaced", "unmounted"])
     } else {
       assert.equal(statusReads, 1);
       assert.doesNotMatch(final, /Successful Payment|Checking payment status/);
-      if (result === "failed") {
+      if (result === "failed" || result === "recovered on return") {
         assert.match(final, /Retry status/);
         assert.doesNotMatch(final, /Get a new QR|Pay Now/);
-        const retry = buttons(page.render()).find(button => button.props.children === "Retry status");
-        retry.props.onClick();
+        if (result === "failed") {
+          const retry = buttons(page.render()).find(button => button.props.children === "Retry status");
+          retry.props.onClick();
+        } else {
+          page.setVisibility("hidden");
+          page.setVisibility("visible");
+          await flush();
+          assert.match(renderToStaticMarkup(page.render()), /Retry status/);
+          page.setVisibility("hidden");
+          page.setVisibility("visible");
+        }
         await flush();
-        assert.equal(statusReads, 2);
-        assert.match(renderToStaticMarkup(page.render()), /Get a new QR/);
+        assert.equal(statusReads, result === "failed" ? 2 : 3);
+        const recovered = renderToStaticMarkup(page.render());
+        assert.match(recovered, /Get a new QR/);
+        assert.doesNotMatch(recovered, /Retry status/);
+        assert.equal(checkouts, 1);
       } else if (result === "replaced") {
         assert.match(final, /Pay Now/);
         assert.doesNotMatch(final, /Get a new QR/);

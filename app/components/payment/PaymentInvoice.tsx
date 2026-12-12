@@ -24,6 +24,9 @@ const canKeepQr = (qr: DisplayedQr, invoice: Invoice) =>
   invoice.canPay && invoice.webCheckout !== "EXPIRED" &&
   qr.attemptId === invoice.attemptId && qr.version === invoice.version;
 
+const needsExpiryRetry = (invoice: Invoice, attemptId: number | undefined) =>
+  invoice.attemptId === attemptId && invoice.canPay && invoice.webCheckout === "AVAILABLE";
+
 export default function PaymentInvoice({
   id,
   kind,
@@ -43,6 +46,7 @@ export default function PaymentInvoice({
   const [receipt, setReceipt] = useState<PaymentReceipt | null>(null);
   const busy = useRef(false);
   const request = useRef<{ controller: AbortController; invoice?: Promise<Invoice | undefined> } | null>(null);
+  const syncWebCheckTimer = useRef<(() => void) | null>(null);
   const fallbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const operation = useRef<CheckoutOperation | null>(null);
   const storageKey = `direct-sale-checkout:${id}`;
@@ -77,6 +81,9 @@ export default function PaymentInvoice({
           setExpiredWebStatus(null);
         } else {
           setQr(current => current && canKeepQr(current, next) ? current : null);
+          if (!checkWebQr) {
+            setExpiredWebStatus(current => current === "retry" && !needsExpiryRetry(next, attemptId) ? null : current);
+          }
         }
         return next;
       })
@@ -114,7 +121,7 @@ export default function PaymentInvoice({
     }
     const next = await refresh();
     if (viewedAttempt.current === attemptId) {
-      setExpiredWebStatus(!next || (next.attemptId === attemptId && next.webCheckout === "AVAILABLE") ? "retry" : null);
+      setExpiredWebStatus(!next || needsExpiryRetry(next, attemptId) ? "retry" : null);
     }
   }, [refresh]);
 
@@ -148,10 +155,12 @@ export default function PaymentInvoice({
     const returned = () => {
       if (document.visibilityState === "hidden") {
         cancelFallback();
+        syncWebCheckTimer.current?.();
         return;
       }
       // Returning from ABA refreshes status without starting another checkout.
       if (!busy.current && !request.current) void refresh();
+      syncWebCheckTimer.current?.();
     };
     document.addEventListener("visibilitychange", returned);
     window.addEventListener("pageshow", returned);
@@ -173,22 +182,36 @@ export default function PaymentInvoice({
       else void refresh();
     }, Math.max(0, qr.expiresAt - Date.now()));
     let webStatus: ReturnType<typeof setTimeout> | undefined;
+    let nextCheckAt: number | undefined;
     let disposed = false;
-    const scheduleWebCheck = (wait = WEB_CHECK_INTERVAL_MS) => {
-      const delay = Math.max(10, Math.min(wait, WEB_CHECK_INTERVAL_MS));
-      if (disposed || viewedAttempt.current !== qr.attemptId || Date.now() + delay >= qr.expiresAt) return;
+    const scheduleWebCheck = () => {
+      clearTimeout(webStatus);
+      if (disposed || nextCheckAt === undefined || viewedAttempt.current !== qr.attemptId ||
+          document.visibilityState !== "visible" || nextCheckAt >= qr.expiresAt || Date.now() >= qr.expiresAt) return;
       webStatus = setTimeout(async () => {
+        if (document.visibilityState !== "visible") return;
+        const dueAt = nextCheckAt;
+        nextCheckAt = undefined;
         // If an invoice refresh is in progress, run the overdue check when it finishes.
         const current = request.current?.invoice;
         const latest = current ? await current : undefined;
-        if (latest && !canKeepQr(qr, latest)) return;
-        const next = !disposed && document.visibilityState === "visible" && Date.now() < qr.expiresAt &&
-          viewedAttempt.current === qr.attemptId && !busy.current && !request.current
-          ? await refresh(true) : undefined;
-        scheduleWebCheck(next?.nextCheckInMs);
-      }, delay);
+        if (disposed || viewedAttempt.current !== qr.attemptId || Date.now() >= qr.expiresAt ||
+            (latest && !canKeepQr(qr, latest))) return;
+        if (document.visibilityState !== "visible") {
+          nextCheckAt = dueAt;
+          return;
+        }
+        const next = !busy.current && !request.current ? await refresh(true) : undefined;
+        const wait = next?.nextCheckInMs ?? WEB_CHECK_INTERVAL_MS;
+        nextCheckAt = Date.now() + Math.max(10, Math.min(wait, WEB_CHECK_INTERVAL_MS));
+        scheduleWebCheck();
+      }, Math.max(0, nextCheckAt - Date.now()));
     };
-    if (qr.web && !showInvoice) scheduleWebCheck();
+    if (qr.web && !showInvoice) {
+      nextCheckAt = Date.now() + WEB_CHECK_INTERVAL_MS;
+      syncWebCheckTimer.current = scheduleWebCheck;
+      scheduleWebCheck();
+    }
     const legacyStatus = qr.web ? undefined : setInterval(() => {
       if (!showInvoice && document.visibilityState === "visible" && Date.now() < qr.expiresAt &&
           !busy.current && !request.current) void refresh();
@@ -197,6 +220,7 @@ export default function PaymentInvoice({
     const countdown = setInterval(() => setQrNow(Date.now()), 1000);
     return () => {
       disposed = true;
+      if (syncWebCheckTimer.current === scheduleWebCheck) syncWebCheckTimer.current = null;
       clearTimeout(expiry);
       clearTimeout(webStatus);
       clearInterval(legacyStatus);
