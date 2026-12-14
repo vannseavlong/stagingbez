@@ -130,8 +130,8 @@ export const SERVICE_META_OVERRIDES: Record<number, Record<"en" | "km" | "zh", {
 // Search snippet only (<head>); the page keeps showing the longer banner description.
 export const SERVICE_META_DESCRIPTIONS: Record<number, Partial<Record<"en" | "km" | "zh", string>>> = {
   2: {
-    en: "Deep Cleaning in Phnom Penh from $35 for a condo, $120 for a flat, $130 for a shophouse and $280 for a villa. Book in the bEasy app.",
-    km: "សេវាសម្អាតស៊ីជម្រៅនៅភ្នំពេញ ចាប់ពី $35 សម្រាប់ខុនដូ $120 សម្រាប់ផ្ទះល្វែង $130 សម្រាប់ហាងលក់ទំនិញ និង $280 សម្រាប់វីឡា។ កក់តាម bEasy App។",
+    en: "Deep Cleaning in Phnom Penh from $35 for a condo, $96 for a flat, $104 for a shophouse and $224 for a villa. Book in the bEasy app.",
+    km: "សេវាសម្អាតស៊ីជម្រៅនៅភ្នំពេញ ចាប់ពី $35 សម្រាប់ខុនដូ $96 សម្រាប់ផ្ទះល្វែង $104 សម្រាប់ហាងលក់ទំនិញ និង $224 សម្រាប់វីឡា។ កក់តាម bEasy App។",
   },
   3: {
     en: "Office cleaning in Phnom Penh from $38 general or $75 deep cleaning (up to 100 m²). Price rises with office size. Book one-time cleaning in the bEasy app.",

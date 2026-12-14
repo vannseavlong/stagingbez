@@ -146,7 +146,7 @@
     "categoryId": 2,
     "banner": {
       "title": "Deep Cleaning Service",
-      "description": "Deep Cleaning in Phnom Penh has starting prices of $35 for a condo, $120 for a flat, $130 for a shophouse, and $280 for a villa. The final price depends on the property type and cleaning scope. Book in the bEasy app.",
+      "description": "Deep Cleaning in Phnom Penh has starting prices of $35 for a condo, $96 for a flat, $104 for a shophouse, and $224 for a villa. The final price depends on the property type and cleaning scope. Book in the bEasy app.",
       "landscape": "/images/serviceDetail/Deep/DeepCLN-Hero.webp",
       "portrait": "/images/serviceDetail/Deep/DeepCLN-Hero-Mobile.webp",
       "downloadButton": true
@@ -209,14 +209,14 @@
           "key": "Villa",
           "description": "Villa",
           "priceText": "Start From:",
-          "price": "$280",
+          "price": "$224",
           "imageSrc": "/images/serviceDetail/General/villa.webp"
         },
         {
           "key": "Flat",
           "description": "Flat & Shop House",
           "priceText": "Start From:",
-          "price": "$120",
+          "price": "$96",
           "imageSrc": "/images/serviceDetail/General/flat.webp"
         },
         {

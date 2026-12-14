@@ -146,7 +146,7 @@
     "categoryId": 2,
     "banner": {
       "title": "សេវាសម្អាតស៊ីជម្រៅ",
-      "description": "សេវាសម្អាតស៊ីជម្រៅនៅភ្នំពេញ មានតម្លៃចាប់ផ្តើមពី $35 សម្រាប់ខុនដូ $120 សម្រាប់ផ្ទះល្វែង $130 សម្រាប់ហាងលក់ទំនិញ និង $280 សម្រាប់វីឡា។ តម្លៃចុងក្រោយអាស្រ័យលើប្រភេទអចលនទ្រព្យ និងវិសាលភាពនៃការសម្អាត។ កក់តាម bEasy App។",
+      "description": "សេវាសម្អាតស៊ីជម្រៅនៅភ្នំពេញ មានតម្លៃចាប់ផ្តើមពី $35 សម្រាប់ខុនដូ $96 សម្រាប់ផ្ទះល្វែង $104 សម្រាប់ហាងលក់ទំនិញ និង $224 សម្រាប់វីឡា។ តម្លៃចុងក្រោយអាស្រ័យលើប្រភេទអចលនទ្រព្យ និងវិសាលភាពនៃការសម្អាត។ កក់តាម bEasy App។",
       "landscape": "/images/serviceDetail/Deep/DeepCLN-Hero.webp",
       "portrait": "/images/serviceDetail/Deep/DeepCLN-Hero-Mobile.webp",
       "downloadButton": true
@@ -209,14 +209,14 @@
           "key": "Villa",
           "description": "វីឡា",
           "priceText": "ចាប់ពី:",
-          "price": "$280",
+          "price": "$224",
           "imageSrc": "/images/serviceDetail/General/villa.webp"
         },
         {
           "key": "Flat",
           "description": "ផ្ទះល្វែង និងហាងលក់ទំនិញ",
           "priceText": "ចាប់ពី:",
-          "price": "$120",
+          "price": "$96",
           "imageSrc": "/images/serviceDetail/General/flat.webp"
         },
         {

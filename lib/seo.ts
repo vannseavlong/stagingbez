@@ -11,7 +11,9 @@ export const PAGES_LAST_MODIFIED = "2026-12-02";
 // When ONE page's content really changes, add or bump its date here (yyyy-mm-dd, the deploy date)
 // and leave the rest alone; pages without an entry use PAGES_LAST_MODIFIED above.
 // Never add a date for a page whose visible content did not change.
-export const PAGE_LAST_MODIFIED: Record<string, string> = {};
+export const PAGE_LAST_MODIFIED: Record<string, string> = {
+  "/services/deep-cleaning": "2026-12-14",
+};
 
 const OG_LOCALES: Record<string, string> = {
   en: "en_US",
