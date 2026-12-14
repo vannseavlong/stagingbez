@@ -1,5 +1,5 @@
 {
-  "source": "https://api.beasy.info/api/customer (public, read 2026-11-13)",
+  "source": "https://api.beasy.info/api/customer (public, read 2026-12-14)",
   "labels": {
     "howItWorks": {
       "subtitle": "ដំណើរការសេវា",
@@ -39,61 +39,61 @@
         },
         {
           "id": 38,
-          "from": 120,
+          "from": 96,
           "options": [
             {
               "id": 174,
-              "price": 120
+              "price": 96
             },
             {
               "id": 175,
-              "price": 190
+              "price": 152
             },
             {
               "id": 176,
-              "price": 240
+              "price": 192
             },
             {
               "id": 177,
-              "price": 130
+              "price": 104
             },
             {
               "id": 178,
-              "price": 200
+              "price": 160
             },
             {
               "id": 179,
-              "price": 250
+              "price": 200
             }
           ]
         },
         {
           "id": 39,
-          "from": 280,
+          "from": 224,
           "options": [
             {
               "id": 180,
-              "price": 280
+              "price": 224
             },
             {
               "id": 181,
-              "price": 340
+              "price": 272
             },
             {
               "id": 182,
-              "price": 390
+              "price": 312
             },
             {
               "id": 183,
-              "price": 450
+              "price": 360
             },
             {
               "id": 184,
-              "price": 500
+              "price": 400
             },
             {
               "id": 185,
-              "price": 550
+              "price": 440
             }
           ]
         }
