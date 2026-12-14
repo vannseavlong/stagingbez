@@ -121,10 +121,10 @@ export default function InstallSection({
                 <Image
                   src={
                     currentLanguage === "km"
-                      ? "/images/mock-screen_KH.webp"
+                      ? "/images/mock-screen_KH_v2.webp"
                       : currentLanguage === "zh"
-                      ? "/images/mock-screen_CN.webp"
-                      : "/images/mock-screen_EN.webp"
+                      ? "/images/mock-screen_CN_v2.webp"
+                      : "/images/mock-screen_EN_v2.webp"
                   }
                   alt={install?.screenAlt || "bEasy app booking screen on a phone"}
                   width={300}
@@ -144,10 +144,10 @@ export default function InstallSection({
               <Image
                 src={
                   currentLanguage === "km"
-                    ? "/images/mock-screen_KH.webp"
+                    ? "/images/mock-screen_KH_v2.webp"
                     : currentLanguage === "zh"
-                    ? "/images/mock-screen_CN.webp"
-                    : "/images/mock-screen_EN.webp"
+                    ? "/images/mock-screen_CN_v2.webp"
+                    : "/images/mock-screen_EN_v2.webp"
                 }
                 alt={install?.screenAlt || "bEasy app booking screen on a phone"}
                 width={420}

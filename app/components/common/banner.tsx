@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import DownloadAppButton from "@/app/components/common/DownloadAppButton";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 
 type Slide = {
   landscape: string;
@@ -40,10 +40,12 @@ export default function Banner({
     <section
       className={`relative w-full h-screen overflow-hidden ${className}`}
     >
-      {/* Image stack: portrait for small, landscape for lg+ */}
       <div className="absolute inset-0">
         {slides.map((s, i) => {
           const isActive = i === index;
+          const common = { alt: s.alt || title || "bEasy cleaning service in Phnom Penh", fill: true, sizes: "100vw" };
+          const { props: landscape } = getImageProps({ ...common, src: s.landscape });
+          const { props: mobile } = getImageProps({ ...common, src: s.portrait || s.landscape });
           return (
             <div
               key={i}
@@ -52,29 +54,17 @@ export default function Banner({
               }`}
               aria-hidden={!isActive}
             >
-              {/* portrait (mobile/tablet) */}
-              {s.portrait && (
-                <Image
-                  src={s.portrait}
-                  alt={s.alt || title || "bEasy cleaning service in Phnom Penh"}
-                  fill
-                  priority={i === 0}
-                  sizes="(max-width: 1024px) 100vw, 100vw"
-                  style={{ objectFit: "cover" }}
-                  className="block lg:hidden"
+              {/* <picture> so each screen size downloads only its own hero */}
+              <picture>
+                <source media="(min-width: 1024px)" srcSet={landscape.srcSet} sizes="100vw" />
+                <img
+                  {...mobile}
+                  alt={common.alt}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                  style={{ ...mobile.style, objectFit: "cover" }}
                 />
-              )}
-
-              {/* landscape (desktop) */}
-              <Image
-                src={s.landscape}
-                alt={s.alt || title || "bEasy cleaning service in Phnom Penh"}
-                fill
-                priority={i === 0}
-                sizes="(max-width: 1024px) 100vw, 100vw"
-                style={{ objectFit: "cover" }}
-                className="hidden lg:block"
-              />
+              </picture>
             </div>
           );
         })}

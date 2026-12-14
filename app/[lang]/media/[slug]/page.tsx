@@ -22,6 +22,8 @@ interface MediaArticle {
   date?: string;
   sortDate?: string;
   title?: string;
+  seoTitle?: string;
+  metaDescription?: string;
   description?: string;
   body?: string;
   sections?: Array<{
@@ -81,8 +83,8 @@ export async function generateMetadata({
   if (!article || !isMediaPublished(article)) return {};
 
   const guide = getGuide(article.id, lang);
-  const title = guide?.seoTitle ?? `${article.title} | bEasy Cambodia`;
-  const description = guide?.metaDescription ?? excerpt(article);
+  const title = guide?.seoTitle ?? article.seoTitle ?? `${article.title} | bEasy Cambodia`;
+  const description = guide?.metaDescription ?? article.metaDescription ?? excerpt(article);
   const images = article.image
     ? [{ url: article.image, alt: article.title }]
     : [defaultOgImage(lang)];
@@ -125,7 +127,7 @@ export default async function MediaDetail({ params }: { params: Params }) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
-    description: guide?.metaDescription ?? excerpt(article),
+    description: guide?.metaDescription ?? article.metaDescription ?? excerpt(article),
     image: article.image ? `${SITE_URL}${article.image}` : undefined,
     datePublished: published,
     inLanguage: lang,

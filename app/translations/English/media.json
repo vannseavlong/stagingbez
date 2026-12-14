@@ -1,5 +1,7 @@
 {
   "header": {
+    "seoTitle": "Cleaning Tips and Prices in Phnom Penh",
+    "seoDescription": "Guides on cleaning prices, AC, sofa and mattress care, checklists and bEasy news from Phnom Penh.",
     "media": "MEDIA",
     "ReadLatest": "Read Our Latest Articles",
     "subtitle": "ARTICLES",
@@ -11,6 +13,8 @@
   "articles": [
     {
       "id": 1,
+      "seoTitle": "What is bEasy? Cleaning Booking App in Phnom Penh | bEasy",
+      "metaDescription": "bEasy is a Phnom Penh app for booking home, deep, office, aircon and sofa cleaning with verified cleaners. See the services and how booking works.",
       "title": "What is bEasy?",
       "date": "11 Nov 2025",
       "sortDate": "11 Nov 2025",
