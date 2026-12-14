@@ -51,9 +51,9 @@ const serviceDetailAbout = pick<Record<string, unknown>>(serviceDetailAboutEn, s
 const serviceExtras = pick<{ services: Record<string, unknown> }>(serviceExtrasEn, serviceExtrasKm, serviceExtrasZh);
 
 const MOCK_SCREEN: Record<string, string> = {
-  en: "/images/mock-screen_EN.webp",
-  km: "/images/mock-screen_KH.webp",
-  zh: "/images/mock-screen_CN.webp",
+  en: "/images/mock-screen_EN_v2.webp",
+  km: "/images/mock-screen_KH_v2.webp",
+  zh: "/images/mock-screen_CN_v2.webp",
 };
 
 // Rendered by components with a hard-coded path (not in translations); keep in step with them

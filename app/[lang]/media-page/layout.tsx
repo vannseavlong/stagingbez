@@ -8,7 +8,7 @@ const t: Record<string, typeof en> = { en, km, zh };
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const { lang } = await params;
-  const { title, description } = (t[lang] ?? en).header;
+  const { seoTitle: title, seoDescription: description } = (t[lang] ?? en).header;
   return pageMetadata(lang, "/media-page", { title, description });
 }
 

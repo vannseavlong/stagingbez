@@ -1,5 +1,7 @@
 {
   "header": {
+    "seoTitle": "金边清洁指南与价格",
+    "seoDescription": "清洁价格、空调、沙发和床垫护理指南、清单以及 bEasy 在金边的最新动态。",
     "media": "媒体",
     "ReadLatest": "阅读我们的最新文章",
     "subtitle": "文章",
@@ -11,6 +13,8 @@
   "articles": [
     {
       "id": 1,
+      "seoTitle": "bEasy 是什么？金边清洁预订应用 | bEasy",
+      "metaDescription": "bEasy 是金边的清洁预订应用，提供家居、深度、办公室、空调和沙发清洁，由经过审核的专业人员上门服务。",
       "title": "什么是 bEasy？",
       "date": "2025年11月11日",
       "sortDate": "11 Nov 2025",
