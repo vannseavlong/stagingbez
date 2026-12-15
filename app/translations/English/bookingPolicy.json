@@ -14,7 +14,7 @@
     "body": "Customers can access the full policy from Checkout or Order Details. Order Details shows the available actions and the number of remaining rescheduling attempts. Existing bookings remain subject to the policy in effect at the time of booking."
   },
   "table": {
-    "title": "Fee table for the full policy sheet",
+    "title": "Cancellation and rescheduling fee table",
     "columns": { "when": "Time before scheduled start", "reschedule": "Reschedule", "cancel": "Cancellation" },
     "rows": [
       {

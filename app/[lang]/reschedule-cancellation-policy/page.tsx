@@ -35,7 +35,7 @@ export default async function ReschedulePolicyPage({ params }: LangParams) {
         </section>
 
         <section aria-labelledby="example" className="mb-12 rounded-xl bg-gray-50 p-6">
-          <h2 id="example" className="text-[18px] md:text-[20px] font-bold text-[#1a1a1a] font-sans">{example.title}</h2>
+          <h2 id="example" className={H2}>{example.title}</h2>
           <p className={`${SECTION_BODY} mt-3`}>{example.body}</p>
         </section>
 
