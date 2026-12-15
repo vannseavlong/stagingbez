@@ -12,6 +12,7 @@ export type PolicyRow = { when: string; reschedule: PolicyCell; cancel: PolicyCe
 export type BookingPolicyContent = {
   meta: { title: string; description: string };
   header: { subtitle: string; title: string; intro: string };
+  checkout: { title: string; body: string };
   table: {
     title: string;
     columns: { when: string; reschedule: string; cancel: string };
@@ -19,7 +20,15 @@ export type BookingPolicyContent = {
     notes: string[];
   };
   example: { title: string; body: string };
-  sections: { id: string; title: string; items: string[] }[];
+  sections: PolicyNode[];
+};
+
+export type PolicyNode = {
+  id: string;
+  title: string;
+  paragraphs?: string[];
+  items?: { label: string; text: string }[];
+  children?: PolicyNode[];
 };
 
 const CONTENT: Record<string, BookingPolicyContent> = {
