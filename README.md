@@ -18,14 +18,21 @@ Open <http://localhost:3000>. Use `.env.example` as the reference for local
 configuration. Run these checks before deploying:
 
 ```sh
+yarn audit:critical
 yarn lint
-yarn test:payment-link
+yarn test
 yarn build
+yarn smoke
 ```
+
+CI (`.github/workflows/ci.yml`) runs the same checks on every pull request to
+`main`. After a deploy, check the live pages with `yarn smoke https://beasy.info`.
 
 The production build downloads the site's Google Fonts and runs TypeScript
 checks. Deployments use Firebase Hosting and the scripts in `package.json`.
 Use a Firebase CLI installation available under the selected Node version.
+Every deploy script, and `firebase deploy` itself, stops on a Node version
+outside this range.
 
 The project pins stable Next.js 16 on Vercel's active LTS line. Firebase's
 [framework-aware Hosting integration](https://firebase.google.com/docs/hosting/frameworks/nextjs)
