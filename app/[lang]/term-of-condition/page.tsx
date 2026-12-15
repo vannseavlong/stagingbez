@@ -515,7 +515,7 @@ export default async function TermOfCondition({ params }: LangParams) {
             <p>
               See the{" "}
               <Link href={`/${lang}${POLICY_PATH}`} className="text-indigo-600 hover:text-indigo-800 underline">
-                Cancellation and Rescheduling Fees
+                Cancellation and rescheduling fees
               </Link>{" "}
               page for the fee table.
             </p>
@@ -524,7 +524,7 @@ export default async function TermOfCondition({ params }: LangParams) {
             </p>
             <ul className="list-disc pl-6 space-y-1">
               <li>48 hours or more: cancelling and rescheduling are free of charge.</li>
-              <li>24 hours or more but less than 48 hours: rescheduling is free of charge. Cancelling costs USD 3.</li>
+              <li>24 hours or more but less than 48 hours: rescheduling is free of charge. Cancelling costs 10% or USD 3, whichever is higher.</li>
               <li>More than two hours but less than 24 hours: rescheduling costs USD 3. Cancellation is unavailable.</li>
               <li>Two hours or less before the service, or once work has started: cancellation and rescheduling are unavailable.</li>
             </ul>

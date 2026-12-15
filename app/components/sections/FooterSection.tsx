@@ -299,11 +299,11 @@ export default function FooterSection() {
                   : `/${currentLanguageCode}${POLICY_PATH}`
               }
               className=" hover:underline text-sm transition-colors "
-              aria-label="Cancellation and Rescheduling Fees"
+              aria-label="Cancellation and rescheduling fees"
             >
               {links.company && links.company[4]?.title
                 ? links.company[4].title
-                : "Cancellation & Rescheduling Fees"}
+                : "Cancellation and rescheduling fees"}
             </Link>
             <span className=" text-black">•</span>
             <Link
