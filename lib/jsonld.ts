@@ -96,6 +96,8 @@ export function breadcrumbJsonLd(
   };
 }
 
+import { stripLinks } from "@/lib/linked-text";
+
 // FAQPage built from the same Q&A the page renders (Google requires they match)
 export function faqJsonLd(items: { question?: string; answer?: string }[]) {
   const valid = items.filter((i) => i.question && i.answer);
@@ -106,7 +108,7 @@ export function faqJsonLd(items: { question?: string; answer?: string }[]) {
     mainEntity: valid.map((i) => ({
       "@type": "Question",
       name: i.question,
-      acceptedAnswer: { "@type": "Answer", text: i.answer },
+      acceptedAnswer: { "@type": "Answer", text: stripLinks(i.answer ?? "") },
     })),
   };
 }

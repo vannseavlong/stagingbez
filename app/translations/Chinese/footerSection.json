@@ -30,6 +30,11 @@
         "key": "privacy",
         "title": "Privacy Policy",
         "href": "/{lang}/privacy-policy"
+      },
+      {
+        "key": "reschedulePolicy",
+        "title": "改期与取消政策",
+        "href": "/{lang}/reschedule-cancellation-policy"
       }
     ],
     "services": [

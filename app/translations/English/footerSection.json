@@ -30,6 +30,11 @@
         "key": "privacy",
         "title": "Privacy Policy",
         "href": "/{lang}/privacy-policy"
+      },
+      {
+        "key": "reschedulePolicy",
+        "title": "Reschedule & Cancellation Policy",
+        "href": "/{lang}/reschedule-cancellation-policy"
       }
     ],
     "services": [

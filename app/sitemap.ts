@@ -41,6 +41,7 @@ const STATIC_PATHS: Entry[] = [
   { path: "/contact", priority: 0.6, images: contactImages },
   { path: "/faq", priority: 0.6 },
   { path: "/media-page", priority: 0.6 },
+  { path: "/reschedule-cancellation-policy", priority: 0.4 },
   { path: "/privacy-policy", priority: 0.2, only: "en" },
   { path: "/term-of-condition", priority: 0.2, only: "en" },
 ];

@@ -30,6 +30,11 @@
         "key": "privacy",
         "title": "Privacy Policy",
         "href": "/{lang}/privacy-policy"
+      },
+      {
+        "key": "reschedulePolicy",
+        "title": "គោលការណ៍ប្តូរកាលវិភាគ និងលុបចោល",
+        "href": "/{lang}/reschedule-cancellation-policy"
       }
     ],
     "services": [

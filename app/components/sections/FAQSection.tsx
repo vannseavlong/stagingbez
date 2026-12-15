@@ -2,6 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslate } from "@/app/hooks/useTranslate";
+import { useLanguage } from "@/app/contexts/LanguageContext";
+import LinkedText from "@/app/components/common/LinkedText";
 import { trackFAQInteraction } from "@/lib/analytics";
 import { SECTION_DESC, SECTION_EYEBROW, SECTION_TITLE } from "@/app/components/common/sectionText";
 
@@ -27,6 +29,7 @@ const FAQSection: React.FC<{ titleAs?: "h1" | "h2" }> = ({
   titleAs: TitleTag = "h2",
 }) => {
   const { getSection } = useTranslate();
+  const { currentLanguageCode } = useLanguage();
   const [openFAQs, setOpenFAQs] = useState<number[]>([]);
   const [showAll, setShowAll] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -213,7 +216,9 @@ const FAQSection: React.FC<{ titleAs?: "h1" | "h2" }> = ({
                               }`}
                             >
                               <div className="text-[14px] md:text-[16px] font-medium text-gray-700 leading-[150%] font-sans">
-                                <p>{faq?.answer || ""}</p>
+                                <p>
+                                  <LinkedText text={faq?.answer || ""} lang={currentLanguageCode} tabIndex={isOpen ? undefined : -1} />
+                                </p>
                               </div>
                             </div>
                           </div>

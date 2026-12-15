@@ -1,4 +1,9 @@
-export default function TermOfCondition() {
+import Link from "next/link";
+import { POLICY_PATH } from "@/lib/linked-text";
+import type { LangParams } from "@/lib/seo";
+
+export default async function TermOfCondition({ params }: LangParams) {
+  const { lang } = await params;
   // `embed-px-0` removes side padding on mobile in in-app embed mode (?embed=true)
   return (
     <div>
@@ -504,6 +509,13 @@ export default function TermOfCondition() {
               fees stated below include VAT. A cancellation fee applies once to
               the whole booking. Each successful rescheduling may have its own
               fee.
+            </p>
+            <p>
+              See the{" "}
+              <Link href={`/${lang}${POLICY_PATH}`} className="text-indigo-600 hover:text-indigo-800 underline">
+                Rescheduling and Cancellation Policy
+              </Link>{" "}
+              page for the fee table by time before the service.
             </p>
             <p>
               <span className="font-semibold">Standard bookings.</span> You may cancel or reschedule free of charge at least 24 hours before the scheduled service time. You may also do so within 15 minutes of making the original booking, provided more than two hours remain before the service time. This 15-minute period runs from the original booking and does not restart when you reschedule. If more than two hours but less than 24 hours remain before the service, a USD 3 cancellation fee or rescheduling fee applies. Cancellation and rescheduling are unavailable when two hours or less remain before the service, or once work has started.
