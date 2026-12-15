@@ -65,6 +65,17 @@ function client(responses) {
   });
   return { ...exports, requests, timers };
 }
+test("direct-sale checkout accepts a current QR image and refuses expired or unsafe targets", () => {
+  const api = client([]);
+  const checkout = { abapay_deeplink: "abamobilebank://ababank.com?qrcode=test",
+    qrImage: "data:image/png;base64,iVBORw0KGgo=", expiresAt: new Date(Date.now() + 60000).toISOString() };
+  assert.equal(api.checkoutUrls(checkout).qr.image, checkout.qrImage);
+  assert.equal(api.checkoutUrls(checkout).qr.compact, false);
+  assert.equal(api.checkoutUrls({ ...checkout, qrImageLayout: "compact" }).qr.compact, true);
+  assert.throws(() => api.checkoutUrls({ ...checkout, expiresAt: "2000-01-01" }), /unavailable/);
+  assert.throws(() => api.checkoutUrls({ ...checkout, qrImage: "data:image/svg+xml,unsafe" }), /unavailable/);
+  assert.throws(() => api.checkoutUrls({ ...checkout, abapay_deeplink: "javascript:alert(1)" }), /unavailable/);
+});
 test("opening an unpaid order fetches only details, with deposit separate from full VAT-inclusive total", async () => {
   const api = client([quote()]);
   const invoice = await api.loadInvoice(id, "direct");
@@ -76,6 +87,15 @@ test("opening an unpaid order fetches only details, with deposit separate from f
   assert.match(api.requests[0].url, /guest\/direct-sale-payment\//);
   assert.equal(api.timers.size, 0);
 });
+test("only web status responses supply a valid delay for the next check", async () => {
+  const payment = { ...quote().payment, id: 41, qrChannel: "WEB", webCheckout: "AVAILABLE" };
+  const api = client([20, 0, -1, "20", 20].map(nextCheckInMs => quote({ payment, nextCheckInMs })));
+  for (const expected of [20, 0, undefined, undefined]) {
+    const invoice = await api.loadInvoice(id, "direct", undefined, 41, true);
+    assert.equal(invoice.nextCheckInMs, expected);
+  }
+  assert.equal((await api.loadInvoice(id, "direct")).nextCheckInMs, undefined);
+});
 test("direct checkout uses the displayed attempt and a stable request ID", async () => {
   const api = client([quote({ payment: { ...quote().payment, id: 41, started: false } }),
     { checkout_qr_url: "https://checkout.example/qr", id: 41 }]);
@@ -85,6 +105,35 @@ test("direct checkout uses the displayed attempt and a stable request ID", async
   assert.equal(operation.retry, false);
   await api.prepareCheckout(invoice, undefined, operation);
   assert.deepEqual(JSON.parse(api.requests[1].body), JSON.parse(JSON.stringify(operation)));
+});
+test("only an expired web QR uses renewal while an active web QR reopens", async () => {
+  const payment = { ...quote().payment, id: 41, started: true, state: "OPEN" };
+  const api = client([
+    quote({ payment: { ...payment, qrChannel: "WEB", webCheckout: "AVAILABLE" } }),
+    quote({ payment: { ...payment, qrChannel: "WEB", webCheckout: "EXPIRED" } }),
+    quote({ payment: { ...payment, qrChannel: "PRINT", webCheckout: "PRINT_ONLY" } }),
+    quote({ payment: { ...payment, qrChannel: "PRINT", webCheckout: "ADMIN_REQUIRED" } }),
+  ]);
+  const activeWeb = await api.loadInvoice(id, "direct");
+  assert.equal(api.createCheckoutOperation(activeWeb).retry, false);
+  const expiredWeb = await api.loadInvoice(id, "direct");
+  assert.equal(expiredWeb.canPay, true);
+  assert.equal(api.createCheckoutOperation(expiredWeb).retry, true);
+  for (const message of [/printed invoice/, /sales representative/]) {
+    const print = await api.loadInvoice(id, "direct");
+    assert.equal(print.canPay, false);
+    assert.match(print.message, message);
+  }
+  assert.equal(api.requests.every(request => request.method === "GET"), true);
+});
+test("web QR status requests scope verification and the receipt to the displayed attempt", async () => {
+  const api = client([quote({ payment: null, paidCents: 3300, balanceCents: 7700,
+    receipt: { attemptId: 41, amountCents: 3300 } })]);
+  const result = await api.loadInvoice(id, "direct", undefined, 41, true);
+  assert.equal(result.receipt.attemptId, 41);
+  assert.equal(result.canPay, false);
+  assert.match(api.requests[0].url, /checkout\/direct-sale\/.*\/status$/);
+  assert.deepEqual(JSON.parse(api.requests[0].body), { attemptId: 41 });
 });
 test("an initiated checkout uses the retry endpoint and resumes each step with the same operation", async () => {
   const api = client([quote({ payment: { ...quote().payment, id: 41, started: true } }),
@@ -109,13 +158,38 @@ test("a blocked customer retry can resume from server metadata after a reload", 
   assert.equal(operation.requestId, requestId);
   assert.equal((await api.prepareCheckout(invoice, undefined, operation)).pending, true);
 });
+
+test("a confirmed QR rejection refreshes the same invoice and allows a deliberate new attempt", async () => {
+  const payment = { ...quote().payment, id: 41 };
+  const message = "The payment QR could not be created. You can try again.";
+  const api = client([quote({ payment }),
+    { success: false, code: "DIRECT_SALE_QR_NOT_CREATED", message },
+    quote({ payment: { ...payment, id: 42, state: "READY", started: false } }),
+    { id: 42 }]);
+  const invoice = await api.loadInvoice(id, "direct");
+  const first = api.createCheckoutOperation(invoice);
+  const result = await api.prepareCheckout(invoice, undefined, first);
+  assert.equal(result.message, message);
+  assert.equal(result.updated.canPay, true);
+  assert.equal(result.updated.id, invoice.id);
+  assert.equal(api.requests.filter(request => request.method === "POST").length, 1);
+  const next = api.createCheckoutOperation(result.updated);
+  assert.equal(next.retry, false);
+  assert.equal(next.attemptId, 42);
+  assert.notEqual(next.requestId, first.requestId);
+  assert.equal((await api.prepareCheckout(result.updated, undefined, next)).checkout.id, 42);
+  assert.ok(api.requests.at(-1).url.endsWith("/" + id));
+});
 test("a payment discovered during retry refreshes the invoice without starting a balance payment", async () => {
   const api = client([quote({ payment: { ...quote().payment, id: 41, started: true } }),
-    { updated: true }, quote({ paidCents: 3300, balanceCents: 7700, payment: null })]);
+    { updated: true }, quote({ paidCents: 3300, balanceCents: 7700, payment: null,
+      receipt: { attemptId: 41, amountCents: 3300, reference: "QR-41" } })]);
   const invoice = await api.loadInvoice(id, "direct");
   const result = await api.prepareCheckout(invoice, undefined, api.createCheckoutOperation(invoice));
   assert.equal(result.updated.canPay, false);
   assert.equal(result.updated.paidCents, 3300);
+  assert.equal(result.updated.receipt?.reference, "QR-41");
+  assert.ok(api.requests.at(-1).url.endsWith("/detail?attemptId=41"));
   assert.equal(api.requests.filter(request => request.method === "POST").length, 1);
 });
 test("retry transport failure does not turn into a different request or fall back to a cached URL", async () => {
@@ -398,4 +472,15 @@ test("invalid link identifiers make no requests and unsafe redirects are rejecte
     api.checkoutUrls({ checkout_qr_url: "https://example.test/qr" }).fallback,
     "https://example.test/qr",
   );
+});
+
+test("receipt lookups match the viewed attempt and ignore another attempt or an older API response", async () => {
+  const receipt = { attemptId: 41, amountCents: 3300, reference: "qr-41", paidAt: null };
+  const api = client([quote({ receipt }), quote({ receipt }), quote()]);
+  const confirmed = await api.loadInvoice(id, "direct", undefined, 41);
+  assert.match(api.requests[0].url, /detail\?attemptId=41$/);
+  assert.equal(confirmed.receipt.amountCents, 3300);
+  assert.equal(confirmed.receipt.paidAt, undefined);
+  assert.equal((await api.loadInvoice(id, "direct", undefined, 42)).receipt, undefined);
+  assert.equal((await api.loadInvoice(id, "direct", undefined, 41)).receipt, undefined);
 });
