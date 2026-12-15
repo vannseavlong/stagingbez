@@ -7,6 +7,7 @@ import { useLanguage } from "@/app/contexts/LanguageContext";
 import { useTranslate } from "@/app/hooks/useTranslate";
 import { trackEvent } from "@/lib/analytics";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
+import { POLICY_PATH } from "@/lib/linked-text";
 import { isServiceVisible, serviceHref } from "@/lib/services";
 
 export default function FooterSection() {
@@ -289,6 +290,20 @@ export default function FooterSection() {
               {links.company && links.company[2]?.title
                 ? links.company[2].title
                 : "Terms of Service"}
+            </Link>
+            <span className=" text-black">•</span>
+            <Link
+              href={
+                links.company && links.company[4]?.href
+                  ? links.company[4].href.replace("{lang}", currentLanguageCode)
+                  : `/${currentLanguageCode}${POLICY_PATH}`
+              }
+              className=" hover:underline text-sm transition-colors "
+              aria-label="Reschedule and Cancellation Policy"
+            >
+              {links.company && links.company[4]?.title
+                ? links.company[4].title
+                : "Reschedule & Cancellation Policy"}
             </Link>
             <span className=" text-black">•</span>
             <Link

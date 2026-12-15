@@ -1,0 +1,100 @@
+{
+  "id": "bookingPolicy",
+  "meta": {
+    "title": "Rescheduling and Cancellation Policy",
+    "description": "Fees and rules for rescheduling or cancelling a bEasy booking: free up to 48 hours before, the 15-minute grace period, coupons and refunds."
+  },
+  "header": {
+    "subtitle": "POLICY",
+    "title": "Rescheduling and Cancellation Policy",
+    "intro": "This policy applies to eligible Standard and individual Instant Cleaning bookings made through the bEasy app. The 15-minute grace period applies to app bookings. Existing bookings stay under the policy in effect when they were booked. You can read the full policy at Checkout or in Order Details, where you also see the available actions and your remaining rescheduling attempts."
+  },
+  "table": {
+    "title": "Fees by time before the scheduled start",
+    "columns": { "when": "Time before scheduled start", "reschedule": "Reschedule", "cancel": "Cancellation" },
+    "rows": [
+      {
+        "when": "First 15 minutes after the original app booking",
+        "reschedule": { "kind": "conditional", "text": "Free if more than 2 hours remain" },
+        "cancel": { "kind": "conditional", "text": "Free if at least 24 hours remain" }
+      },
+      {
+        "when": "48 hours or more",
+        "reschedule": { "kind": "free", "text": "Free" },
+        "cancel": { "kind": "free", "text": "Free" }
+      },
+      {
+        "when": "24 hours to less than 48 hours",
+        "reschedule": { "kind": "free", "text": "Free" },
+        "cancel": { "kind": "fee", "text": "10% or $3, whichever is higher" }
+      },
+      {
+        "when": "More than 2 hours but less than 24 hours",
+        "reschedule": { "kind": "fee", "text": "$3" },
+        "cancel": { "kind": "unavailable", "text": "Unavailable" }
+      },
+      {
+        "when": "2 hours or less, or once work starts",
+        "reschedule": { "kind": "unavailable", "text": "Unavailable" },
+        "cancel": { "kind": "unavailable", "text": "Unavailable" }
+      }
+    ],
+    "notes": [
+      "The grace period takes priority when the booking is eligible for cancellation or rescheduling.",
+      "All fees include VAT.",
+      "One cancellation fee covers the whole order. A separate fee may apply to each successful rescheduling request."
+    ]
+  },
+  "example": {
+    "title": "Example",
+    "body": "For a Friday 2:00 PM appointment, cancellation is free until 2:00 PM on Wednesday. At 2:00 PM on Thursday, outside the grace period, cancelling costs 10% or $3, whichever is higher, and rescheduling is still free. One minute later, cancellation is no longer available and rescheduling costs $3."
+  },
+  "sections": [
+    {
+      "id": "rescheduling",
+      "title": "Rescheduling",
+      "items": [
+        "You can reschedule a booking up to two times, including changes made free of charge.",
+        "The new appointment must be within 7 days of today and within 30 days after the original appointment. If funds are on hold, the service must finish before the hold expires.",
+        "Choose a new date and time on the calendar and a reason: My plans changed, I selected the wrong date or time, or Other reason (with a short explanation). Before you confirm, you review the current and new appointment, the fee and this policy.",
+        "Free rescheduling is confirmed straight away and bEasy lets the cleaner know.",
+        "A rescheduling fee is paid separately by Card or ABA KHQR, even if a coupon covered the original booking. While you pay, the new time slot is held for up to 5 minutes, or less if the rescheduling cutoff comes first.",
+        "Your original appointment stays confirmed until the change succeeds. If the payment or the reservation fails, you keep the original appointment and any fee collected is refunded.",
+        "Individual Instant Cleaning bookings cannot be rescheduled."
+      ]
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "items": [
+        "Choose a reason: My plans changed, I booked by mistake, I no longer need the service, or Other reason (with a short explanation). When rescheduling is available, you can choose it instead.",
+        "Before you confirm, the app shows whether cancellation is free or has a fee, and a payment summary: what you paid, any fee including VAT, and what is refunded or released.",
+        "A cancellation fee is taken from the eligible funds paid or held for the booking and eligible online add-ons. The rest is released or refunded to the original payment method, and the app shows the expected timing when available.",
+        "Order Details shows the fee, payment and coupon status. Anything still being processed is shown as pending.",
+        "If you paid for an add-on outside the app, contact Customer Service so we can verify the payment and arrange any repayment due."
+      ]
+    },
+    {
+      "id": "coupons",
+      "title": "Coupons and payments",
+      "items": [
+        "Free cancellation restores your coupon. If the eligible funds cover the fee, the coupon is restored once the payment is verified.",
+        "If you used a coupon and the eligible funds are less than the fee, the fee is waived, the eligible funds are returned and the coupon stays used.",
+        "Without a coupon, the fee is capped at the eligible funds.",
+        "Example: with $14.30 on hold and a $3 fee, $11.30 is released. With a coupon and only $2 eligible for a $3 fee, the fee is waived, the $2 is returned and the coupon stays used."
+      ]
+    },
+    {
+      "id": "other",
+      "title": "If bEasy cannot provide the service, or you are not available",
+      "items": [
+        "If bEasy cannot provide the scheduled service, cancellation or rescheduling by bEasy is free of charge.",
+        "If you are not available at the appointment, the visit is recorded as missed. The full eligible amount may be collected, with no separate cancellation fee."
+      ]
+    }
+  ],
+  "help": {
+    "title": "Need help with a booking?",
+    "body": "Message bEasy Customer Service on Telegram: {support}"
+  }
+}

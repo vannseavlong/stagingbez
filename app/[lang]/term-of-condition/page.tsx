@@ -1,4 +1,9 @@
-export default function TermOfCondition() {
+import Link from "next/link";
+import { POLICY_PATH } from "@/lib/linked-text";
+import type { LangParams } from "@/lib/seo";
+
+export default async function TermOfCondition({ params }: LangParams) {
+  const { lang } = await params;
   // `embed-px-0` removes side padding on mobile in in-app embed mode (?embed=true)
   return (
     <div>
@@ -11,7 +16,7 @@ export default function TermOfCondition() {
               TERMS OF USE
             </h1>
             <p className="text-sm text-gray-500 font-medium">
-              Last updated: 17 July 2026
+              Last updated: 1 December 2026
             </p>
           </header>
 
@@ -183,8 +188,7 @@ export default function TermOfCondition() {
             <p>
               In order to use most aspects of the Service, you must register for
               and maintain an active personal user Service account (hereinafter
-              referred to as &ldquo;Account&rdquo;). You must be at least 18
-              years of age, to obtain an Account. Account registration requires
+              referred to as &ldquo;Account&rdquo;). Account registration requires
               you to submit to Suntel certain personal information, such as your
               name, address, email address, mobile phone number and age, as well
               as your banking information. You agree to the collection,
@@ -215,8 +219,7 @@ export default function TermOfCondition() {
               USER REQUIREMENTS AND CONDUCT
             </h3>
             <p>
-              The Service is not available for use by persons under the age of
-              18. You may not authorize third parties to use your Account, and
+              You may not authorize third parties to use your Account, and
               you may not assign or otherwise transfer your Account to any other
               person or entity. You agree to comply with all applicable laws
               when using the Service, and you may only use the Service for
@@ -260,6 +263,20 @@ export default function TermOfCondition() {
               operating a vehicle.
             </p>
 
+            <h3 className="text-xl font-semibold text-gray-800">
+              USERS UNDER 18
+            </h3>
+            <p>
+              Users under 18 years old may create an Account and use the Service
+              where they have the consent of a parent or legal guardian or are
+              otherwise legally able to do so. Before placing a booking, a user
+              must be authorised to use the chosen payment method and to arrange
+              access to the service address. Suntel may request reasonable
+              confirmation of any required consent or authorisation and may
+              decline a booking before the service begins if it cannot be
+              confirmed.
+            </p>
+
             {/* SECTION 3: PAYMENT */}
             <h2
               className="text-2xl font-bold text-gray-900 pt-4"
@@ -268,9 +285,20 @@ export default function TermOfCondition() {
               3. PAYMENT
             </h2>
             <p>
-              You may choose to pay for the services by cash and where
-              available, by credit card and or debit card (hereinafter referred
-              to as &ldquo;Card&rdquo;).
+              You may pay using the methods shown in the App, which may include
+              cash, credit or debit card (&ldquo;Card&rdquo;), and ABA
+              PayWay/KHQR through a supported banking or payment app.
+            </p>
+            <p>
+              <span className="font-semibold">ABA PayWay / KHQR Payments.</span>{" "}
+              Where available, you may pay by scanning the payment QR code with a
+              supported banking or payment app. You must be authorised to use the
+              account or payment method you choose. A booking paid this way is
+              treated as paid once Suntel receives confirmation of a successful
+              payment. If a refund is due under these Terms or applicable law,
+              Suntel will initiate it through the original payment method where
+              supported. The time it takes to appear in your account may depend
+              on your bank or payment provider.
             </p>
             <p>
               In the event that you choose to pay for the services by Card, you
@@ -294,6 +322,14 @@ export default function TermOfCondition() {
               fraudulent usage of your Card. In the event your payment by your
               Card is processed overseas, you will be liable for any additional
               charges in relation thereto.
+            </p>
+            <p>
+              Bookings made through the bEasy App require full payment of the
+              price shown at checkout. An App booking is confirmed once Suntel
+              receives confirmation of successful payment. For bookings where
+              Suntel expressly offers a 50% deposit arrangement outside the App,
+              the deposit confirms the booking and the remaining 50% is payable
+              after cleaning is completed and the customer confirms satisfaction.
             </p>
             <p>
               Once your service has been fulfilled, you are required to make
@@ -424,12 +460,42 @@ export default function TermOfCondition() {
               6. REFUND POLICY
             </h2>
             <p>
-              Refund policy is applicable to all modes of payment at the time of
-              purchase. Currently, by cash, Card, and bWallet credit. Refunds
-              will be typically made in 12 to 24 hours of applicable
-              cancellations. It may take more than 24 hours if any problem
-              persists. Refunds will be credited via mode of payment when making
-              the booking.
+              This Refund Policy applies to payments made by cash, credit or
+              debit card (&ldquo;Card&rdquo;), and ABA PayWay/KHQR. A refund may
+              be due under the cancellation and rescheduling rules in Section 7,
+              following the resolution of a complaint under Section 9, or where
+              required by applicable law.
+            </p>
+            <p>
+              If you cancel a booking in accordance with Section 7, we will
+              deduct any applicable cancellation fee from the eligible booking
+              amount. We will refund the remaining eligible amount already
+              charged or release any remaining payment hold. If bEasy cancels
+              because it cannot provide the service, no cancellation fee applies
+              and we will refund or release the eligible amount. If a
+              rescheduling fee is collected but the change fails, we will refund
+              that fee. Coupon returns are governed by Section 7; coupons are not
+              refunded as cash. Please contact Customer Service about any add-on
+              you paid for outside the App.
+            </p>
+            <p>
+              Refunds of electronic payments will be submitted through the
+              original payment method where supported. For cash payments,
+              Customer Service will arrange the refund. If the original payment
+              method cannot be used, we will contact you and work with the
+              payment provider to arrange a permitted way to return the amount
+              due.
+            </p>
+            <p>
+              We aim to initiate an approved refund or release a payment hold
+              within 12 to 24 hours after confirming that it is due. Verification
+              or payment issues may take longer. For ABA PayWay/KHQR and other
+              electronic payments, ABA and the relevant bank or payment provider
+              process and post the refund under their own procedures. Our
+              12-to-24-hour target refers to when Suntel initiates the refund,
+              not when the funds will appear in your account. If you have not
+              received an expected refund, please contact Customer Service for
+              further follow-up.
             </p>
 
             <h2
@@ -439,55 +505,32 @@ export default function TermOfCondition() {
               7. CANCELLATION/RESCHEDULING
             </h2>
             <p>
-              Once a booking is confirmed through our App, cancellations are
-              generally not permitted. However, you may submit a request to
-              cancel a confirmed booking by contacting our Customer Service
-              team. Any cancellation request will be considered on a
-              case-by-case basis and is subject to our sole and absolute
-              discretion. We are under no obligation to approve any
-              cancellation request, and the submission of a request does not
-              guarantee that a cancellation will be permitted. If we approve a
-              cancellation request, we may determine, in our sole and absolute
-              discretion, whether to provide a refund, credit, or any other
-              form of compensation, and the amount (if any) of such refund,
-              credit, or compensation. Our decision shall be final.
+              This section applies to bookings made through the bEasy App. All
+              fees stated below include VAT. A cancellation fee applies once to
+              the whole booking. Each successful rescheduling may have its own
+              fee.
             </p>
             <p>
-              You may request to reschedule a confirmed booking subject to these
-              Terms. You may reschedule your booking through the App up to
-              twenty-four (24) hours prior to the scheduled service time. Each
-              booking may only be rescheduled a maximum of two (2) times, and
-              any new service date selected must fall within one (1) month from
-              the original scheduled service date. For example, if your
-              original service date is 1 November, the latest permissible
-              rescheduled date is 1 December of the same year.
+              See the{" "}
+              <Link href={`/${lang}${POLICY_PATH}`} className="text-indigo-600 hover:text-indigo-800 underline">
+                Rescheduling and Cancellation Policy
+              </Link>{" "}
+              page for the fee table by time before the service.
             </p>
             <p>
-              If you wish to reschedule within twenty-four (24) hours of the
-              scheduled service time, you are required to contact our Customer
-              Service team. Any rescheduling within this period will be at our
-              sole discretion, and will depend on service provider availability
-              and any applicable charges that may be imposed. We do not
-              guarantee that a rescheduling request within this timeframe will
-              be accommodated.
+              <span className="font-semibold">Standard bookings.</span> You may cancel or reschedule free of charge at least 24 hours before the scheduled service time. You may also do so within 15 minutes of making the original booking, provided more than two hours remain before the service time. This 15-minute period runs from the original booking and does not restart when you reschedule. If more than two hours but less than 24 hours remain before the service, a USD 3 cancellation fee or rescheduling fee applies. Cancellation and rescheduling are unavailable when two hours or less remain before the service, or once work has started.
             </p>
             <p>
-              If you do not attend the scheduled service and do not cancel
-              (where such cancellation has been approved by us) or reschedule
-              the booking in accordance with this policy, the booking will be
-              treated as a no-show. In such circumstances, all amounts paid will
-              be forfeited and no refund, rescheduling, or credit will be
-              provided.
+              <span className="font-semibold">Instant Cleaning bookings.</span> Instant Cleaning bookings cannot be rescheduled. Cancellation is free at least 24 hours before the scheduled service time, or within 15 minutes of making the original booking if more than two hours remain before the service. A USD 3 cancellation fee applies when more than two hours but less than 24 hours remain. Cancellation is unavailable when two hours or less remain, or once work has started.
             </p>
             <p>
-              Your entitlement to reschedule a booking will lapse if you do not
-              reschedule within one (1) month from the original scheduled
-              service date, or if the booking has already been rescheduled two
-              (2) times. In such cases, the booking will be deemed completed and
-              no further rescheduling, refund, or credit will be granted. All
-              rescheduling is strictly subject to the availability of our
-              service providers, and we do not guarantee the availability of any
-              specific date, time, or service provider.
+              <span className="font-semibold">Rescheduling limits.</span> A standard booking may be rescheduled no more than two times, including changes made free of charge. The new service date must be within 30 days after the original appointment and within 30 days of the date you request the change. Any applicable rescheduling fee is paid separately. While that payment is being made, a new time slot may be held for up to five minutes, ending sooner if the rescheduling cutoff is reached. Your original appointment remains booked until the change succeeds. If a fee is collected but the change fails, we will refund that fee.
+            </p>
+            <p>
+              <span className="font-semibold">Cancellation payments and coupons.</span> Any applicable cancellation fee is taken from eligible funds paid or authorised for the booking and eligible online add-ons. We will release any remaining payment hold or refund the eligible amount already charged to the original payment method. If you used a coupon, we will return it when cancellation is free or when the eligible funds cover the full cancellation fee. If the fee exceeds the eligible funds on a booking made with a coupon, we will waive the fee, release or refund those eligible funds, and the coupon will remain used. If you paid for an add-on outside the App, please contact Customer Service so we can verify the payment and arrange any repayment due.
+            </p>
+            <p>
+              <span className="font-semibold">Missed visits and cancellations by bEasy.</span> If you are unavailable or unreachable at the scheduled appointment and the service cannot proceed, bEasy may close the booking as a missed visit and retain or collect the full eligible booking amount after discounts, including applicable fees, VAT and eligible online add-ons. No separate cancellation fee applies. If bEasy cancels because it cannot provide the service, no cancellation fee applies and we will release eligible payment holds or refund eligible amounts already charged. You can view the payment and coupon outcome in Order Details.
             </p>
 
             {/* SECTION 7: LICENSED CLEANING COMPANIES */}

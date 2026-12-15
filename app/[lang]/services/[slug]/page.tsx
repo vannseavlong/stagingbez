@@ -18,6 +18,7 @@ import { LOCALES, SITE_URL, defaultOgImage, localeAlternates, ogLocale } from "@
 import { SERVICE_SLUGS, getServiceBookingLink, getServiceIdBySlug, getServiceKeywords, SERVICE_META_OVERRIDES, SERVICE_META_DESCRIPTIONS } from "@/lib/services";
 import { siteKeywords } from "@/lib/seo";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
+import { serviceImages } from "@/lib/page-images";
 import RelatedLinks from "@/app/components/common/RelatedLinks";
 import { guidesForService } from "@/lib/related";
 import faqServiceEn from "@/app/translations/English/faq-service-detail.json";
@@ -152,9 +153,7 @@ export default async function ServiceDetailPage({
     description: detail.banner?.description,
     serviceType: detail.banner?.title,
     url: `${SITE_URL}/${languageCode}/services/${slug}`,
-    image: detail.banner?.landscape
-      ? `${SITE_URL}${detail.banner.landscape}`
-      : undefined,
+    image: serviceImages(languageCode, String(currentId)).map((src) => `${SITE_URL}${src}`),
     areaServed: { "@type": "City", name: "Phnom Penh" },
     provider: { "@id": `${SITE_URL}/#business` },
     offers: priceCards
@@ -267,7 +266,7 @@ export default async function ServiceDetailPage({
             <ContainWrapper>
               <TaskInfo
                 title={detail?.taskInfo?.title}
-                imageAlt={localTitle(languageCode, detail?.banner?.title ?? "")}
+                imageAlt={[localTitle(languageCode, detail?.banner?.title ?? ""), detail?.taskInfo?.title].filter(Boolean).join(" – ")}
                 imageSrc={
                   // Prefer a service item image if present, otherwise fall back to banner
                   detail?.taskInfo?.imageSrc || detail?.banner?.landscape

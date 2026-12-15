@@ -5,12 +5,7 @@ import { DEFAULT_LOCALE, LOCALES, PAGES_LAST_MODIFIED, PAGE_LAST_MODIFIED, SITE_
 import { sortDateToIso } from "@/lib/utils";
 import { SERVICE_SLUGS } from "@/lib/services";
 import { getMediaSlug, onlyPublished } from "@/lib/media";
-import serviceDetailEn from "@/app/translations/English/serviceDetail.json";
-import serviceDetailKm from "@/app/translations/Khmer/serviceDetail.json";
-import serviceDetailZh from "@/app/translations/Chinese/serviceDetail.json";
-import sectionAEn from "@/app/translations/English/sectionA.json";
-import sectionAKm from "@/app/translations/Khmer/sectionA.json";
-import sectionAZh from "@/app/translations/Chinese/sectionA.json";
+import { aboutUsImages, collectImagePaths, contactImages, homeImages, serviceImages } from "@/lib/page-images";
 import mediaEn from "@/app/translations/English/media.json";
 import mediaKm from "@/app/translations/Khmer/media.json";
 import mediaZh from "@/app/translations/Chinese/media.json";
@@ -23,21 +18,6 @@ type Entry = {
   // yyyy-mm-dd; defaults to PAGE_LAST_MODIFIED[path], then PAGES_LAST_MODIFIED
   lastModified?: string;
   images?: (lang: string) => Array<string | undefined>;
-};
-
-type ServiceDetail = Record<
-  string,
-  { banner?: { landscape?: string }; taskInfo?: { imageSrc?: string } }
->;
-const serviceDetail: Record<string, ServiceDetail> = {
-  en: serviceDetailEn,
-  km: serviceDetailKm,
-  zh: serviceDetailZh,
-};
-const heroSlides: Record<string, { slides: { image_landscape: string }[] }> = {
-  en: sectionAEn,
-  km: sectionAKm,
-  zh: sectionAZh,
 };
 
 // Absolute image URLs for files that actually exist in /public (so a renamed or
@@ -55,15 +35,13 @@ const STATIC_PATHS: Entry[] = [
   {
     path: "",
     priority: 1.0,
-    images: (lang) => [
-      "/images/bEasy_logo.webp",
-      ...heroSlides[lang].slides.map((s) => s.image_landscape),
-    ],
+    images: homeImages,
   },
-  { path: "/about-us", priority: 0.7 },
-  { path: "/contact", priority: 0.6 },
+  { path: "/about-us", priority: 0.7, images: aboutUsImages },
+  { path: "/contact", priority: 0.6, images: contactImages },
   { path: "/faq", priority: 0.6 },
   { path: "/media-page", priority: 0.6 },
+  { path: "/reschedule-cancellation-policy", priority: 0.4 },
   { path: "/privacy-policy", priority: 0.2, only: "en" },
   { path: "/term-of-condition", priority: 0.2, only: "en" },
 ];
@@ -74,19 +52,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.entries(SERVICE_SLUGS).map(([id, slug]) => ({
       path: `/services/${slug}`,
       priority: id === "9" ? 1.0 : 0.9,
-      images: (lang: string) => [
-        serviceDetail[lang][id]?.banner?.landscape,
-        serviceDetail[lang][id]?.taskInfo?.imageSrc,
-      ],
+      images: (lang: string) => serviceImages(lang, id),
     })),
     ...onlyPublished(mediaEn.articles).map((a) => ({
       path: `/media/${getMediaSlug(a.id)}`,
       priority: 0.5,
       lastModified: sortDateToIso(a.sortDate),
       // Khmer guides can carry their own language-specific banner
-      images: (lang: string) => [
-        (lang === "km" ? mediaKm.articles : lang === "zh" ? mediaZh.articles : mediaEn.articles).find((x) => x.id === a.id)?.image ?? a.image,
-      ],
+      images: (lang: string) => {
+        const localized = (lang === "km" ? mediaKm.articles : lang === "zh" ? mediaZh.articles : mediaEn.articles).find((x) => x.id === a.id);
+        return [localized?.image ?? a.image, ...collectImagePaths(localized ?? a)];
+      },
     })),
   ];
 
