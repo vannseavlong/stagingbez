@@ -14,7 +14,7 @@
     "body": "客户可在结算页（Checkout）或订单详情（Order Details）查看完整政策。订单详情显示可用操作及剩余的改期次数。已有预订适用预订时有效的政策。"
   },
   "table": {
-    "title": "完整政策表的费用表",
+    "title": "取消与改期费用表",
     "columns": { "when": "距预定开始的时间", "reschedule": "改期", "cancel": "取消" },
     "rows": [
       {
