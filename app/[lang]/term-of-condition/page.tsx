@@ -524,12 +524,12 @@ export default async function TermOfCondition({ params }: LangParams) {
             </p>
             <ul className="list-disc pl-6 space-y-1">
               <li>48 hours or more: cancelling and rescheduling are free of charge.</li>
-              <li>24 hours or more but less than 48 hours: rescheduling is free of charge. Cancelling costs 10% or USD 3, whichever is higher.</li>
+              <li>24 hours or more but less than 48 hours: rescheduling is free of charge. Cancelling costs USD 3.</li>
               <li>More than two hours but less than 24 hours: rescheduling costs USD 3. Cancellation is unavailable.</li>
               <li>Two hours or less before the service, or once work has started: cancellation and rescheduling are unavailable.</li>
             </ul>
             <p>
-              <span className="font-semibold">15-minute grace period.</span> For a booking made through the App, you may reschedule free of charge within 15 minutes of making the original booking if more than two hours remain before the service time, and cancel free of charge within that period if at least 24 hours remain. The grace period takes priority over the fees above when the booking is eligible for cancellation or rescheduling.
+              <span className="font-semibold">15-minute grace period.</span> For a booking made through the App, you may reschedule free of charge within 15 minutes of making the original booking if more than two hours remain before the service time, and cancel free of charge within that period if at least 24 hours remain. This 15-minute period runs from the original booking and does not restart when you reschedule. The grace period takes priority over the fees above when the booking is eligible for cancellation or rescheduling.
             </p>
             <p>
               <span className="font-semibold">Rescheduling limits.</span> A booking may be rescheduled no more than two times, including changes made free of charge. The new service date must be within seven days of the date you request the change and within 30 days after the original appointment. If funds are on hold, the service must finish before the hold expires. Any applicable rescheduling fee is paid separately by card or ABA KHQR, even if a coupon covered the original booking. While that payment is being made, a new time slot may be held for up to five minutes, ending sooner if the rescheduling cutoff is reached. Your original appointment remains booked until the change succeeds. If a fee is collected but the change fails, we will refund that fee.

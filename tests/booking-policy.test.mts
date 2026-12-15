@@ -38,7 +38,7 @@ test("all languages have the same fee table shape", () => {
 test("fee table matches the approved policy", () => {
   const rows = en.table.rows.map((r) => [r.reschedule.text, r.cancel.text]);
   assert.deepEqual(rows[1], ["Free", "Free"]);
-  assert.deepEqual(rows[2], ["Free", "10% or $3, whichever is higher"]);
+  assert.deepEqual(rows[2], ["Free", "$3"]);
   assert.deepEqual(rows[3], ["$3", "Unavailable"]);
   assert.deepEqual(rows[4], ["Unavailable", "Unavailable"]);
 });
