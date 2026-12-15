@@ -42,6 +42,7 @@ export type Checkout = {
   checkout_qr_url?: string;
   qrImage?: string;
   qrImageLayout?: "compact";
+  qrChannel?: NonNullable<Invoice["qrChannel"]>;
   expiresAt?: string;
   id?: number;
 };

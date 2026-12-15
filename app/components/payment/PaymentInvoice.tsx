@@ -286,7 +286,10 @@ export default function PaymentInvoice({
       const { app, fallback } = targets;
       saveOperation(null);
       if (invoice.kind === "direct" && invoice.attemptId) {
-        const web = !!targets.qr && !!invoice.webCheckout && invoice.qrChannel !== "SHARED";
+        const { qrChannel } = result.checkout;
+        const web = !!targets.qr && (qrChannel === undefined
+          ? !!invoice.webCheckout && invoice.qrChannel !== "SHARED"
+          : qrChannel === "WEB");
         // Keep the attempt ID for retries made before the invoice refreshes.
         setInvoice({
           ...invoice,

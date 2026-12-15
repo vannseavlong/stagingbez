@@ -313,6 +313,46 @@ test("web QR follows an early retry hint and stops checking after payment", asyn
   assert.deepEqual(checks, [5000, 5020]);
 });
 
+test("a web QR replacing a Purchase checkout polls its new attempt and displays its receipt", async t => {
+  const start = Date.parse("2026-11-07T06:00:00Z");
+  t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });
+  const purchase = invoice({ attemptId: 41, checkoutStarted: true });
+  const replacement = invoice({ attemptId: 42, webCheckout: "AVAILABLE", qrChannel: "WEB" });
+  const checks = [];
+  const page = pageHarness({
+    loadInvoice: async (_id, _kind, _signal, attemptId, checkWebQr) => {
+      if (attemptId === undefined) return purchase;
+      assert.equal(attemptId, 42);
+      assert.equal(checkWebQr, true);
+      checks.push(Date.now() - start);
+      if (checks.length < 3) return replacement;
+      return { ...replacement, canPay: false, receipt: { attemptId, amountCents: 3300 } };
+    },
+    createCheckoutOperation: () => ({ attemptId: 41, quoteVersion: 1, retry: true }),
+    prepareCheckout: async (_invoice, _signal, operation) => {
+      assert.equal(operation.attemptId, 41);
+      assert.equal(operation.retry, true);
+      return { checkout: { id: 42, qrChannel: "WEB" } };
+    },
+    checkoutUrls: () => ({ app: "abamobilebank://ababank.com", qr: { image: "qr", expiresAt: start + 300000 } }),
+  });
+  t.after(() => page.unmount());
+  page.render(); page.mount(); await flush();
+  await buttons(page.render())[0].props.onClick();
+  page.render(); page.mount();
+  t.mock.timers.tick(4999); await flush();
+  assert.deepEqual(checks, []);
+  t.mock.timers.tick(1); await flush();
+  t.mock.timers.tick(5000); await flush();
+  t.mock.timers.tick(5000); await flush();
+  const html = renderToStaticMarkup(page.render());
+  assert.match(html, /Successful Payment/);
+  assert.doesNotMatch(html, /Open ABA Mobile|Scan to pay this invoice/);
+  page.mount();
+  t.mock.timers.tick(10000); await flush();
+  assert.deepEqual(checks, [5000, 10000, 15000]);
+});
+
 test("web QR waits for a slow request, retries after failure, and stops at expiry", async t => {
   const start = Date.parse("2026-11-07T06:00:00Z");
   t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: start });
