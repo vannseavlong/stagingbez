@@ -31,8 +31,20 @@ test("all languages have the same fee table shape", () => {
   const shape = (c: typeof en) => c.table.rows.map((r) => [r.reschedule.kind, r.cancel.kind].join("/"));
   assert.deepEqual(shape(km as typeof en), shape(en));
   assert.deepEqual(shape(zh as typeof en), shape(en));
-  assert.deepEqual((km as typeof en).sections.map((s) => s.id), en.sections.map((s) => s.id));
-  assert.deepEqual((zh as typeof en).sections.map((s) => s.id), en.sections.map((s) => s.id));
+  assert.deepEqual(tree((km as typeof en).sections), tree(en.sections));
+  assert.deepEqual(tree((zh as typeof en).sections), tree(en.sections));
+});
+
+type Node = { id: string; paragraphs?: string[]; items?: unknown[]; children?: Node[] };
+function tree(nodes: Node[]): unknown[] {
+  return nodes.map((n) => [n.id, n.paragraphs?.length ?? 0, n.items?.length ?? 0, tree(n.children ?? [])]);
+}
+
+test("the Checkout and Order Details block is its own section after the intro", () => {
+  for (const c of [en, km, zh]) {
+    assert.ok(c.checkout.title && c.checkout.body);
+    assert.ok(!c.header.intro.includes(c.checkout.body));
+  }
 });
 
 test("fee table matches the approved policy", () => {
