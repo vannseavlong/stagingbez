@@ -33,7 +33,7 @@
       },
       {
         "key": "reschedulePolicy",
-        "title": "改期与取消政策",
+        "title": "取消与改期费用",
         "href": "/{lang}/reschedule-cancellation-policy"
       }
     ],

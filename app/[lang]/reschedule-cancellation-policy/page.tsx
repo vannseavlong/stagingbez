@@ -1,14 +1,13 @@
-import LinkedText from "@/app/components/common/LinkedText";
 import { SECTION_BODY, SECTION_DESC, SECTION_EYEBROW } from "@/app/components/common/sectionText";
 import PolicyFeeTable from "@/app/components/policy/PolicyFeeTable";
-import { getBookingPolicy, supportLine } from "@/lib/booking-policy";
+import { getBookingPolicy } from "@/lib/booking-policy";
 import type { LangParams } from "@/lib/seo";
 
 const H2 = "text-[22px] md:text-[28px] font-bold leading-snug text-[#1a1a1a] font-sans";
 
 export default async function ReschedulePolicyPage({ params }: LangParams) {
   const { lang } = await params;
-  const { header, table, example, sections, help } = getBookingPolicy(lang);
+  const { header, table, example, sections } = getBookingPolicy(lang);
 
   return (
     <div className="min-h-screen bg-white">
@@ -45,12 +44,6 @@ export default async function ReschedulePolicyPage({ params }: LangParams) {
           </section>
         ))}
 
-        <section aria-labelledby="help" className="border-t border-gray-200 pt-8">
-          <h2 id="help" className="text-[18px] md:text-[20px] font-bold text-[#1a1a1a] font-sans">{help.title}</h2>
-          <p className={`${SECTION_BODY} mt-3`}>
-            <LinkedText text={supportLine(help.body)} lang={lang} />
-          </p>
-        </section>
       </main>
     </div>
   );
