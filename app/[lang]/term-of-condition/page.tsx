@@ -515,9 +515,9 @@ export default async function TermOfCondition({ params }: LangParams) {
             <p>
               See the{" "}
               <Link href={`/${lang}${POLICY_PATH}`} className="text-indigo-600 hover:text-indigo-800 underline">
-                Rescheduling and Cancellation Policy
+                Cancellation and Rescheduling Fees
               </Link>{" "}
-              page for the fee table by time before the service.
+              page for the fee table.
             </p>
             <p>
               <span className="font-semibold">Fees by time before the service.</span> Time is counted from the scheduled service start:
@@ -529,19 +529,16 @@ export default async function TermOfCondition({ params }: LangParams) {
               <li>Two hours or less before the service, or once work has started: cancellation and rescheduling are unavailable.</li>
             </ul>
             <p>
-              <span className="font-semibold">15-minute grace period.</span> For a booking made through the App, you may reschedule free of charge within 15 minutes of making the original booking if more than two hours remain before the service time, and cancel free of charge within that period if at least 24 hours remain. The grace period runs from the original booking, does not restart when you reschedule, and takes priority over the fees above when the booking is eligible.
+              <span className="font-semibold">15-minute grace period.</span> For a booking made through the App, you may reschedule free of charge within 15 minutes of making the original booking if more than two hours remain before the service time, and cancel free of charge within that period if at least 24 hours remain. The grace period takes priority over the fees above when the booking is eligible for cancellation or rescheduling.
             </p>
             <p>
-              <span className="font-semibold">Instant Cleaning bookings.</span> Individual Instant Cleaning bookings cannot be rescheduled. Cancellation follows the fees and grace period above.
-            </p>
-            <p>
-              <span className="font-semibold">Rescheduling limits.</span> A standard booking may be rescheduled no more than two times, including changes made free of charge. The new service date must be within seven days of the date you request the change and within 30 days after the original appointment. If funds are on hold, the service must finish before the hold expires. Any applicable rescheduling fee is paid separately by card or ABA KHQR, even if a coupon covered the original booking. While that payment is being made, a new time slot may be held for up to five minutes, ending sooner if the rescheduling cutoff is reached. Your original appointment remains booked until the change succeeds. If a fee is collected but the change fails, we will refund that fee.
+              <span className="font-semibold">Rescheduling limits.</span> A booking may be rescheduled no more than two times, including changes made free of charge. The new service date must be within seven days of the date you request the change and within 30 days after the original appointment. If funds are on hold, the service must finish before the hold expires. Any applicable rescheduling fee is paid separately by card or ABA KHQR, even if a coupon covered the original booking. While that payment is being made, a new time slot may be held for up to five minutes, ending sooner if the rescheduling cutoff is reached. Your original appointment remains booked until the change succeeds. If a fee is collected but the change fails, we will refund that fee.
             </p>
             <p>
               <span className="font-semibold">Cancellation payments and coupons.</span> Any applicable cancellation fee is taken from eligible funds paid or authorised for the booking and eligible online add-ons. We will release any remaining payment hold or refund the eligible amount already charged to the original payment method. If you used a coupon, we will return it when cancellation is free, or once payment is verified when the eligible funds cover the full cancellation fee. If the fee exceeds the eligible funds on a booking made with a coupon, we will waive the fee, release or refund those eligible funds, and the coupon will remain used. Without a coupon, the fee is capped at the eligible funds. If you paid for an add-on outside the App, please contact Customer Service so we can verify the payment and arrange any repayment due.
             </p>
             <p>
-              <span className="font-semibold">Missed visits and cancellations by bEasy.</span> If you are unavailable or unreachable at the scheduled appointment and the service cannot proceed, bEasy may close the booking as a missed visit and retain or collect the full eligible booking amount after discounts, including applicable fees, VAT and eligible online add-ons. No separate cancellation fee applies. If bEasy cancels or reschedules because it cannot provide the service, no fee applies and we will release eligible payment holds or refund eligible amounts already charged. You can view the payment and coupon outcome in Order Details.
+              <span className="font-semibold">Missed visits and cancellations by bEasy.</span> If you are unavailable or unreachable at the scheduled appointment and the service cannot proceed, bEasy may close the booking as a missed visit and retain or collect the full eligible booking amount after discounts, including applicable fees, VAT and eligible online add-ons. No separate cancellation fee applies. If bEasy cancels because it cannot provide the service, no cancellation fee applies and we will release eligible payment holds or refund eligible amounts already charged. You can view the payment and coupon outcome in Order Details.
             </p>
 
             {/* SECTION 7: LICENSED CLEANING COMPANIES */}
