@@ -1,16 +1,16 @@
 {
   "id": "bookingPolicy",
   "meta": {
-    "title": "Cancellation and Rescheduling Fees",
+    "title": "Cancellation and rescheduling fees",
     "description": "Cancellation and rescheduling fees for eligible bEasy App bookings, by time before the scheduled start, with the 15-minute grace period."
   },
   "header": {
     "subtitle": "POLICY",
-    "title": "Cancellation and Rescheduling Fees",
+    "title": "Cancellation and rescheduling fees",
     "intro": "This policy applies to eligible Standard and individual Instant Cleaning bookings made through the App. The fees also cover Direct Sale orders. The 15-minute grace period applies to App bookings. Customers can access the full policy from Checkout or Order Details. Order Details shows the available actions and the number of remaining rescheduling attempts. Existing bookings remain subject to the policy in effect at the time of booking."
   },
   "table": {
-    "title": "Fee table",
+    "title": "Fee table for the full policy sheet",
     "columns": { "when": "Time before scheduled start", "reschedule": "Reschedule", "cancel": "Cancellation" },
     "rows": [
       {
@@ -26,7 +26,7 @@
       {
         "when": "24 hours to less than 48 hours",
         "reschedule": { "kind": "free", "text": "Free" },
-        "cancel": { "kind": "fee", "text": "$3" }
+        "cancel": { "kind": "fee", "text": "10% or $3, whichever is higher" }
       },
       {
         "when": "More than 2 hours but less than 24 hours",
@@ -81,10 +81,8 @@
       "id": "rescheduling",
       "title": "Rescheduling in the App",
       "items": [
-        "A customer may successfully reschedule a booking up to two times, including rescheduling requests made free of charge.",
-        "The new slot must be within seven days of the current date and within 30 days after the original appointment. If funds are on hold, the service must finish before the hold expires.",
-        "The calendar shows available dates and times. The review shows the current appointment, proposed appointment, fee and link to the full policy.",
-        "The available reasons for rescheduling are: My plans changed, I selected the wrong date or time, and Other reason. If customers select “Other reason,” they must provide an explanation.",
+        "The calendar shows available dates and times. A customer may successfully reschedule a booking up to two times, including rescheduling requests made free of charge. The new slot must be within seven days of the current date and within 30 days after the original appointment. If funds are on hold, the service must finish before the hold expires.",
+        "The review shows the current appointment, proposed appointment, fee and link to the full policy. The available reasons for rescheduling are: My plans changed, I selected the wrong date or time, and Other reason. If customers select “Other reason,” they must provide an explanation.",
         "Free rescheduling. Confirm the new time directly. The confirmation screen displays the new appointment details and says bEasy will let the cleaner know.",
         "Paid rescheduling. The customer pays the fee separately by Card or ABA KHQR, even if a coupon covered the original booking. Initiating payment temporarily reserves the new appointment slot for up to five minutes. The hold may end sooner at the rescheduling cutoff.",
         "Checking payment. The original appointment remains confirmed until rescheduling is successfully completed. The App can show payment pending, payment received with rescheduling confirmation pending, or payment failed with a retry option. Successful paid rescheduling shows the amount including VAT and the new time.",

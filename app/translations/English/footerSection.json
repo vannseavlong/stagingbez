@@ -33,7 +33,7 @@
       },
       {
         "key": "reschedulePolicy",
-        "title": "Cancellation & Rescheduling Fees",
+        "title": "Cancellation and rescheduling fees",
         "href": "/{lang}/reschedule-cancellation-policy"
       }
     ],
