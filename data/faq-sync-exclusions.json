@@ -1,0 +1,75 @@
+{
+  "note": "App Help Centre FAQs the team chose not to show on the landing service pages. Source: Tasks/6-deploy/Landing-Page-faq-policy-sync.md (T-0122).",
+  "exclusions": [
+    {
+      "code": "FAQ-157",
+      "reason": "post-booking topic, better in the app"
+    },
+    {
+      "code": "FAQ-159",
+      "reason": "fixed price, wait for pricing sign-off"
+    },
+    {
+      "code": "FAQ-165",
+      "reason": "post-booking topic, better in the app"
+    },
+    {
+      "code": "FAQ-167",
+      "reason": "gas top-up, wait for OPS-01"
+    },
+    {
+      "code": "FAQ-204",
+      "reason": "post-booking topic, better in the app"
+    },
+    {
+      "code": "FAQ-205",
+      "reason": "post-booking topic, better in the app"
+    },
+    {
+      "code": "FAQ-170",
+      "reason": "duplicate of a shown FAQ"
+    },
+    {
+      "code": "FAQ-182",
+      "reason": "duplicate of a shown FAQ"
+    },
+    {
+      "code": "FAQ-183",
+      "reason": "duplicate of a shown FAQ"
+    },
+    {
+      "code": "FAQ-192",
+      "reason": "duplicate of a shown FAQ"
+    },
+    {
+      "code": "FAQ-213",
+      "reason": "duplicate of FAQ-055"
+    },
+    {
+      "code": "FAQ-219",
+      "reason": "duplicate of a shown FAQ"
+    },
+    {
+      "code": "FAQ-223",
+      "reason": "duplicate of a shown FAQ"
+    },
+    {
+      "code": "FAQ-231",
+      "reason": "duplicate of a shown FAQ"
+    },
+    {
+      "code": "FAQ-232",
+      "reason": "duplicate of a shown FAQ"
+    }
+  ],
+  "knownPrices": [
+    {
+      "amount": 15,
+      "reason": "Instant Cleaning 1 hour, quoted in other services' comparison FAQs; no public Instant price to verify"
+    },
+    {
+      "amount": 30,
+      "reason": "Instant Cleaning 2 hours, quoted in other services' comparison FAQs; no public Instant price to verify"
+    }
+  ]
+}
