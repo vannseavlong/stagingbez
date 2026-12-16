@@ -14,7 +14,7 @@
         {
           "id": "faq_1",
           "question": "What types of services do you offer?",
-          "answer": "We offer Instant Cleaning (hourly home cleaning), Deep Cleaning (residential), Office Cleaning, Upholstery (sofa & mattress), Washing Machine, AC Cleaning, Post Renovation and Refrigerator Cleaning."
+          "answer": "We offer Instant Cleaning (hourly home cleaning), Deep Cleaning (residential), Office Cleaning, Upholstery (sofa, mattress & rug), Washing Machine, AC Cleaning, Post Renovation and Refrigerator Cleaning."
         },
         {
           "id": "faq_2",
@@ -44,7 +44,7 @@
         {
           "id": "faq_6",
           "question": "Can I reschedule or cancel my booking?",
-          "answer": "You can manage eligible bookings in the bEasy app or contact bEasy customer support for help. Rescheduling and cancellation depend on the service type, booking status and applicable booking policy."
+          "answer": "You can manage eligible bookings in the bEasy app or contact bEasy customer support for help. Rescheduling and cancellation depend on the service type, booking status and applicable booking policy. [See the cancellation and rescheduling fees](/reschedule-cancellation-policy)."
         },
         {
           "id": "faq_7",
@@ -74,7 +74,7 @@
         {
           "id": "faq_11",
           "question": "What payment methods do you accept?",
-          "answer": "You can pay using one of the payment options shown at checkout in the bEasy app. Available payment methods may vary by service."
+          "answer": "You can pay using one of the payment options shown at checkout in the bEasy app, including ABA KHQR and Credit/Debit Card. Available payment methods may vary by service."
         },
         {
           "id": "faq_12",
@@ -130,11 +130,6 @@
           "id": "faq_20",
           "question": "Do cleaners wear uniforms or ID badges?",
           "answer": "Yes. Our cleaners wear identifiable uniforms and carry an ID tag that identifies themselves."
-        },
-        {
-          "id": "faq_21",
-          "question": "What is your cancellation policy?",
-          "answer": "Please refer to the app for more details."
         }
       ]
     },

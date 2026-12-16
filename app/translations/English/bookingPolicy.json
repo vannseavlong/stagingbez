@@ -1,0 +1,128 @@
+{
+  "id": "bookingPolicy",
+  "meta": {
+    "title": "Cancellation and rescheduling fees",
+    "description": "Cancellation and rescheduling fees for eligible bEasy App bookings, by time before the scheduled start, with the 15-minute grace period."
+  },
+  "header": {
+    "subtitle": "POLICY",
+    "title": "Cancellation and rescheduling fees",
+    "intro": "This policy applies to eligible Standard and individual Instant Cleaning bookings made through the App. The fees also cover Direct Sale orders. The 15-minute grace period applies to App bookings."
+  },
+  "checkout": {
+    "title": "Checkout and Order Details",
+    "body": "Customers can access the full policy from Checkout or Order Details. Order Details shows the available actions and the number of remaining rescheduling attempts. Existing bookings remain subject to the policy in effect at the time of booking."
+  },
+  "table": {
+    "title": "Cancellation and rescheduling fee table",
+    "columns": { "when": "Time before scheduled start", "reschedule": "Reschedule", "cancel": "Cancellation" },
+    "rows": [
+      {
+        "when": "First 15 minutes after the original App booking",
+        "reschedule": { "kind": "conditional", "text": "Free if more than 2 hours remain" },
+        "cancel": { "kind": "conditional", "text": "Free if at least 24 hours remain" }
+      },
+      {
+        "when": "48 hours or more",
+        "reschedule": { "kind": "free", "text": "Free" },
+        "cancel": { "kind": "free", "text": "Free" }
+      },
+      {
+        "when": "24 hours to less than 48 hours",
+        "reschedule": { "kind": "free", "text": "Free" },
+        "cancel": { "kind": "fee", "text": "10% or $3, whichever is higher" }
+      },
+      {
+        "when": "More than 2 hours but less than 24 hours",
+        "reschedule": { "kind": "fee", "text": "$3" },
+        "cancel": { "kind": "unavailable", "text": "Unavailable" }
+      },
+      {
+        "when": "2 hours or less, or once work starts",
+        "reschedule": { "kind": "unavailable", "text": "Unavailable" },
+        "cancel": { "kind": "unavailable", "text": "Unavailable" }
+      }
+    ],
+    "notes": [
+      "The grace period takes priority when the booking is eligible for cancellation or rescheduling.",
+      "All fees include VAT.",
+      "One cancellation fee covers the whole order. A separate fee may apply to each successful rescheduling request."
+    ]
+  },
+  "example": {
+    "title": "Example",
+    "body": "For a Friday 2:00 PM appointment, cancellation is free at 2:00 PM Wednesday. Outside the grace period, it costs $3 at 2:00 PM Thursday. One minute later, cancellation is no longer available, while rescheduling costs $3."
+  },
+  "sections": [
+    {
+      "id": "screens",
+      "title": "Customer screens and payment outcomes",
+      "children": [
+        {
+          "id": "cancelling",
+          "title": "Cancelling in the App",
+          "children": [
+            {
+              "id": "reason",
+              "title": "Reason for cancelling",
+              "paragraphs": [
+                "Customers choose My plans changed, I booked by mistake, I no longer need the service, or Other reason. Selecting “Other reason” requires a brief explanation. When available, the customer can choose to reschedule instead."
+              ]
+            },
+            {
+              "id": "confirm",
+              "title": "Confirm Cancellation",
+              "paragraphs": [
+                "The screen explains whether cancellation is free, subject to a fee or fee cap, or pending verification. View Details opens the policy. The customer reviews the payment summary before tapping Cancel booking."
+              ],
+              "table": {
+                "columns": ["Payment summary", "What the customer sees when applicable"],
+                "rows": [
+                { "label": "You paid", "text": "Booked services, add-ons, total and amounts held or already paid. A shared payment can cover several services." },
+                { "label": "Refund and payment release", "text": "Cancellation fee including VAT, full or partial refunds, amounts previously returned, and the expected release or refund by payment method. An estimated timeframe is displayed when available." },
+                { "label": "Coupon", "text": "Free cancellation restores the coupon. If eligible booking and add-on funds cover the fee, the coupon is restored once settlement is verified." },
+                { "label": "Insufficient funds", "text": "With a redeemed coupon, waive the fee, return eligible funds and keep the coupon marked as redeemed. Without a coupon, the fee is capped at eligible funds." }
+                ]
+              },
+              "items": [
+                { "label": "Example", "text": "With $14.30 on hold and a $3 fee, $11.30 is due for release. With a redeemed coupon and only $2 eligible for a $3 fee, the fee is waived, the $2 is returned and the coupon remains redeemed." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "title": "Booking cancelled and Order Details",
+          "paragraphs": [
+            "The confirmation displays the fee, payment and coupon status. Pending capture, refund, release or staff review is shown as pending. Electronic funds are returned to the original payment method. Staff verify add-ons paid outside the App and record any refunds.",
+            "When bEasy cannot provide the scheduled service, the cancellation outcome shows a $0 fee. A customer no-show is recorded as a completed missed visit. The full eligible amount may be collected for that visit, with no separate cancellation fee."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rescheduling",
+      "title": "Rescheduling in the App",
+      "children": [
+        {
+          "id": "choose",
+          "title": "Choose and review the new appointment",
+          "paragraphs": [
+            "The calendar shows available dates and times. A customer may successfully reschedule a booking up to two times, including rescheduling requests made free of charge. The new slot must be within seven days of the current date and within 30 days after the original appointment. If funds are on hold, the service must finish before the hold expires.",
+            "The review shows the current appointment, proposed appointment, fee and link to the full policy. The available reasons for rescheduling are: My plans changed, I selected the wrong date or time, and Other reason. If customers select “Other reason,” they must provide an explanation."
+          ]
+        },
+        {
+          "id": "result",
+          "title": "Confirm the change and check the result",
+          "items": [
+            { "label": "Free rescheduling", "text": "Confirm the new time directly. The confirmation screen displays the new appointment details and says bEasy will let the cleaner know." },
+            { "label": "Paid rescheduling", "text": "The customer pays the fee separately by Card or ABA KHQR, even if a coupon covered the original booking. Initiating payment temporarily reserves the new appointment slot for up to five minutes. The hold may end sooner at the rescheduling cutoff." },
+            { "label": "Checking payment", "text": "The original appointment remains confirmed until rescheduling is successfully completed. The App can show payment pending, payment received with rescheduling confirmation pending, or payment failed with a retry option. Successful paid rescheduling shows the amount including VAT and the new time." },
+            { "label": "Unsuccessful change", "text": "If the payment or appointment reservation fails, the original appointment remains confirmed. If the fee was collected, it is refunded. The customer can check the result or contact support." }
+          ]
+        }
+      ]
+    }
+  ]
+}
