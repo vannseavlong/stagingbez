@@ -74,16 +74,17 @@
               "title": "Confirm Cancellation",
               "paragraphs": [
                 "The screen explains whether cancellation is free, subject to a fee or fee cap, or pending verification. View Details opens the policy. The customer reviews the payment summary before tapping Cancel booking."
-              ]
-            },
-            {
-              "id": "summary",
-              "title": "Payment summary",
-              "items": [
+              ],
+              "table": {
+                "columns": ["Payment summary", "What the customer sees when applicable"],
+                "rows": [
                 { "label": "You paid", "text": "Booked services, add-ons, total and amounts held or already paid. A shared payment can cover several services." },
                 { "label": "Refund and payment release", "text": "Cancellation fee including VAT, full or partial refunds, amounts previously returned, and the expected release or refund by payment method. An estimated timeframe is displayed when available." },
                 { "label": "Coupon", "text": "Free cancellation restores the coupon. If eligible booking and add-on funds cover the fee, the coupon is restored once settlement is verified." },
-                { "label": "Insufficient funds", "text": "With a redeemed coupon, waive the fee, return eligible funds and keep the coupon marked as redeemed. Without a coupon, the fee is capped at eligible funds." },
+                { "label": "Insufficient funds", "text": "With a redeemed coupon, waive the fee, return eligible funds and keep the coupon marked as redeemed. Without a coupon, the fee is capped at eligible funds." }
+                ]
+              },
+              "items": [
                 { "label": "Example", "text": "With $14.30 on hold and a $3 fee, $11.30 is due for release. With a redeemed coupon and only $2 eligible for a $3 fee, the fee is waived, the $2 is returned and the coupon remains redeemed." }
               ]
             }

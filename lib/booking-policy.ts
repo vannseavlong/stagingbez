@@ -27,6 +27,7 @@ export type PolicyNode = {
   id: string;
   title: string;
   paragraphs?: string[];
+  table?: { columns: [string, string]; rows: { label: string; text: string }[] };
   items?: { label: string; text: string }[];
   children?: PolicyNode[];
 };
