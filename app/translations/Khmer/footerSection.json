@@ -33,7 +33,7 @@
       },
       {
         "key": "reschedulePolicy",
-        "title": "កម្រៃលុបចោល និងប្តូរកាលវិភាគ",
+        "title": "Cancellation and rescheduling fees",
         "href": "/{lang}/reschedule-cancellation-policy"
       }
     ],
