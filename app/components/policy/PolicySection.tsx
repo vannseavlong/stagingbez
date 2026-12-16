@@ -1,4 +1,5 @@
 import { SECTION_BODY } from "@/app/components/common/sectionText";
+import PolicyDetailTable from "@/app/components/policy/PolicyDetailTable";
 import type { PolicyNode } from "@/lib/booking-policy";
 
 const HEADING = [
@@ -16,6 +17,7 @@ export default function PolicySection({ node, depth = 0 }: { node: PolicyNode; d
       {node.paragraphs?.map((text) => (
         <p key={text} className={`${SECTION_BODY} mt-3`}>{text}</p>
       ))}
+      {node.table && <PolicyDetailTable table={node.table} />}
       {node.items?.map((item) => (
         <p key={item.label} className={`${SECTION_BODY} mt-3`}>
           <strong className="font-semibold text-[#1a1a1a]">{item.label}.</strong> {item.text}

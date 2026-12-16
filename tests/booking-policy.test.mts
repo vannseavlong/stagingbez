@@ -35,9 +35,9 @@ test("all languages have the same fee table shape", () => {
   assert.deepEqual(tree((zh as typeof en).sections), tree(en.sections));
 });
 
-type Node = { id: string; paragraphs?: string[]; items?: unknown[]; children?: Node[] };
+type Node = { id: string; paragraphs?: string[]; items?: unknown[]; table?: { rows: unknown[] }; children?: Node[] };
 function tree(nodes: Node[]): unknown[] {
-  return nodes.map((n) => [n.id, n.paragraphs?.length ?? 0, n.items?.length ?? 0, tree(n.children ?? [])]);
+  return nodes.map((n) => [n.id, n.paragraphs?.length ?? 0, n.items?.length ?? 0, n.table?.rows.length ?? 0, tree(n.children ?? [])]);
 }
 
 test("the Checkout and Order Details block is its own section after the intro", () => {
