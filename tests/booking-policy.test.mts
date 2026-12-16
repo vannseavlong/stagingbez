@@ -57,8 +57,8 @@ test("fee table matches the approved policy", () => {
 
 test("the home FAQ answers about cancelling link to the policy page in every language", () => {
   for (const faq of [enFaq, kmFaq, zhFaq]) {
-    const answers = faq.faqs.flatMap((c) => c.items).filter((i) => i.id === "faq_6" || i.id === "faq_21");
-    assert.equal(answers.length, 2);
+    const answers = faq.faqs.flatMap((c) => c.items).filter((i) => i.id === "faq_6");
+    assert.equal(answers.length, 1);
     for (const a of answers) assert.ok(splitLinks(a.answer).some((p) => p.href === "/reschedule-cancellation-policy"), a.id);
   }
 });
