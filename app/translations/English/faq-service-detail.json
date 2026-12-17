@@ -143,6 +143,11 @@
         "id": "FAQ-217",
         "question": "What if the team leaves an agreed area uncleaned?",
         "answer": "Report it through Order Details. bEasy should complete its outstanding agreed work without an added charge or offer an appropriate remedy."
+      },
+      {
+        "id": "FAQ-211",
+        "question": "Does Deep Cleaning include paint removal?",
+        "answer": "Only treatments expressly within the approved scope can be attempted safely; do not assume specialist paint removal is included."
       }
     ]
   },
@@ -187,6 +192,21 @@
         "id": "FAQ-241",
         "question": "Can we request extra cleaning areas?",
         "answer": "A revised quotation and customer approval are required before additional work."
+      },
+      {
+        "id": "FAQ-233",
+        "question": "Do you clean office windows?",
+        "answer": "No. Interior windows are excluded from the standard Office Cleaning service."
+      },
+      {
+        "id": "FAQ-234",
+        "question": "Will cleaners move paperwork on desks?",
+        "answer": "No. They clean accessible cleared surfaces and do not handle confidential documents or belongings."
+      },
+      {
+        "id": "FAQ-239",
+        "question": "How is regular office cleaning billed?",
+        "answer": "Pricing depends on area, scope and frequency; recurring agreement payment terms require a separate signed arrangement."
       }
     ]
   },
@@ -241,6 +261,31 @@
         "id": "FAQ-202",
         "question": "What if my sofa has more seats than I booked?",
         "answer": "A revised price must be shown and approved before additional work begins."
+      },
+      {
+        "id": "FAQ-044",
+        "question": "How is sofa cleaning priced?",
+        "answer": "Sofa Cleaning is priced by seat count. If the actual number of seats differs from the booking, any revised amount must be shown for your approval before additional work."
+      },
+      {
+        "id": "FAQ-045",
+        "question": "How is mattress cleaning priced?",
+        "answer": "Mattress Cleaning is priced by the selected mattress size shown in the app."
+      },
+      {
+        "id": "FAQ-191",
+        "question": "Can you clean a silk sofa?",
+        "answer": "No. Silk is excluded from the service."
+      },
+      {
+        "id": "FAQ-193",
+        "question": "My sofa smells like pet urine. Can cleaning remove it?",
+        "answer": "Suitable treatment may help, but complete removal of pet odour is not guaranteed."
+      },
+      {
+        "id": "FAQ-051",
+        "question": "What happens if mould or pests are discovered?",
+        "answer": "The technician will stop the affected cleaning and refer the issue to Customer Service for a safety assessment."
       }
     ]
   },
@@ -328,7 +373,7 @@
       {
         "id": "FAQ-057",
         "question": "Can I book while renovation work is still ongoing?",
-        "answer": "No. Dust-generating renovation work must be finished before Post Renovation."
+        "answer": "No. Renovation work must be completed before Post-Renovation Cleaning, with no active drilling, sanding, painting or other substantial dust-producing work during the appointment."
       },
       {
         "id": "3",
@@ -384,6 +429,21 @@
         "id": "15",
         "question": "Do you guarantee the results?",
         "answer": "We guarantee best-effort cleaning and will handle your property with care. However, certain marks or damages caused by renovation may not be removable."
+      },
+      {
+        "id": "FAQ-229",
+        "question": "What if the property is larger than I booked?",
+        "answer": "A revised quotation requires your approval before additional work begins."
+      },
+      {
+        "id": "FAQ-059",
+        "question": "Are cabinet interiors and interior windows included?",
+        "answer": "Yes, including inside empty cabinets/drawers and safely accessible interior windows. Please remove belongings from the cabinets beforehand."
+      },
+      {
+        "id": "FAQ-227",
+        "question": "What if I refuse to sign off because something was missed?",
+        "answer": "The order remains Pending Approval and the missing areas should be reviewed by CS."
       }
     ]
   },
@@ -408,6 +468,16 @@
         "id": "FAQ-178",
         "question": "Why is my aircon still not cold after cleaning?",
         "answer": "Cleaning does not guarantee a fix for underlying faults. Contact support if you believe the agreed cleaning was inadequate."
+      },
+      {
+        "id": "FAQ-170",
+        "question": "Does aircon cleaning include repairs?",
+        "answer": "No. Repair or replacement work requires a separate authorised quote."
+      },
+      {
+        "id": "FAQ-167",
+        "question": "Is free aircon gas top-up automatic?",
+        "answer": "No. It is available only under eligible campaigns when technically required, compatible and within the approved top-up allowance."
       }
     ]
   },

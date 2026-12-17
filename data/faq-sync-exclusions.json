@@ -14,10 +14,6 @@
       "reason": "post-booking topic, better in the app"
     },
     {
-      "code": "FAQ-167",
-      "reason": "gas top-up, wait for OPS-01"
-    },
-    {
       "code": "FAQ-204",
       "reason": "post-booking topic, better in the app"
     },
@@ -26,8 +22,16 @@
       "reason": "post-booking topic, better in the app"
     },
     {
-      "code": "FAQ-170",
-      "reason": "duplicate of a shown FAQ"
+      "code": "FAQ-199",
+      "reason": "duplicate of FAQ-044"
+    },
+    {
+      "code": "FAQ-200",
+      "reason": "duplicate of FAQ-045"
+    },
+    {
+      "code": "FAQ-220",
+      "reason": "duplicate of FAQ-059"
     },
     {
       "code": "FAQ-182",
